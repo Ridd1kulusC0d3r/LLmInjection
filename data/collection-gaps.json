@@ -6566,6 +6566,30 @@
           "text": "Fases da kill chain sem descrição nas fontes (Cinnabar Starling (política dos EUA)): Acesso inicial, Execução, Persistência, Escalada, Evasão, Credenciais, Descoberta, Mov. lateral, Coleta, Exfiltração, Impacto."
         }
       ]
+    },
+    {
+      "id": "CG-280",
+      "pir": "PIR-01",
+      "unknown": "HUNT-014 sem regra de partida no repositório: Alvo tirado da especificação e autocorreção por erro de validação: OpenAPI ou source map baixado, rotas internas em segundos, 422 seguido de escrita aceita e leitura de volta.",
+      "why": "Comportamento descrito sem regra que o detecte: a caça depende de consulta manual. Afeta a PIR-01.",
+      "collection_type": "telemetria",
+      "collection_source": "Telemetria do defensor (EDR, proxy, WAF, nuvem) ou de parceiro que rode a regra ou a caçada.",
+      "feeds": [
+        "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS"
+      ],
+      "priority": "alta",
+      "status": "aberta",
+      "review": "pendente",
+      "refs": [
+        "HUNT-014"
+      ],
+      "origin": [
+        {
+          "file": "scripts/cti_model.py",
+          "pointer": "hunt.HUNT-014",
+          "text": "HUNT-014 sem regra de partida no repositório: Alvo tirado da especificação e autocorreção por erro de validação: OpenAPI ou source map baixado, rotas internas em segundos, 422 seguido de escrita aceita e leitura de volta."
+        }
+      ]
     }
   ]
 }

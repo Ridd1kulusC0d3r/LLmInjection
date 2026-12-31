@@ -121,4 +121,38 @@
     <mitre><id>T1204.002</id><id>T1195.002</id></mitre>
     <group>det-ai-086,sigma_experimental,</group>
   </rule>
+  <rule id="100816" level="12">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.image" type="pcre2">(?i)(?:/curl$|\\{1,2}curl\.exe$|/wget$|\\{1,2}wget\.exe$|\\{1,2}powershell\.exe$|\\{1,2}pwsh\.exe$|/pwsh$|/python$|/python3$|\\{1,2}python\.exe$)</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)(?:/metadata/identity/oauth2/token|/latest/meta\-data/iam/security\-credentials|/computeMetadata/v1/instance/service\-accounts/)</field>
+    <field name="win.eventdata.parentImage" type="pcre2">(?i)^(?![\s\S]*?(?:(?:/waagent$|\\{1,2}WindowsAzureGuestAgent\.exe$|\\{1,2}WaAppAgent\.exe$|/cloud\-init$|/amazon\-ssm\-agent$|/ssm\-agent\-worker$|/google_guest_agent$|/google_osconfig_agent$)))</field>
+    <description>LLMInjection DET-AI-091: Cloud Workload Identity Token or Role Credential Requested From a Command Line</description>
+    <mitre><id>T1552.005</id></mitre>
+    <group>det-ai-091,sigma_experimental,</group>
+  </rule>
+  <rule id="100817" level="12">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.parentImage" type="pcre2">(?i)(?:\\{1,2}w3wp\.exe$|\\{1,2}RunCommandExtension\.exe$|\\{1,2}wsmprovhost\.exe$)</field>
+    <field name="win.eventdata.image" type="pcre2">(?i)(?:\\{1,2}net\.exe$|\\{1,2}net1\.exe$)</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)^(?=[\s\S]*?(?:\ use\ ))(?=[\s\S]*?(?:\\{1,2}))(?=[\s\S]*?(?:/user:))</field>
+    <description>LLMInjection DET-AI-095: Explicit-Credential Share Mapping, Remote Copy or WinRM Trust Change Under a Web Server or Cloud Agent</description>
+    <mitre><id>T1021.002</id><id>T1021.006</id><id>T1570</id><id>T1078.002</id></mitre>
+    <group>det-ai-095,sigma_experimental,</group>
+  </rule>
+  <rule id="100818" level="12">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.parentImage" type="pcre2">(?i)(?:\\{1,2}w3wp\.exe$|\\{1,2}RunCommandExtension\.exe$|\\{1,2}wsmprovhost\.exe$)</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)\b(copy|xcopy|robocopy|copy-item)\b.*\\\\[^\\\s]+\\([a-z]\$|admin\$|sysvol)</field>
+    <description>LLMInjection DET-AI-095: Explicit-Credential Share Mapping, Remote Copy or WinRM Trust Change Under a Web Server or Cloud Agent</description>
+    <mitre><id>T1021.002</id><id>T1021.006</id><id>T1570</id><id>T1078.002</id></mitre>
+    <group>det-ai-095,sigma_experimental,</group>
+  </rule>
+  <rule id="100819" level="12">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.parentImage" type="pcre2">(?i)(?:\\{1,2}w3wp\.exe$|\\{1,2}RunCommandExtension\.exe$|\\{1,2}wsmprovhost\.exe$)</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)TrustedHosts</field>
+    <description>LLMInjection DET-AI-095: Explicit-Credential Share Mapping, Remote Copy or WinRM Trust Change Under a Web Server or Cloud Agent</description>
+    <mitre><id>T1021.002</id><id>T1021.006</id><id>T1570</id><id>T1078.002</id></mitre>
+    <group>det-ai-095,sigma_experimental,</group>
+  </rule>
 </group>

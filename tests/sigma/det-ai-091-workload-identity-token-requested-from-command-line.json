@@ -1,0 +1,27 @@
+{
+  "rule": "det-ai-091-workload-identity-token-requested-from-command-line.yml",
+  "document": 0,
+  "behaviour": "positives: a shell, web shell or script asks IMDS for the workload identity's token or role credentials; negatives: cloud agents doing the same, non-credential metadata reads, and SDK clients without the path on the command line",
+  "positive": [
+    {"Image": "/usr/bin/curl", "ParentImage": "/bin/bash", "User": "www-data",
+     "CommandLine": "curl -s -H Metadata:true http://169.254.169.254/metadata/identity/oauth2/token?api-version=2018-02-01&resource=https://vault.azure.net"},
+    {"Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "ParentImage": "C:\\Windows\\System32\\inetsrv\\w3wp.exe",
+     "CommandLine": "powershell -c \"Invoke-RestMethod -Headers @{Metadata='true'} -Uri 'http://169.254.169.254/metadata/identity/oauth2/token?api-version=2019-08-01&resource=https://management.azure.com/'\""},
+    {"Image": "/usr/bin/wget", "ParentImage": "/bin/sh",
+     "CommandLine": "wget -qO- http://169.254.169.254/latest/meta-data/iam/security-credentials/app-role"},
+    {"Image": "/usr/bin/python3", "ParentImage": "/bin/bash",
+     "CommandLine": "python3 -c import urllib.request as u;print(u.urlopen(u.Request('http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token',headers={'Metadata-Flavor':'Google'})).read())"}
+  ],
+  "negative": [
+    {"Image": "/usr/bin/curl", "ParentImage": "/usr/sbin/waagent",
+     "CommandLine": "curl -s -H Metadata:true http://169.254.169.254/metadata/identity/oauth2/token?api-version=2018-02-01&resource=https://management.azure.com/"},
+    {"Image": "/usr/bin/curl", "ParentImage": "/bin/bash",
+     "CommandLine": "curl -s -H Metadata:true http://169.254.169.254/metadata/instance/compute?api-version=2021-02-01"},
+    {"Image": "/usr/bin/curl", "ParentImage": "/bin/bash",
+     "CommandLine": "curl -s http://169.254.169.254/latest/meta-data/instance-id"},
+    {"Image": "/usr/local/bin/aws", "ParentImage": "/bin/bash",
+     "CommandLine": "aws sts get-caller-identity"},
+    {"Image": "/usr/bin/curl", "ParentImage": "/usr/bin/cloud-init",
+     "CommandLine": "curl -s http://169.254.169.254/latest/meta-data/iam/security-credentials/"}
+  ]
+}

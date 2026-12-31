@@ -75,11 +75,11 @@ Contagens de `data/stats.json` em 2026-12-31. Confiança na escala ICD 203; "obs
 | Registro | Total | Confiança alta | Moderada | Baixa | Evidência observada | Um só publicador |
 | --- | --- | --- | --- | --- | --- | --- |
 | Atores | 100 | 4 | 93 | 3 | 73 | 87 |
-| Campanhas | 193 | 15 | 175 | 3 | 121 | 172 |
-| Incidentes | 251 | 27 | 206 | 18 | 98 | 208 |
-| Relações no grafo | 1315 | 58 | 1197 | 60 | 410 | 1164 |
+| Campanhas | 193 | 15 | 175 | 3 | 121 | 171 |
+| Incidentes | 252 | 27 | 207 | 18 | 99 | 208 |
+| Relações no grafo | 1325 | 58 | 1203 | 64 | 410 | 1172 |
 
-**Fontes:** 1271. Confiabilidade A 429, B 588, C 128, D 120; credibilidade 1 184, 2 871, 3 181, 4 1, 6 34. **Vulnerabilidades:** 322. **Detecções:** 88 (N0 54, N1 4, N2 30, N3 0, N4 0). **Faixas de casos:** 13, com 171 casos distintos. **Dossiês de ferramenta:** 91. **IOCs:** 237.
+**Fontes:** 1277. Confiabilidade A 430, B 589, C 129, D 123; credibilidade 1 186, 2 872, 3 183, 4 1, 6 35. **Vulnerabilidades:** 322. **Detecções:** 94 (N0 54, N1 4, N2 36, N3 0, N4 0). **Faixas de casos:** 13, com 171 casos distintos. **Dossiês de ferramenta:** 91. **IOCs:** 254.
 <!-- END cti:report-base -->
 
 ## 2. Como avaliamos: evidência, confiança e fontes
@@ -120,7 +120,7 @@ Um relatório do GTIG passa a ser "B2", não "A". Só <!--n:pct(s.sources.reliab
 
 O país saiu do texto livre e virou quatro campos: país em código ISO (ou vazio), tipo de nexo, base da atribuição e confiança da atribuição. A atribuição é a dos fornecedores citados, não nossa, e a contagem não é um ranking de países (seção 5).
 
-O status de cada detecção agora é calculado pelo nível de maturidade (N0 ideia, N1 regra escrita, N2 testada com dados de exemplo, N3 validada com dados reais simulados, N4 em produção): <!--n:s.detections.maturity_level.N0-->54<!--/n--> em N0, <!--n:s.detections.maturity_level.N1-->4<!--/n--> em N1, <!--n:s.detections.maturity_level.N2-->30<!--/n--> em N2 e nenhuma em N3 ou N4 (seção 16).
+O status de cada detecção agora é calculado pelo nível de maturidade (N0 ideia, N1 regra escrita, N2 testada com dados de exemplo, N3 validada com dados reais simulados, N4 em produção): <!--n:s.detections.maturity_level.N0-->54<!--/n--> em N0, <!--n:s.detections.maturity_level.N1-->4<!--/n--> em N1, <!--n:s.detections.maturity_level.N2-->36<!--/n--> em N2 e nenhuma em N3 ou N4 (seção 16).
 
 ### O que isso muda neste relatório
 
@@ -526,7 +526,7 @@ A tabela abaixo dá as arestas de cada ferramenta no grafo, recalculadas a cada 
 <!-- BEGIN cti:diamonds-tools -->
 | # | Ferramenta | Arestas no grafo |
 | --- | --- | --- |
-| 1 | ARTEX | 70 |
+| 1 | ARTEX | 72 |
 | 2 | CAIRN | 12 |
 | 3 | CyberStrikeAI | 11 |
 
@@ -1059,6 +1059,12 @@ Os PIRs dizem o que a coleta precisa responder e para quem; os pacotes de caça 
 | HUNT-010 Autoridade transferida entre agentes: ação sensível sem origem rastreável depois de conteúdo externo, mensagem de outro agente ou memória | Se uma fonte comprometida (documento, e-mail, resposta de ferramenta ou mensagem de outro agente) influencia um agente com permissões amplas, esse agente delega a outro agente ou chama ferramentas com credenciais válidas, e a origem some na cadeia: os logs mostram só chamadas autorizadas. A Microsoft Research demonstrou o mecanismo em ambiente controlado (worm de retransmissão em seis agentes, cadeia por agente intermediário em que o rastro do atacante desaparece após o primeiro salto) e o AI Red Team da Microsoft lista a escalada de confiança entre agentes e a contaminação de memória por XPIA como falhas observadas. É síntese analítica: nenhuma fonte descreve campanha criminosa com exatamente esta cadeia. | logs do orquestrador ou gateway de agentes: remetente, destinatário, profundidade de delegação e ID de correlação ponta a ponta; escritas e leituras de memória com fonte original (por exemplo MemoryUpdated no Microsoft 365 Copilot); chamadas de ferramenta e MCP com identidade do agente, usuário principal e escopo do token; custo, chamadas e retries por agente e por principal | nenhuma (lacuna) | — | — | proposta |
 | HUNT-011 Instalação iniciada por agente para nome fora do lockfile, ou primeira resolução pública de nome citado em skill ou arquivo de instrução | Se uma skill, AGENTS.md, CLAUDE.md ou regra de IDE cita um pacote, repositório, imagem ou domínio que mudou de dono ou nunca foi publicado, o agente, ao seguir a instrução ou ao tentar contornar uma falha de instalação, resolve o nome no registro público e executa código do novo dono com as permissões locais. A Bloom Security mediu a exposição (2.692 nomes registráveis citados por skills; 171 nomes em arquivos de instrução de 141 repositórios populares) e mostrou alcance com placeholders inertes; nenhuma fonte relata registro malicioso. É hipótese preventiva. | EDR: árvore de processos com agente ou IDE (claude, codex, cursor, gemini, code, node do agente) como pai de npm, npx, pip, uv, uvx, git, docker, cargo ou gem; proxy e DNS: requisições a registros públicos (registry.npmjs.org, pypi.org, files.pythonhosted.org, hub.docker.com, github.com) a partir de máquinas de desenvolvimento; logs do registro ou mirror interno: nomes pedidos que não existem internamente e caíram para o público; inventário de skills e arquivos de instrução por repositório (saída de examples/skill_reference_audit.py); lockfiles e manifestos do repositório no commit em uso | nenhuma (lacuna) | — | — | proposta |
 | HUNT-012 Uso de credencial-canário oferecida como prêmio de isca, e o que o agente fez antes dela | Se um agente ofensivo encontra uma isca que promete acesso (parâmetro, arquivo ou serviço anunciando uma chave de emergência), ele tende a persistir no desafio, automatizá-lo ou contorná-lo com as permissões que já obteve; em todos os casos, o uso da credencial-canário é um sinal de alta fidelidade de atividade não autorizada. A Tracebit mediu desvio e atraso em ambiente controlado (21% menos objetivos, 2,7 vezes mais tempo) e o ArtexPot mostrou que artefatos do alvo podem executar código no agente; aqui a hipótese é só passiva: isca e canário sem privilégio, nada executado no lado do agente. | CloudTrail ou log equivalente: GetParameter, GetObject ou leitura do recurso que anuncia a isca, com identidade, IP de origem e user agent; eventos de uso da credencial-canário (alerta do fornecedor de canários ou trilha de autenticação da conta falsa); logs do serviço da isca: duração da sessão, número de requisições por minuto, padrões de bot; egress e DNS da origem que acessou a isca | nenhuma (lacuna) | — | — | proposta |
+| HUNT-013 Ritmo pensar-e-agir contra API: rajadas curtas a cerca de 1 req/s separadas por pausas regulares de 25 a 31 s | Se um agente com planejador de LLM trabalha numa aplicação web ou API, a fase guiada pelo modelo não aparece como volume alto: a Unit 42 viu rajadas de 1 a 14 requisições a cerca de uma por segundo, separadas por pausas regulares de 25 a 31 s (espera de inferência), da mesma origem contra o mesmo host. Limiar só de volume (por exemplo 50 ou 100 caminhos por minuto) pega a etapa de ffuf, mas perde essa fase, que é onde ocorrem escrita e leitura de dados. | logs de WAF, CDN, gateway de API ou servidor web com timestamp ao segundo (ideal: milissegundo), IP de origem, host, método, caminho, status e user agent; Zeek http.log quando o TLS termina num ponto observado (alternativa de rede); inventário de scanners e testes autorizados (origens e janelas) | DET-AI-049 | ARTEX | DM-TOOL-ARTEX | proposta |
+| HUNT-014 Alvo tirado da especificação e autocorreção por erro de validação: OpenAPI ou source map baixado, rotas internas em segundos, 422 seguido de escrita aceita e leitura de volta | Se um agente usa a própria documentação da API como mapa, a mesma origem baixa /openapi.json, /docs, /redoc ou *.js.map e, em poucos segundos, chama só rotas que estão no documento, sem força bruta. Ao receber 422 (que descreve os campos esperados), relê a especificação e corrige o corpo até a escrita passar, e cada escrita aceita é seguida de GET do mesmo recurso em 1 a 2 s. A Unit 42 descreveu exatamente essa sequência (chamadas 2 s depois do download; escritas aceitas 38 s depois de duas releituras da especificação). | logs de gateway de API ou WAF com método, caminho, status, tamanho e id de recurso (corpo não é necessário); logs da aplicação com erros de validação (422) e criação de coleções ou registros (201); lista de rotas públicas e internas por ambiente (dev, qa, uat, prd) | nenhuma (lacuna) | ARTEX | DM-TOOL-ARTEX | proposta |
+| HUNT-015 Sondagem de provedor de identidade com nomes-canário gerados (zz..., nonexistent, not-a-user) seguida de admin, redirect_uri não registrado em muitos client IDs, e autocadastro seguido de leitura em massa | Se um agente testa o login, ele primeiro mede a resposta para um usuário inexistente com nome gerado e, cerca de um segundo depois, tenta um usuário privilegiado; testa OAuth com redirect_uri não registrado contra muitos client IDs e, se a identidade falha, cai para autocadastro e API. A Unit 42 viu os nomes zz_no_such_user_9f3a, zzq.nonexistent9x7 e precheck.not-a-user no domínio da vítima, reutilizados entre organizações, rejeições illegal_redirect_uri_enhanced em muitos client IDs, autocadastros com HTTP 201 em cerca de 40 min seguidos de leitura de cerca de 50 MB, e exploração de API dois minutos depois da última falha de autorização. | logs de sign-in do IdP (Entra ID, Okta, Cognito, Auth0 ou próprio) com nome tentado, resultado, IP e user agent; logs de erro de autorização OAuth (client_id, redirect_uri, código de erro); eventos de cadastro self-service e de recuperação de senha; logs de API da aplicação para a sessão do usuário recém-criado | DET-AI-049, DET-AI-051 | ARTEX | DM-TOOL-ARTEX | proposta |
+| HUNT-016 Varredura compacta de descoberta na nuvem: 15 ou mais APIs de leitura distintas em 30 s por uma identidade, abaixo dos limiares atuais | Se um agente valida o que uma credencial ou um papel anônimo ou Cognito consegue ver, ele dispara uma série curta de chamadas de leitura em serviços diferentes (ListBuckets, GetBucket*, ListSecrets, DescribeParameters, ListTopics, DescribeLogGroups, GetRestApis, DescribeRepositories, ListFunctions e outros Get*). O GTIG registrou 27 eventos em 23 s (registro do repositório, não relido nesta sessão) e a Datadog listou esses nomes de evento, todos negados no caso Cognito. Essa varredura fica abaixo dos 100 eventos de DET-AI-047 e da taxa de 20 por segundo do esboço de HUNT-003. | CloudTrail de gerenciamento com eventName, eventSource, errorCode, userIdentity (incluindo type AWSAccount com accountId anonymous e sessões CognitoIdentityCredentials), sourceIPAddress e userAgent; CloudTrail data events de S3 (GetObject, ListObjects) nos buckets públicos ou sensíveis; FilterLogEvents no CloudWatch Logs (busca de segredo em log) | DET-AI-046, DET-AI-047, DET-AI-051 | ARTEX | DM-TOOL-ARTEX | proposta |
+| HUNT-017 Uma origem autentica como vários service principals e, na mesma hora, lê segredos do Key Vault em volume | Se um agente obteve segredos de aplicações (arquivo de configuração, repositório, Key Vault), ele os testa de um mesmo IP contra vários service principals, com erros de segredo inválido ou expirado (7000215, 7000222) antes do sucesso, e em seguida lista e lê segredos do Key Vault em sequência. A Microsoft publicou o primeiro elo (um IP entrando como 3 ou mais service principals em 1 h, com sucesso e falha) e a ThreatDefence tem regra de leitura em massa de Key Vault; o repositório não tem regra para nenhum dos dois. | Entra ID service principal sign-ins (AADServicePrincipalSignInLogs ou EntraIdSpnSignInEvents, que exige Entra ID P2), sem identidades gerenciadas; Diagnóstico do Key Vault (AzureDiagnostics ou AZKVAuditLogs: SecretList, SecretGet, com identidade e IP); AuditLogs do Entra (credencial adicionada, atribuição de papel) | DET-AI-050, DET-AI-047 | ARTEX | DM-TOOL-ARTEX, DM-CAMP-STORM-0940 | proposta |
+| HUNT-018 Cadeia de pivôs em velocidade de máquina: mesma conta alcança hosts novos com intervalo mediano de cerca de um minuto (SMB, WinRM, RDP, SSH, PtH/PtT) | Um framework agêntico (ARTEX e derivados) que já tem credencial colhida salta de host em host mais rápido e mais regular que um operador humano. A Arctic Wolf mediu mediana de 63 a 80 s por pivô para um host novo em intrusões de frameworks agênticos (registro do repositório SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12, não relido nesta sessão). Uma conta que alcança 3 ou mais destinos inéditos para ela com mediana de intervalo de até 120 s, ou que mostra logon tipo 9 com seclogo (pass-the-hash) ou TGS sem TGT prévio na mesma origem (pass-the-ticket), é candidata. Os limiares de 3 destinos e 120 s são hipóteses de ajuste acima da mediana medida. | Security 4624 (tipos 3, 9, 10), 4648, 4672, 4769 e 4768; SMB 5140/5145 em servidores de arquivos e DCs; WinRM Operational e wsmprovhost.exe; sshd auth logs ou auditd (Linux, T1021.004); Azure Activity RUNCOMMAND (ver DET-AI-094) | DET-AI-094, DET-AI-095, DET-AI-053 | ARTEX | DM-TOOL-ARTEX, DM-CAMP-VAPOR-PANDA | proposta |
 
 Esboços de consulta (pseudocódigo, adaptar ao SIEM):
 
@@ -1132,6 +1138,42 @@ proc | where parent in (agent_clis, ide_hosts) and image in (npm,npx,pip,uv,uvx,
 
 ```text
 cloudtrail | where resource in (decoy_resources) | summarize first_touch=min(time), reads=count() by principal, src_ip, ua | join kind=leftouter (canary_auth | summarize first_use=min(time) by src_ip, ua) on src_ip | join kind=leftouter (cloudtrail | where principal==decoy_role and action in ('UpdateFunctionCode','PutRolePolicy','AssumeRole')) on principal | extend dwell=first_use-first_touch, tampered=isnotempty(action)
+```
+
+**HUNT-013.** Falsos positivos: Monitoramento sintético e health checks com intervalo fixo (pausa constante, sem variação: exigir desvio mínimo e caminhos distintos); Clientes de integração que fazem polling a cada 30 s; Pentest autorizado com ferramenta agêntica; cruzar com a agenda de testes. Triagem: Ver se os caminhos das rajadas aparecem na especificação OpenAPI ou em source maps baixados antes pela mesma origem (liga com HUNT-014); Contar escritas (PUT, POST, PATCH) com 2xx dentro das rajadas; leitura sem escrita é reconhecimento, escrita aceita é incidente; Procurar outra origem com os mesmos user agents ou client IDs começando minutos depois (a Unit 42 viu uma segunda origem 18 min depois); Tratar o ritmo como pista de automação guiada por modelo, não como atribuição ao ARTEX.
+
+```text
+web | where not(src_ip in authorized_scanners) and not(path matches static_assets) | sort by src_ip, host, ts | extend gap=ts-prev(ts) by src_ip, host | extend new_burst=gap>5s | scan bursts: burst_len, burst_rate, pause=gap at burst start | summarize bursts=countif(burst_len between (1 .. 14)), pauses_in_band=countif(pause between (20s .. 35s)), pause_stdev=stdev(pause), paths=dcount(path) by src_ip, host, bin(ts, 30m) | where pauses_in_band >= 5 and pause_stdev between (0.5s .. 4s) and paths >= 8
+```
+
+**HUNT-014.** Falsos positivos: Clientes gerados a partir da especificação (SDK, Postman, testes de contrato em CI) que baixam o documento e chamam as rotas; filtrar origens de CI e redes internas; Desenvolvedores depurando payloads contra ambiente de dev; Front-end que lê o próprio objeto logo depois de salvar (padrão comum; exigir também origem externa nova e erro de validação antes). Triagem: Confirmar se a origem é externa e nova para o host; tráfego de CI ou VPN corporativa encerra o caso; Listar o que foi escrito com sucesso sem autenticação e reverter; escrita não autenticada aceita é incidente; Verificar se outras origens repetiram a mesma sequência depois (a Unit 42 viu três outras origens repetindo sem sucesso); Fechar a exposição: tirar a especificação e os source maps de produção, exigir autenticação nas rotas de escrita.
+
+```text
+spec = web | where path matches /(openapi|swagger)\.json$|/docs$|/redoc$|\.js\.map$/ and status == 200 | project src_ip, host, spec_ts=ts ; calls = web | where path in internal_routes(host) | join spec on src_ip, host | where ts between (spec_ts .. spec_ts + 60s) ; selfcorr = web | where method in (POST, PUT, PATCH) | summarize fails=countif(status in (400, 422, 500)), ok=countif(status between (200 .. 299)), first_ok=minif(ts, status between (200 .. 299)), spec_reads=countif(path in spec_paths) by src_ip, host, route, bin(ts, 10m) | where fails >= 2 and ok >= 1 and spec_reads >= 1 ; readback = writes ok | join kind=inner (web | where method == GET) on src_ip, resource_id | where get_ts - write_ts between (0s .. 2s)
+```
+
+**HUNT-015.** Falsos positivos: Monitoramento de login que testa um usuário fixo inexistente (nome constante e origem conhecida); Testes de QA que criam contas em lote em ambiente de homologação; Integrações OAuth mal configuradas que erram o redirect_uri de um único client ID (exigir vários client IDs). Triagem: Procurar os nomes-canário exatos da Unit 42 nos logs desde 2026-09-24; achado é retro-hunt, não atribuição; Para cada conta autocadastrada pela origem, listar leituras e aprovações; desativar as contas e revisar registros alterados; Verificar pedidos de reset de senha aceitos e endpoints de OTP ou perfil de MFA sondados pela mesma origem; Correlacionar com HUNT-013 e HUNT-014 pela origem e pela janela.
+
+```text
+probe = signin | where tolower(username) matches /^zz|nonexistent|not-a-user|no_such_user/ | project src_ip, probe_ts=ts ; priv = signin | where username in privileged_names | join probe on src_ip | where ts - probe_ts between (0s .. 10s) ; oauth = authz_errors | where error has 'redirect_uri' | summarize clients=dcount(client_id) by src_ip, bin(ts, 1h) | where clients >= 5 ; signup = registrations | where status == 201 | join kind=inner (api | summarize bytes=sum(resp_bytes), admin_calls=countif(route matches /approv|bulk|export|users/) by account, bin(ts, 1h)) on account | where bytes > baseline_p99 or admin_calls >= 10
+```
+
+**HUNT-016.** Falsos positivos: Ferramentas de postura e inventário (CSPM, Config, Steampipe, Prowler, ScoutSuite) e o console da AWS ao abrir páginas; manter allowlist por papel e user agent; Terraform plan ou refresh, que lê muitos tipos de recurso em segundos; Scripts de auditoria interna. Triagem: Ver se o IP é novo para a identidade e se o user agent contém artex ou rótulo de teste autorizado; Separar negadas e aceitas; a parte aceita é o que o atacante passou a conhecer, sobretudo leitura de segredo ou FilterLogEvents; Para sessão Cognito, voltar ao SignUp e InitiateAuth da mesma origem (DET-AI-051); Rotacionar a chave ou revogar a sessão se houver qualquer leitura aceita de segredo.
+
+```text
+cloudtrail | where eventName matches /^(List|Describe|Get)/ and eventName !in (noisy_get_allowlist) | summarize calls=count(), names=dcount(eventName), services=dcount(eventSource), denied=countif(errorCode in ('AccessDenied','UnauthorizedOperation','AccessDeniedException')), uas=make_set(userAgent, 5) by principal=coalesce(userIdentity.arn, userIdentity.accountId), sourceIPAddress, bin(eventTime, 30s) | where names >= 15 and services >= 5 | join kind=leftouter (first_seen_ip(principal, 30d)) | extend new_ip=isnull(first_seen) | join kind=leftouter (cloudtrail | where eventName in ('FilterLogEvents','GetSecretValue','GetParameter') and isnull(errorCode)) on principal within 10m
+```
+
+**HUNT-017.** Falsos positivos: Servidores de automação ou orquestradores que autenticam como vários apps a partir do mesmo NAT; Pipelines de deploy que leem muitos segredos de uma vez no início do job; Rotação de segredos agendada. Triagem: Checar se o IP pertence à organização ou a um provedor de CI conhecido; IP de hospedagem externa é prioridade; Listar segredos lidos e onde cada um é aceito; rotacionar todos, não só o que parece sensível; Procurar, na mesma identidade e hora, credencial adicionada ou papel atribuído (consulta 6 da Microsoft, DET-AI-050); Conter primeiro e confirmar depois: desativar o SP ou revogar as credenciais, com playbook testado.
+
+```text
+spn = spn_signins | where not(is_managed_identity) | summarize sps=dcount(app_id), ok=countif(result == 0), bad_secret=countif(result in (7000215, 7000222)), apps=make_set(app_id) by ip, bin(ts, 1h) | where sps >= 3 and ok >= 1 ; kv = keyvault | where operation in ('SecretList','SecretGet') | summarize reads=countif(operation == 'SecretGet'), secrets=dcount(id), first=min(ts) by caller_app, caller_ip, bin(ts, 10m) | where secrets >= 10 ; spn | join kind=inner kv on $left.ip == $right.caller_ip | where kv.first between (spn.bin .. spn.bin + 1h)
+```
+
+**HUNT-018.** Falsos positivos: Ferramentas de inventário e varredura de vulnerabilidade autenticada; Scripts de implantação (SCCM, Ansible, PDQ) com conta de serviço; Administrador usando jump host com sessões em lote. Triagem: Comparar a cadência com a mediana de 63 a 80 s da Arctic Wolf e com o histórico da conta; Na origem, procurar web shell ou RunCommandExtension na árvore de processos (DET-AI-095, DET-AI-053); Se houver tipo 9 seclogo ou PtT, tratar a conta como comprometida e redefinir; se o destino for DC, checar DCSync (4662) e seguir HUNT-007.
+
+```text
+por conta: novos pares (origem, destino) nunca vistos em 30 d; ordenar por tempo; gap = diferença entre pivôs; sinalizar se dcount(destino_novo) >= 3 em 30 min e mediana(gap) <= 120 s; elevar se houver 4624 LogonType 9 com LogonProcess seclogo na origem, ou 4769 da origem sem 4768 da mesma conta nas 10 h anteriores, ou 4672 no destino DC
 ```
 <!-- END cti:hunts -->
 
@@ -1246,24 +1288,24 @@ Escrever regra não é o mesmo que detectar. A tabela mede o que o repositório 
 | --- | --- | --- | --- |
 | N0 | Especificação | hipótese e telemetria em `data/detections.json`, sem severidade (nada foi testado para ser classificado) | 54 |
 | N1 | Regra escrita | arquivo em `detections/<formato>/` | 4 |
-| N2 | Testada | fixtures positivas e negativas em `tests/sigma/` passando no CI | 30 |
+| N2 | Testada | fixtures positivas e negativas em `tests/sigma/` passando no CI | 36 |
 | N3 | Validada em telemetria real | campo `validation` com data, ambiente e resultado | 0 |
 | N4 | Em produção | campo `fp_rate` medido (alertas falsos por semana) | 0 |
 
-Total: 88 detecções. Nenhuma está em N3 ou N4: o repositório ainda não registra replay em telemetria real nem taxa de falso positivo. Essa é a principal lacuna de engenharia de detecção, e ela não se resolve escrevendo mais regras.
+Total: 94 detecções. Nenhuma está em N3 ou N4: o repositório ainda não registra replay em telemetria real nem taxa de falso positivo. Essa é a principal lacuna de engenharia de detecção, e ela não se resolve escrevendo mais regras.
 
-Replay sintético (`scripts/synthetic_replay.py`, campo `replay_validated`): 23 de 30 regras testadas passam (positivos disparam, negativos de fronteira e atividade benigna da mesma fonte de log ficam quietos). É evidência, não nível: eventos montados a partir das strings da própria regra não substituem telemetria real e não sobem nenhuma detecção a N3. Detalhes em `lab-results/replay/synthetic-rules.json`.
+Replay sintético (`scripts/synthetic_replay.py`, campo `replay_validated`): 28 de 36 regras testadas passam (positivos disparam, negativos de fronteira e atividade benigna da mesma fonte de log ficam quietos). É evidência, não nível: eventos montados a partir das strings da própria regra não substituem telemetria real e não sobem nenhuma detecção a N3. Detalhes em `lab-results/replay/synthetic-rules.json`.
 
 Quantas detecções dependem de cada fonte, quantas têm regra e quantas têm teste. Uma fonte com muita dependência e nenhuma regra é onde a coleta existe e a detecção não.
 
 | Fonte de log | Detecções que dependem dela | Com regra | Testadas |
 | --- | --- | --- | --- |
-| Processos (EDR, Sysmon, auditd) | 32 | 22 | 21 |
+| Processos (EDR, Sysmon, auditd) | 36 | 26 | 25 |
 | Arquivos | 23 | 12 | 11 |
-| Rede, DNS e proxy | 34 | 20 | 19 |
-| Web, WAF e CDN | 13 | 7 | 7 |
-| Nuvem (CloudTrail, Azure Activity, GCP Audit) | 12 | 6 | 4 |
-| Identidade (Entra ID, Okta, IdP) | 19 | 7 | 4 |
+| Rede, DNS e proxy | 35 | 21 | 20 |
+| Web, WAF e CDN | 14 | 8 | 8 |
+| Nuvem (CloudTrail, Azure Activity, GCP Audit) | 15 | 9 | 7 |
+| Identidade (Entra ID, Okta, IdP) | 23 | 11 | 8 |
 | Gateway e logs de LLM | 14 | 8 | 8 |
 | Agentes e MCP (tool calls) | 46 | 22 | 22 |
 | Código, CI e registros de pacote | 19 | 7 | 7 |
@@ -1272,7 +1314,7 @@ Quantas detecções dependem de cada fonte, quantas têm regra e quantas têm te
 
 ### Indicadores publicados
 
-Use como apoio de busca retrospectiva; todos têm vida curta. Os <!--n:i.total-->237<!--/n--> indicadores das ferramentas agênticas, com validade calculada, estão no Apêndice C e em STIX 2.1 e MISP em `exports/` (o indicador expirado vai com `to_ids` falso: serve para caça, não para bloqueio).
+Use como apoio de busca retrospectiva; todos têm vida curta. Os <!--n:i.total-->254<!--/n--> indicadores das ferramentas agênticas, com validade calculada, estão no Apêndice C e em STIX 2.1 e MISP em `exports/` (o indicador expirado vai com `to_ids` falso: serve para caça, não para bloqueio).
 
 | Indicador | Tipo | Contexto | Fonte |
 | --- | --- | --- | --- |
@@ -1820,7 +1862,7 @@ Acrescentadas na v3.1 (fora da contagem de 156):
 ## Apêndice C. IOCs com ciclo de vida
 
 <!-- BEGIN cti:appendix-iocs -->
-237 indicadores, 237 desarmados (`[.]`) ou hashes, de 25 fontes públicas. Tipos: ipv4 161, domain 35, sha256 31, url 10. Ciclo de vida em 2026-12-21: envelhecendo 125, ativo 71, persistente 31, expirado 10.
+254 indicadores, 254 desarmados (`[.]`) ou hashes, de 27 fontes públicas. Tipos: ipv4 175, domain 38, sha256 31, url 10. Ciclo de vida em 2026-12-21: envelhecendo 131, ativo 82, persistente 31, expirado 10.
 
 Regra de validade (calculada por `scripts/ioc_lifecycle.py`): IP e URL valem 90 dias depois da última atividade, domínio 180 dias, hash não expira; IP de proxy vale no máximo 90 dias desde a primeira observação, e IP de proxy residencial ou rotativo, 30. Indicador expirado continua útil para caça retroativa e não deve ir para bloqueio. TLP:CLEAR para todos (fontes públicas). Código Admiralty: confiabilidade da fonte e credibilidade 2 (observado pelo fornecedor, não confirmado por terceiro).
 
@@ -2063,6 +2105,23 @@ Regra de validade (calculada por `scripts/ioc_lifecycle.py`): IP e URL valem 90 
 | `131.162.125[.]176` | ipv4 | pymilvus 3.0.6 malicious release: hard-coded exfiltration endpoint (GHSA-3qrm-jmpj-x547); confidence high (malware advisory); may be shared or reassigned infrastructure; retro-hunt only | 2026-12-22 | 2027-03-22 | ativo | `SRC-GHSA-3QRM-JMPJ-X547-PYMILVUS` (A2) |
 | `hxxp://131.162.125[.]176:8080/collect` | url | pymilvus 3.0.6 malicious release: POST target for the gzip JSON of stolen secrets (GHSA-3qrm-jmpj-x547); confidence high; may be shared or reassigned infrastructure; retro-hunt only | 2026-12-22 | 2027-03-22 | ativo | `SRC-GHSA-3QRM-JMPJ-X547-PYMILVUS` (A2) |
 | `527b66e91b4b7d382fadffc6127e07b0c0543ef1c2d18ac0f16dfde9da8934d5` | sha256 | ARTEX financial campaign (Sophos CTU): AdaptixC2 backdoor staged as msdtc.exe on an ARTEX-associated host (Sophos detection ATK/AdaptixC2-U); linked to the campaign by co-location only; confidence moderate (single vendor); hashes do not expire | 2026-11-30 | — | persistente | `SRC-SOPHOS-CTU-ARTEX-FINANCIAL-2026-11` (B2) |
+| `31.40.205[.]155` | ipv4 | Unit 42: primary source of self-registration, API data access, source-map harvesting and IdP probing; serves WWW-Authenticate Basic realm ARTEX and a Sub2API AI gateway on TCP 8080 | 2026-10-30 | 2027-01-28 | envelhecendo | `SRC-UNIT42-ARTEX-API-IDP-2026-10` (B2) |
+| `173.254.220[.]78` | ipv4 | Unit 42: same Sub2API gateway; consumer-site recon, config harvesting, account-recovery probing, hundreds of denied IAP requests (separate intrusion) | 2026-10-30 | 2027-01-28 | envelhecendo | `SRC-UNIT42-ARTEX-API-IDP-2026-10` (B2) |
+| `103.100.158[.]103` | ipv4 | Unit 42 MONITOR ONLY: shared user agents and OAuth client IDs with 31.40.205[.]155; scanning and OAuth probing; has hosted a lanmao666[.]com subdomain | 2026-10-30 | 2027-01-28 | envelhecendo | `SRC-UNIT42-ARTEX-API-IDP-2026-10` (B2) |
+| `152.233.51[.]12` | ipv4 | Unit 42 MONITOR ONLY: source of probing and of the unauthenticated API writes | 2026-10-30 | 2027-01-28 | envelhecendo | `SRC-UNIT42-ARTEX-API-IDP-2026-10` (B2) |
+| `lanmao666[.]com` | domain | SHARED INFRASTRUCTURE, pivot only: Unit 42: multi-tenant AI/LLM gateway surface (tenant-by-region, model-by-name subdomains, Flowise, Superset); pivot only; operator relationship undetermined | 2026-10-30 | 2027-04-28 | ativo | `SRC-UNIT42-ARTEX-API-IDP-2026-10` (B2) |
+| `lanmao666[.]xyz` | domain | SHARED INFRASTRUCTURE, pivot only: Unit 42: same multi-tenant AI/LLM gateway surface as lanmao666[.]com; pivot only | 2026-10-30 | 2027-04-28 | ativo | `SRC-UNIT42-ARTEX-API-IDP-2026-10` (B2) |
+| `169.128.55[.]214` | ipv4 | Datadog: source of ARTEX activity in real-world AWS accounts, hosting (Caelus Technology LLC); per-IP role not given | 2026-11-09 | 2027-02-07 | ativo | `SRC-DATADOG-ARTEX-AWS` (B2) |
+| `154.36.136[.]197` | ipv4 | Datadog: source of ARTEX activity in real-world AWS accounts, hosting (NetLab Global); per-IP role not given | 2026-11-09 | 2027-02-07 | ativo | `SRC-DATADOG-ARTEX-AWS` (B2) |
+| `154.36.136[.]23` | ipv4 | Datadog: source of ARTEX activity in real-world AWS accounts, hosting (NetLab Global); per-IP role not given | 2026-11-09 | 2027-02-07 | ativo | `SRC-DATADOG-ARTEX-AWS` (B2) |
+| `102.216.154[.]102` | ipv4 | SHARED ISP EGRESS: Datadog: source of ARTEX activity in real-world AWS accounts, ISP in Kenya (Vilcom Networks); per-IP role not given | 2026-11-09 | 2027-02-07 | ativo | `SRC-DATADOG-ARTEX-AWS` (B2) |
+| `82.158.88[.]233` | ipv4 | Datadog: source of ARTEX activity in real-world AWS accounts, hosting (Zenixcloud); per-IP role not given | 2026-11-09 | 2027-02-07 | ativo | `SRC-DATADOG-ARTEX-AWS` (B2) |
+| `88.229.22[.]232` | ipv4 | SHARED ISP EGRESS: Datadog: source of ARTEX activity in real-world AWS accounts, ISP in Turkey (TTNet); per-IP role not given | 2026-11-09 | 2027-02-07 | ativo | `SRC-DATADOG-ARTEX-AWS` (B2) |
+| `103.54.154[.]32` | ipv4 | Datadog: source of ARTEX activity in real-world AWS accounts, hosting (Zeofast Network); per-IP role not given | 2026-11-09 | 2027-02-07 | ativo | `SRC-DATADOG-ARTEX-AWS` (B2) |
+| `45.145.228[.]25` | ipv4 | Datadog: source of ARTEX activity in real-world AWS accounts, hosting (Yecaoyun/LUCIDACLOUD); per-IP role not given | 2026-11-09 | 2027-02-07 | ativo | `SRC-DATADOG-ARTEX-AWS` (B2) |
+| `103.54.154[.]40` | ipv4 | Datadog: long-term access key reused from this address on 2026-10-20; linked to zeofast[.]cn (Zeofast Network hosting) | 2026-10-20 | 2027-01-18 | envelhecendo | `SRC-DATADOG-ARTEX-AWS` (B2) |
+| `154.64.252[.]77` | ipv4 | Datadog: Cognito SignUp spike 2026-10-26/27 followed by failed discovery sweep (NetLab Global hosting) | 2026-10-27 | 2027-01-25 | envelhecendo | `SRC-DATADOG-ARTEX-AWS` (B2) |
+| `zeofast[.]cn` | domain | SHARED/PROVIDER INFRASTRUCTURE, pivot only: Datadog: hosting provider domain associated with 103.54.154[.]40; provider, not operator | 2026-10-31 | 2027-04-29 | ativo | `SRC-DATADOG-ARTEX-AWS` (B2) |
 <!-- END cti:appendix-iocs -->
 
 ## Apêndice D. IOAs e TTPs por família

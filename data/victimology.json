@@ -47,9 +47,9 @@
       "VE"
     ],
     "counts": {
-      "entries": 447,
+      "entries": 448,
       "with_sector_and_region": 6,
-      "sector_not_stated": 440,
+      "sector_not_stated": 441,
       "region_not_stated": 293,
       "latam": 43,
       "brazil": 26
@@ -559,7 +559,7 @@
     {
       "sector": "não informado",
       "region": "GLOBAL",
-      "count": 37,
+      "count": 38,
       "records": [
         "CAMPAIGN-VAPOR-PANDA-ARTEX",
         "CAMPAIGN-FBI-SI-AUTOMATED-INTRUSIONS-2026",
@@ -596,6 +596,7 @@
         "INCIDENT-MSFT-EXPOSED-AOF-OPERATOR-SERVERS-2026-12",
         "INCIDENT-GROUPIB-AI-AGENT-FINANCIAL-SECTOR-2026",
         "INCIDENT-PAPERCUT-AI-GENERATED-ZERO-DAY-ATTACKS-2026-12",
+        "INCIDENT-IVANTI-CLOUD-ITSM-SUSPENDED-2026-12",
         "DM-TOOL-ARTEX",
         "DM-TOOL-CYBERSTRIKEAI"
       ]
@@ -3303,7 +3304,7 @@
       "record": "CAMPAIGN-ARTEX-IDENTITY-WORKFLOWS",
       "kind": "campaign",
       "name": "ARTEX abuse of password-reset pages and exposed APIs to reach cloud access",
-      "date": "2026-10",
+      "date": "2026-09-24",
       "confidence": "moderate",
       "evidence_status": "assessed",
       "sectors": [],
@@ -11031,6 +11032,28 @@
         {
           "sector": "não informado",
           "region": "CH"
+        }
+      ]
+    },
+    {
+      "id": "INCIDENT-IVANTI-CLOUD-ITSM-SUSPENDED-2026-12",
+      "record": "INCIDENT-IVANTI-CLOUD-ITSM-SUSPENDED-2026-12",
+      "kind": "incident",
+      "name": "Ivanti suspends cloud ITSM after stolen customer integration credentials are used against Microsoft 365 tenants",
+      "date": "2026-12-17",
+      "confidence": "moderate",
+      "evidence_status": "observed",
+      "sectors": [],
+      "regions": [
+        "GLOBAL"
+      ],
+      "unmapped": [],
+      "pairing": "cross",
+      "diamond": null,
+      "pairs": [
+        {
+          "sector": "não informado",
+          "region": "GLOBAL"
         }
       ]
     },

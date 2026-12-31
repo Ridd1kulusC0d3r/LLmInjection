@@ -45,7 +45,7 @@ Fonte: `data/indicators-warnings.json`. Builder: `python3 scripts/build_indicato
 
 | Sinal | Efeito | Situação | Onde observar | Evidência | Confiança |
 | --- | --- | --- | --- | --- | --- |
-| **IW-011** Fonte primária mostra infraestrutura comum (mesmo console, chave de API de modelo ou sequência de intent IDs) entre dois atores nomeados que usam ARTEX. PIR: PIR-04. Os clusters da exposição são detalhe de build compartilhado, não atribuição; não contam para este sinal. | diminui | não observado (2026-12-21) | FEED-OFFENSIVE-AGENCY-STATS, FEED-AI-ACTOR-TRACKER; Clusters de exposição (data/exposure/offensive-agency.json, c2_same_ip e clusters) | base: `ACH-01` | alta |
+| **IW-011** Fonte primária mostra infraestrutura comum (mesmo console, chave de API de modelo ou sequência de intent IDs) entre dois atores nomeados que usam ARTEX. PIR: PIR-04. Os clusters da exposição são detalhe de build compartilhado, não atribuição; não contam para este sinal. Candidato visto e não contado: a Unit 42 achou o mesmo gateway Sub2API em 31[.]40[.]205[.]155 e 173[.]254[.]220[.]78 em intrusões de organizações diferentes (única sobreposição, por co-localização), mas não entre dois atores nomeados (SRC-UNIT42-ARTEX-API-IDP-2026-10). | diminui | não observado (2026-12-31) | FEED-OFFENSIVE-AGENCY-STATS, FEED-AI-ACTOR-TRACKER; Clusters de exposição (data/exposure/offensive-agency.json, c2_same_ip e clusters) | base: `ACH-01` | alta |
 | **IW-012** Novo ator, de nexo ou motivação diferente dos já registrados, publicado usando a mesma ferramenta tier A. PIR: PIR-04. Espionagem (VAPOR PANDA), identidade e nuvem (Storm-0940) e crime financeiro (Sophos) com a mesma ferramenta. | aumenta | observado (2026-12-21) | FEED-AI-ACTOR-TRACKER, FEED-LLMI-DAILY-DIGEST; Relatórios de fornecedor; relationships uses-tool | `CAMPAIGN-VAPOR-PANDA-ARTEX`, `CAMPAIGN-STORM-0940-ARTEX-CONNECTWISE`, `CAMPAIGN-SOPHOS-CTU-ARTEX-FINANCIAL`, `SRC-MSFT-ARTEX-DEFENDERS-2026-11` | alta |
 | **IW-013** Ação legal, sanção ou relatório que ligue o autor do projeto ou o vendedor da edição Pro à direção das campanhas. PIR: PIR-04. Indicador de mudança listado na ACH-01. | diminui | não observado (2026-12-21) | FEED-LLMI-DAILY-DIGEST; Comunicados de autoridades e de fornecedores | base: `ACH-01` | média |
 
@@ -97,7 +97,7 @@ Fonte: `data/indicators-warnings.json`. Builder: `python3 scripts/build_indicato
 
 | Sinal | Efeito | Situação | Onde observar | Evidência | Confiança |
 | --- | --- | --- | --- | --- | --- |
-| **IW-027** Linha mantida, fork ou kit do ARTEX passa a sortear ou remover o user agent e o título do console. RuoJi6 sorteia user agent desde 23/11 e ALKAID desde 15/12; o Arsenal Kit apaga o rótulo ARTEX-Assessment e os user agents padrão. | aumenta | observado (2026-12-21) | FEED-OFFENSIVE-AGENCY-STATS, FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS; Logs web e de WAF; acertos de DET-AI-048 | `SRC-OA-AGENT-ARTEX-2026-12`, `SRC-GH-ARTEX-ARSENAL-KIT-FILES`, `TOOL-ARTEX-ARSENAL-KIT` | média |
+| **IW-027** Linha mantida, fork ou kit do ARTEX passa a sortear ou remover o user agent e o título do console. RuoJi6 sorteia user agent desde 23/11 e ALKAID desde 15/12; o Arsenal Kit apaga o rótulo ARTEX-Assessment e os user agents padrão. A Unit 42 (atividade de 24/09 a 27/10) viu, na mesma origem, user agents de Chrome rotativos misturados a curl, python-requests e ffuf, sem rótulo ARTEX; a ligação ao ARTEX é comportamental. | aumenta | observado (2026-12-31) | FEED-OFFENSIVE-AGENCY-STATS, FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS; Logs web e de WAF; acertos de DET-AI-048 | `SRC-OA-AGENT-ARTEX-2026-12`, `SRC-GH-ARTEX-ARSENAL-KIT-FILES`, `TOOL-ARTEX-ARSENAL-KIT`, `SRC-UNIT42-ARTEX-API-IDP-2026-10` | média |
 | **IW-028** Taxa de acerto da DET-AI-048 estável em telemetria de terceiros depois de março de 2027. Depende de telemetria que o repositório não tem. | diminui | não observado (2026-12-21) | FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS; Acertos de DET-AI-048 no SIEM próprio ou de parceiros | base: `DET-AI-048` | baixa |
 
 ### KJ13: Novos ataques de cadeia de suprimentos via provedores de serviço gerenciado usarão frameworks agênticos na fase de identidade.
@@ -208,7 +208,7 @@ Fonte: `data/key-assumptions.json`. Builder: `python3 scripts/build_key_assumpti
 Fonte: `data/collection-gaps.json`. Builder: `python3 scripts/build_collection_gaps.py`. Consolida as lacunas dos diamantes (`data/diamond-model.json`), das ACH (`data/ach.json`), dos dossiês de ferramenta (`data/tool-dossiers/*.json`) e as que `scripts/cti_model.py` desenha como lacuna (fases da kill chain sem descrição, vértice vazio, caçada e IOA sem detecção). Cada lacuna existente aparece como origem de exatamente uma entrada; o `--check` falha se alguma ficar de fora.
 
 <!-- BEGIN cti:cg -->
-273 lacunas consolidadas de 277 origens em 2026-12-21; PIR-01 7, PIR-02 18, PIR-03 17, PIR-04 210, PIR-05 12, PIR-06 9. 255 entradas ainda com valores iniciais da regra de palavras-chave (revisão pendente).
+274 lacunas consolidadas de 278 origens em 2026-12-21; PIR-01 8, PIR-02 18, PIR-03 17, PIR-04 210, PIR-05 12, PIR-06 9. 256 entradas ainda com valores iniciais da regra de palavras-chave (revisão pendente).
 
 ### PIR-01: Frameworks agênticos ofensivos estão sendo usados contra o setor financeiro e de pagamentos no Brasil e na América Latina?
 
@@ -221,6 +221,7 @@ Fonte: `data/collection-gaps.json`. Builder: `python3 scripts/build_collection_g
 | **CG-147** | HUNT-004 sem regra de partida no repositório: Chamada de API de pagamento fora do fluxo da aplicação, com microtransferências. | HUNT-004 é a caçada da PIR-01 para o desenho CRAFTY FALCON e Pix; sem regra de partida, depende de consulta manual ao log do PSP. | telemetria: Telemetria do defensor (EDR, proxy, WAF, nuvem) ou de parceiro que rode a regra ou a caçada. | alta | aberta | modelo CTI `hunt.HUNT-004` |
 | **CG-163** | IOA sem detecção no repositório (PentestCode, HexStrike AI, Strix e frameworks sem nome): Comprometimento de fornecedor de ERP ou software seguido de exportação de certificados e-CNPJ e chaves privadas de clientes | Comportamento descrito sem regra que o detecte: a caça depende de consulta manual. Afeta a PIR-01. | telemetria: Telemetria do defensor (EDR, proxy, WAF, nuvem) ou de parceiro que rode a regra ou a caçada. | alta | aberta | modelo CTI `ioa.HUB-OTHERS.0` |
 | **CG-164** | IOA sem detecção no repositório (PentestCode, HexStrike AI, Strix e frameworks sem nome): Token de API Pix obtido com certificado de empresa a partir de origem incomum, seguido de leitura em massa de pagamentos recebidos | Comportamento descrito sem regra que o detecte: a caça depende de consulta manual. Afeta a PIR-01. | telemetria: Telemetria do defensor (EDR, proxy, WAF, nuvem) ou de parceiro que rode a regra ou a caçada. | alta | aberta | modelo CTI `ioa.HUB-OTHERS.1` |
+| **CG-280** | HUNT-014 sem regra de partida no repositório: Alvo tirado da especificação e autocorreção por erro de validação: OpenAPI ou source map baixado, rotas internas em segundos, 422 seguido de escrita aceita e leitura de volta. | Comportamento descrito sem regra que o detecte: a caça depende de consulta manual. Afeta a PIR-01. | telemetria: Telemetria do defensor (EDR, proxy, WAF, nuvem) ou de parceiro que rode a regra ou a caçada. | alta | aberta (revisão pendente) | modelo CTI `hunt.HUNT-014` |
 
 ### PIR-02: Qual falha de software de IA está sendo explorada agora e em quanto tempo depois da divulgação?
 
@@ -519,7 +520,7 @@ Fonte: `data/collection-gaps.json`. Builder: `python3 scripts/build_collection_g
 Fonte: `data/victimology.json`, gerado por `python3 scripts/build_victimology.py` a partir de incidentes, campanhas e diamantes. Setor ou região ausente aparece como "não informado"; o builder não deduz nenhum dos dois.
 
 <!-- BEGIN cti:victimology -->
-447 registros (campanhas, incidentes e diamantes de ferramenta). Setor e região conhecidos juntos: 6; setor não informado: 440; região não informada: 293. Com região no Brasil: 26; no foco Brasil e América Latina: 43.
+448 registros (campanhas, incidentes e diamantes de ferramenta). Setor e região conhecidos juntos: 6; setor não informado: 441; região não informada: 293. Com região no Brasil: 26; no foco Brasil e América Latina: 43.
 
 **Células com setor e região conhecidos (as mais frequentes).**
 
@@ -539,7 +540,7 @@ Fonte: `data/victimology.json`, gerado por `python3 scripts/build_victimology.py
 | Região | Registros |
 | --- | --- |
 | não informado | 309 |
-| GLOBAL | 40 |
+| GLOBAL | 41 |
 | US | 28 |
 | BR | 26 |
 | JP | 12 |

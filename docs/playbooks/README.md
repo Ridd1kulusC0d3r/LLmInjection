@@ -29,10 +29,10 @@ Sorted by priority, the techniques with the most missing defence first. `E` evid
 | [LLMI-T006](LLMI-T006.md) Data or Model Poisoning | demonstrated in research | 1 | 0 | 1 | 0 | 1 | 2 | 1 |
 | [LLMI-T007](LLMI-T007.md) RAG Knowledge Poisoning | demonstrated in research | 1 | 1 | 1 | 0 | 1 | 1 | 2 |
 | [LLMI-T002](LLMI-T002.md) Indirect Prompt Injection | observed in the wild | 0 | 43 | 1 | 5 | 4 | 8 | 10 |
-| [LLMI-T004](LLMI-T004.md) Sensitive Information Disclosure | observed in the wild | 0 | 26 | 2 | 3 | 2 | 1 | 3 |
+| [LLMI-T004](LLMI-T004.md) Sensitive Information Disclosure | observed in the wild | 0 | 26 | 2 | 4 | 2 | 1 | 3 |
 | [LLMI-T008](LLMI-T008.md) Agent Tool Misuse | observed in the wild | 0 | 69 | 6 | 7 | 4 | 2 | 4 |
 | [LLMI-T011](LLMI-T011.md) AI Software Supply Chain Compromise | observed in the wild | 0 | 52 | 2 | 8 | 7 | 1 | 1 |
-| [LLMI-T015](LLMI-T015.md) Agentic Attack Orchestration | observed in the wild | 0 | 154 | 1 | 7 | 6 | 2 | 2 |
+| [LLMI-T015](LLMI-T015.md) Agentic Attack Orchestration | observed in the wild | 0 | 154 | 1 | 13 | 6 | 2 | 2 |
 | [LLMI-T021](LLMI-T021.md) Agent Tool Poisoning and Rug Pull | observed in the wild | 0 | 15 | 1 | 1 | 3 | 3 | 1 |
 
 Pages with a worked example or hand-written notes: [LLMI-T008](LLMI-T008.md).

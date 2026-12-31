@@ -1,0 +1,30 @@
+// DET-AI-091 — Cloud Workload Identity Token or Role Credential Requested From a Command Line (LLMI-T015)
+// Status: experimental hunting query, not tested against live data.
+// Basis: AIR-DS-2026-001 ARTEX dataset (agenticir.si, lab run): VM managed-identity token pulled with curl, then Key Vault
+// secrets read with it. Datadog (2026-11-09): hunt instance-role credentials used from outside the provider.
+// Part 1 (Defender XDR): the token request on the host.
+let lookback = 7d;
+let identityPaths = dynamic(["/metadata/identity/oauth2/token", "/latest/meta-data/iam/security-credentials",
+                             "/computeMetadata/v1/instance/service-accounts/"]);
+let cloudAgents = dynamic(["waagent", "WindowsAzureGuestAgent.exe", "WaAppAgent.exe", "cloud-init", "amazon-ssm-agent",
+                           "ssm-agent-worker", "google_guest_agent", "google_osconfig_agent"]);
+DeviceProcessEvents
+| where Timestamp > ago(lookback)
+| where FileName in~ ("curl", "curl.exe", "wget", "wget.exe", "powershell.exe", "pwsh.exe", "pwsh", "python", "python3", "python.exe")
+| where ProcessCommandLine has_any (identityPaths)
+| where not(InitiatingProcessFileName in~ (cloudAgents))
+| extend Resource = extract(@"resource=([^&\s'""]+)", 1, ProcessCommandLine)
+| summarize Hits = count(), First = min(Timestamp), Last = max(Timestamp), Resources = make_set(Resource, 10),
+            Parents = make_set(InitiatingProcessFileName, 10), Lines = make_set(ProcessCommandLine, 5)
+    by DeviceName, AccountName, FileName
+| order by Hits asc   // rarest first
+// Part 2 (run separately; Key Vault diagnostics in AzureDiagnostics): secrets read with a managed-identity token by a raw
+// HTTP client rather than an Azure SDK. Field names follow the legacy AzureDiagnostics schema; check yours.
+// AzureDiagnostics
+// | where ResourceProvider == "MICROSOFT.KEYVAULT" and OperationName in ("SecretGet", "SecretList", "SecretListVersions")
+// | where isnotempty(identity_claim_xms_mirid_s)
+// | where not(clientInfo_s has_any ("azsdk-", "Azure-SDK", "AzureCLI", "azure-powershell"))
+// | summarize Reads = count(), Secrets = dcount(requestUri_s), Clients = make_set(clientInfo_s, 5)
+//     by Resource, ManagedIdentity = tostring(split(identity_claim_xms_mirid_s, "/")[-1]), CallerIPAddress, bin(TimeGenerated, 10m)
+// False positives: bootstrap scripts and container entrypoints that use curl before an SDK exists; admins testing an
+// identity during setup. Allowlist by script path, image or host role after a baseline run.

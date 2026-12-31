@@ -1,6 +1,6 @@
 {
   "meta": {
-    "as_of": "2026-12-12",
+    "as_of": "2026-12-31",
     "method_pt": "Pacotes de caça orientados por hipótese (TaHiTI / PEAK): hipótese ligada a um diamante, fontes de log exigidas, regras do repositório que servem de ponto de partida, esboço de consulta em pseudocódigo (adaptar ao SIEM), falsos positivos conhecidos e passos de triagem. Status: proposta (não executada), executada (com data e resultado) ou convertida (virou detecção).",
     "statuses": [
       "proposta",
@@ -373,6 +373,218 @@
         "Acionar a resposta definida antes: isolar a identidade comprometida e revogar acessos reais obtidos no caminho"
       ],
       "status": "proposta"
+    },
+    {
+      "id": "HUNT-013",
+      "title": "Ritmo pensar-e-agir contra API: rajadas curtas a cerca de 1 req/s separadas por pausas regulares de 25 a 31 s",
+      "hypothesis": "Se um agente com planejador de LLM trabalha numa aplicação web ou API, a fase guiada pelo modelo não aparece como volume alto: a Unit 42 viu rajadas de 1 a 14 requisições a cerca de uma por segundo, separadas por pausas regulares de 25 a 31 s (espera de inferência), da mesma origem contra o mesmo host. Limiar só de volume (por exemplo 50 ou 100 caminhos por minuto) pega a etapa de ffuf, mas perde essa fase, que é onde ocorrem escrita e leitura de dados.",
+      "diamonds": [
+        "DM-TOOL-ARTEX"
+      ],
+      "tools": [
+        "TOOL-ARTEX"
+      ],
+      "pir": "PIR-01",
+      "log_sources": [
+        "logs de WAF, CDN, gateway de API ou servidor web com timestamp ao segundo (ideal: milissegundo), IP de origem, host, método, caminho, status e user agent",
+        "Zeek http.log quando o TLS termina num ponto observado (alternativa de rede)",
+        "inventário de scanners e testes autorizados (origens e janelas)"
+      ],
+      "detections": [
+        "DET-AI-049"
+      ],
+      "query_sketch": "web | where not(src_ip in authorized_scanners) and not(path matches static_assets) | sort by src_ip, host, ts | extend gap=ts-prev(ts) by src_ip, host | extend new_burst=gap>5s | scan bursts: burst_len, burst_rate, pause=gap at burst start | summarize bursts=countif(burst_len between (1 .. 14)), pauses_in_band=countif(pause between (20s .. 35s)), pause_stdev=stdev(pause), paths=dcount(path) by src_ip, host, bin(ts, 30m) | where pauses_in_band >= 5 and pause_stdev between (0.5s .. 4s) and paths >= 8",
+      "false_positives": [
+        "Monitoramento sintético e health checks com intervalo fixo (pausa constante, sem variação: exigir desvio mínimo e caminhos distintos)",
+        "Clientes de integração que fazem polling a cada 30 s",
+        "Pentest autorizado com ferramenta agêntica; cruzar com a agenda de testes"
+      ],
+      "triage": [
+        "Ver se os caminhos das rajadas aparecem na especificação OpenAPI ou em source maps baixados antes pela mesma origem (liga com HUNT-014)",
+        "Contar escritas (PUT, POST, PATCH) com 2xx dentro das rajadas; leitura sem escrita é reconhecimento, escrita aceita é incidente",
+        "Procurar outra origem com os mesmos user agents ou client IDs começando minutos depois (a Unit 42 viu uma segunda origem 18 min depois)",
+        "Tratar o ritmo como pista de automação guiada por modelo, não como atribuição ao ARTEX"
+      ],
+      "status": "proposta",
+      "gap_pt": "HUNT-009 cobre outro regime (rajadas sub-segundo de comandos com pausas de 4 a 25 min) em telemetria de processo; nenhuma HUNT ou regra do repositório mede o ritmo de 25 a 31 s em logs web. O ritmo e os limiares vêm da Unit 42 (SRC-UNIT42-ARTEX-API-IDP-2026-10, lida em 2026-12-31); o desvio-padrão de 0,5 a 4 s e o mínimo de 8 caminhos são hipóteses de ajuste. Um pacote comunitário de Zeek (SRC-GH-PATRICK-KELLEY-ARTEX-NSM) implementa ideia parecida; só link."
+    },
+    {
+      "id": "HUNT-014",
+      "title": "Alvo tirado da especificação e autocorreção por erro de validação: OpenAPI ou source map baixado, rotas internas em segundos, 422 seguido de escrita aceita e leitura de volta",
+      "hypothesis": "Se um agente usa a própria documentação da API como mapa, a mesma origem baixa /openapi.json, /docs, /redoc ou *.js.map e, em poucos segundos, chama só rotas que estão no documento, sem força bruta. Ao receber 422 (que descreve os campos esperados), relê a especificação e corrige o corpo até a escrita passar, e cada escrita aceita é seguida de GET do mesmo recurso em 1 a 2 s. A Unit 42 descreveu exatamente essa sequência (chamadas 2 s depois do download; escritas aceitas 38 s depois de duas releituras da especificação).",
+      "diamonds": [
+        "DM-TOOL-ARTEX"
+      ],
+      "tools": [
+        "TOOL-ARTEX"
+      ],
+      "pir": "PIR-01",
+      "log_sources": [
+        "logs de gateway de API ou WAF com método, caminho, status, tamanho e id de recurso (corpo não é necessário)",
+        "logs da aplicação com erros de validação (422) e criação de coleções ou registros (201)",
+        "lista de rotas públicas e internas por ambiente (dev, qa, uat, prd)"
+      ],
+      "detections": [],
+      "query_sketch": "spec = web | where path matches /(openapi|swagger)\\.json$|/docs$|/redoc$|\\.js\\.map$/ and status == 200 | project src_ip, host, spec_ts=ts ; calls = web | where path in internal_routes(host) | join spec on src_ip, host | where ts between (spec_ts .. spec_ts + 60s) ; selfcorr = web | where method in (POST, PUT, PATCH) | summarize fails=countif(status in (400, 422, 500)), ok=countif(status between (200 .. 299)), first_ok=minif(ts, status between (200 .. 299)), spec_reads=countif(path in spec_paths) by src_ip, host, route, bin(ts, 10m) | where fails >= 2 and ok >= 1 and spec_reads >= 1 ; readback = writes ok | join kind=inner (web | where method == GET) on src_ip, resource_id | where get_ts - write_ts between (0s .. 2s)",
+      "false_positives": [
+        "Clientes gerados a partir da especificação (SDK, Postman, testes de contrato em CI) que baixam o documento e chamam as rotas; filtrar origens de CI e redes internas",
+        "Desenvolvedores depurando payloads contra ambiente de dev",
+        "Front-end que lê o próprio objeto logo depois de salvar (padrão comum; exigir também origem externa nova e erro de validação antes)"
+      ],
+      "triage": [
+        "Confirmar se a origem é externa e nova para o host; tráfego de CI ou VPN corporativa encerra o caso",
+        "Listar o que foi escrito com sucesso sem autenticação e reverter; escrita não autenticada aceita é incidente",
+        "Verificar se outras origens repetiram a mesma sequência depois (a Unit 42 viu três outras origens repetindo sem sucesso)",
+        "Fechar a exposição: tirar a especificação e os source maps de produção, exigir autenticação nas rotas de escrita"
+      ],
+      "status": "proposta",
+      "gap_pt": "Nada no repositório cobre leitura de OpenAPI ou source map seguida de rotas internas, nem a autocorreção por 422. DET-AI-045 cobre autocorreção só no host (scripts quase iguais) e DET-AI-065 cobre bateria de .env e traversal. A hipótese de 'comando reescrito em 15 s' de um material de terceiros não tem fonte primária e não foi usada; a evidência primária de autocorreção é esta, na camada de API (Unit 42, lida em 2026-12-31)."
+    },
+    {
+      "id": "HUNT-015",
+      "title": "Sondagem de provedor de identidade com nomes-canário gerados (zz..., nonexistent, not-a-user) seguida de admin, redirect_uri não registrado em muitos client IDs, e autocadastro seguido de leitura em massa",
+      "hypothesis": "Se um agente testa o login, ele primeiro mede a resposta para um usuário inexistente com nome gerado e, cerca de um segundo depois, tenta um usuário privilegiado; testa OAuth com redirect_uri não registrado contra muitos client IDs e, se a identidade falha, cai para autocadastro e API. A Unit 42 viu os nomes zz_no_such_user_9f3a, zzq.nonexistent9x7 e precheck.not-a-user no domínio da vítima, reutilizados entre organizações, rejeições illegal_redirect_uri_enhanced em muitos client IDs, autocadastros com HTTP 201 em cerca de 40 min seguidos de leitura de cerca de 50 MB, e exploração de API dois minutos depois da última falha de autorização.",
+      "diamonds": [
+        "DM-TOOL-ARTEX"
+      ],
+      "tools": [
+        "TOOL-ARTEX"
+      ],
+      "pir": "PIR-03",
+      "log_sources": [
+        "logs de sign-in do IdP (Entra ID, Okta, Cognito, Auth0 ou próprio) com nome tentado, resultado, IP e user agent",
+        "logs de erro de autorização OAuth (client_id, redirect_uri, código de erro)",
+        "eventos de cadastro self-service e de recuperação de senha",
+        "logs de API da aplicação para a sessão do usuário recém-criado"
+      ],
+      "detections": [
+        "DET-AI-049",
+        "DET-AI-051"
+      ],
+      "query_sketch": "probe = signin | where tolower(username) matches /^zz|nonexistent|not-a-user|no_such_user/ | project src_ip, probe_ts=ts ; priv = signin | where username in privileged_names | join probe on src_ip | where ts - probe_ts between (0s .. 10s) ; oauth = authz_errors | where error has 'redirect_uri' | summarize clients=dcount(client_id) by src_ip, bin(ts, 1h) | where clients >= 5 ; signup = registrations | where status == 201 | join kind=inner (api | summarize bytes=sum(resp_bytes), admin_calls=countif(route matches /approv|bulk|export|users/) by account, bin(ts, 1h)) on account | where bytes > baseline_p99 or admin_calls >= 10",
+      "false_positives": [
+        "Monitoramento de login que testa um usuário fixo inexistente (nome constante e origem conhecida)",
+        "Testes de QA que criam contas em lote em ambiente de homologação",
+        "Integrações OAuth mal configuradas que erram o redirect_uri de um único client ID (exigir vários client IDs)"
+      ],
+      "triage": [
+        "Procurar os nomes-canário exatos da Unit 42 nos logs desde 2026-09-24; achado é retro-hunt, não atribuição",
+        "Para cada conta autocadastrada pela origem, listar leituras e aprovações; desativar as contas e revisar registros alterados",
+        "Verificar pedidos de reset de senha aceitos e endpoints de OTP ou perfil de MFA sondados pela mesma origem",
+        "Correlacionar com HUNT-013 e HUNT-014 pela origem e pela janela"
+      ],
+      "status": "proposta",
+      "gap_pt": "DET-AI-049 (spray em ritmo fixo) e DET-AI-051 (abuso de cadastro self-service, com base em Cognito) são especificações; nenhuma cobre nome-canário seguido de admin nem redirect_uri inválido em muitos client IDs."
+    },
+    {
+      "id": "HUNT-016",
+      "title": "Varredura compacta de descoberta na nuvem: 15 ou mais APIs de leitura distintas em 30 s por uma identidade, abaixo dos limiares atuais",
+      "hypothesis": "Se um agente valida o que uma credencial ou um papel anônimo ou Cognito consegue ver, ele dispara uma série curta de chamadas de leitura em serviços diferentes (ListBuckets, GetBucket*, ListSecrets, DescribeParameters, ListTopics, DescribeLogGroups, GetRestApis, DescribeRepositories, ListFunctions e outros Get*). O GTIG registrou 27 eventos em 23 s (registro do repositório, não relido nesta sessão) e a Datadog listou esses nomes de evento, todos negados no caso Cognito. Essa varredura fica abaixo dos 100 eventos de DET-AI-047 e da taxa de 20 por segundo do esboço de HUNT-003.",
+      "diamonds": [
+        "DM-TOOL-ARTEX"
+      ],
+      "tools": [
+        "TOOL-ARTEX"
+      ],
+      "pir": "PIR-03",
+      "log_sources": [
+        "CloudTrail de gerenciamento com eventName, eventSource, errorCode, userIdentity (incluindo type AWSAccount com accountId anonymous e sessões CognitoIdentityCredentials), sourceIPAddress e userAgent",
+        "CloudTrail data events de S3 (GetObject, ListObjects) nos buckets públicos ou sensíveis",
+        "FilterLogEvents no CloudWatch Logs (busca de segredo em log)"
+      ],
+      "detections": [
+        "DET-AI-046",
+        "DET-AI-047",
+        "DET-AI-051"
+      ],
+      "query_sketch": "cloudtrail | where eventName matches /^(List|Describe|Get)/ and eventName !in (noisy_get_allowlist) | summarize calls=count(), names=dcount(eventName), services=dcount(eventSource), denied=countif(errorCode in ('AccessDenied','UnauthorizedOperation','AccessDeniedException')), uas=make_set(userAgent, 5) by principal=coalesce(userIdentity.arn, userIdentity.accountId), sourceIPAddress, bin(eventTime, 30s) | where names >= 15 and services >= 5 | join kind=leftouter (first_seen_ip(principal, 30d)) | extend new_ip=isnull(first_seen) | join kind=leftouter (cloudtrail | where eventName in ('FilterLogEvents','GetSecretValue','GetParameter') and isnull(errorCode)) on principal within 10m",
+      "false_positives": [
+        "Ferramentas de postura e inventário (CSPM, Config, Steampipe, Prowler, ScoutSuite) e o console da AWS ao abrir páginas; manter allowlist por papel e user agent",
+        "Terraform plan ou refresh, que lê muitos tipos de recurso em segundos",
+        "Scripts de auditoria interna"
+      ],
+      "triage": [
+        "Ver se o IP é novo para a identidade e se o user agent contém artex ou rótulo de teste autorizado",
+        "Separar negadas e aceitas; a parte aceita é o que o atacante passou a conhecer, sobretudo leitura de segredo ou FilterLogEvents",
+        "Para sessão Cognito, voltar ao SignUp e InitiateAuth da mesma origem (DET-AI-051)",
+        "Rotacionar a chave ou revogar a sessão se houver qualquer leitura aceita de segredo"
+      ],
+      "status": "proposta",
+      "gap_pt": "DET-AI-047 exige 100 chamadas, 10 serviços e metade negada no bucket; HUNT-003 usa 20 eventos por segundo. Uma varredura de 27 eventos em 23 s não dispara nenhuma das duas. O limiar de 15 nomes em 30 s é hipótese de ajuste, coerente com o número do GTIG; o número do GTIG vem do registro do repositório (SRC-GTIG-ARTEX-2026-10), não relido nesta sessão, e os nomes de evento vêm da Datadog (SRC-DATADOG-ARTEX-AWS, lida em 2026-12-31)."
+    },
+    {
+      "id": "HUNT-017",
+      "title": "Uma origem autentica como vários service principals e, na mesma hora, lê segredos do Key Vault em volume",
+      "hypothesis": "Se um agente obteve segredos de aplicações (arquivo de configuração, repositório, Key Vault), ele os testa de um mesmo IP contra vários service principals, com erros de segredo inválido ou expirado (7000215, 7000222) antes do sucesso, e em seguida lista e lê segredos do Key Vault em sequência. A Microsoft publicou o primeiro elo (um IP entrando como 3 ou mais service principals em 1 h, com sucesso e falha) e a ThreatDefence tem regra de leitura em massa de Key Vault; o repositório não tem regra para nenhum dos dois.",
+      "diamonds": [
+        "DM-TOOL-ARTEX",
+        "DM-CAMP-STORM-0940"
+      ],
+      "tools": [
+        "TOOL-ARTEX"
+      ],
+      "pir": "PIR-03",
+      "log_sources": [
+        "Entra ID service principal sign-ins (AADServicePrincipalSignInLogs ou EntraIdSpnSignInEvents, que exige Entra ID P2), sem identidades gerenciadas",
+        "Diagnóstico do Key Vault (AzureDiagnostics ou AZKVAuditLogs: SecretList, SecretGet, com identidade e IP)",
+        "AuditLogs do Entra (credencial adicionada, atribuição de papel)"
+      ],
+      "detections": [
+        "DET-AI-050",
+        "DET-AI-047"
+      ],
+      "query_sketch": "spn = spn_signins | where not(is_managed_identity) | summarize sps=dcount(app_id), ok=countif(result == 0), bad_secret=countif(result in (7000215, 7000222)), apps=make_set(app_id) by ip, bin(ts, 1h) | where sps >= 3 and ok >= 1 ; kv = keyvault | where operation in ('SecretList','SecretGet') | summarize reads=countif(operation == 'SecretGet'), secrets=dcount(id), first=min(ts) by caller_app, caller_ip, bin(ts, 10m) | where secrets >= 10 ; spn | join kind=inner kv on $left.ip == $right.caller_ip | where kv.first between (spn.bin .. spn.bin + 1h)",
+      "false_positives": [
+        "Servidores de automação ou orquestradores que autenticam como vários apps a partir do mesmo NAT",
+        "Pipelines de deploy que leem muitos segredos de uma vez no início do job",
+        "Rotação de segredos agendada"
+      ],
+      "triage": [
+        "Checar se o IP pertence à organização ou a um provedor de CI conhecido; IP de hospedagem externa é prioridade",
+        "Listar segredos lidos e onde cada um é aceito; rotacionar todos, não só o que parece sensível",
+        "Procurar, na mesma identidade e hora, credencial adicionada ou papel atribuído (consulta 6 da Microsoft, DET-AI-050)",
+        "Conter primeiro e confirmar depois: desativar o SP ou revogar as credenciais, com playbook testado"
+      ],
+      "status": "proposta",
+      "gap_pt": "DET-AI-050 é especificação N0 e o mapa da ThreatDefence liga leitura em massa de Key Vault a DET-AI-047, mas as regras de DET-AI-047 no repositório consultam só CloudTrail. Os limiares deste esboço vêm do registro do repositório sobre o blog da Microsoft (SRC-MSFT-ARTEX-DEFENDERS-2026-11, last_verified 2026-12-21), não relido nesta sessão: reler antes de promover. O limiar de 10 segredos em 10 min é hipótese de ajuste, sem fonte."
+    },
+    {
+      "id": "HUNT-018",
+      "title": "Cadeia de pivôs em velocidade de máquina: mesma conta alcança hosts novos com intervalo mediano de cerca de um minuto (SMB, WinRM, RDP, SSH, PtH/PtT)",
+      "hypothesis": "Um framework agêntico (ARTEX e derivados) que já tem credencial colhida salta de host em host mais rápido e mais regular que um operador humano. A Arctic Wolf mediu mediana de 63 a 80 s por pivô para um host novo em intrusões de frameworks agênticos (registro do repositório SRC-ARCTICWOLF-AGENTIC-INTRUSIONS-2026-12, não relido nesta sessão). Uma conta que alcança 3 ou mais destinos inéditos para ela com mediana de intervalo de até 120 s, ou que mostra logon tipo 9 com seclogo (pass-the-hash) ou TGS sem TGT prévio na mesma origem (pass-the-ticket), é candidata. Os limiares de 3 destinos e 120 s são hipóteses de ajuste acima da mediana medida.",
+      "diamonds": [
+        "DM-TOOL-ARTEX",
+        "DM-CAMP-VAPOR-PANDA"
+      ],
+      "tools": [
+        "TOOL-ARTEX"
+      ],
+      "pir": "PIR-04",
+      "log_sources": [
+        "Security 4624 (tipos 3, 9, 10), 4648, 4672, 4769 e 4768",
+        "SMB 5140/5145 em servidores de arquivos e DCs",
+        "WinRM Operational e wsmprovhost.exe",
+        "sshd auth logs ou auditd (Linux, T1021.004)",
+        "Azure Activity RUNCOMMAND (ver DET-AI-094)"
+      ],
+      "detections": [
+        "DET-AI-094",
+        "DET-AI-095",
+        "DET-AI-053"
+      ],
+      "query_sketch": "por conta: novos pares (origem, destino) nunca vistos em 30 d; ordenar por tempo; gap = diferença entre pivôs; sinalizar se dcount(destino_novo) >= 3 em 30 min e mediana(gap) <= 120 s; elevar se houver 4624 LogonType 9 com LogonProcess seclogo na origem, ou 4769 da origem sem 4768 da mesma conta nas 10 h anteriores, ou 4672 no destino DC",
+      "false_positives": [
+        "Ferramentas de inventário e varredura de vulnerabilidade autenticada",
+        "Scripts de implantação (SCCM, Ansible, PDQ) com conta de serviço",
+        "Administrador usando jump host com sessões em lote"
+      ],
+      "triage": [
+        "Comparar a cadência com a mediana de 63 a 80 s da Arctic Wolf e com o histórico da conta",
+        "Na origem, procurar web shell ou RunCommandExtension na árvore de processos (DET-AI-095, DET-AI-053)",
+        "Se houver tipo 9 seclogo ou PtT, tratar a conta como comprometida e redefinir; se o destino for DC, checar DCSync (4662) e seguir HUNT-007"
+      ],
+      "status": "proposta",
+      "gap_pt": "Antes deste lote nenhuma regra do repositório cobria T1021.x, T1550.x ou T1651; HUNT-007 conta hosts mas não mede o intervalo entre pivôs nem artefatos de PtH/PtT. As regras irmãs (Run Command e pivô a partir de web shell ou agente de nuvem) vêm do conjunto de laboratório AIR-DS-2026-001 (SRC-AGENTICIR-MIZAN-CHAIN-PT2-2026-12), que é exercício controlado, não prevalência."
     }
   ]
 }

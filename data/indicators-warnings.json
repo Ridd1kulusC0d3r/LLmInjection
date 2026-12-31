@@ -101,9 +101,9 @@
       "id": "IW-011", "kj": ["KJ5"], "pir": ["PIR-04"], "direction": "lowers",
       "signal": "Fonte primária mostra infraestrutura comum (mesmo console, chave de API de modelo ou sequência de intent IDs) entre dois atores nomeados que usam ARTEX.",
       "observe": {"feeds": ["FEED-OFFENSIVE-AGENCY-STATS", "FEED-AI-ACTOR-TRACKER"], "logs": "Clusters de exposição (data/exposure/offensive-agency.json, c2_same_ip e clusters)"},
-      "status": "not-observed", "last_checked": "2026-12-21",
+      "status": "not-observed", "last_checked": "2026-12-31",
       "evidence": [], "baseline": ["ACH-01"], "confidence": "alta",
-      "note": "Os clusters da exposição são detalhe de build compartilhado, não atribuição; não contam para este sinal."
+      "note": "Os clusters da exposição são detalhe de build compartilhado, não atribuição; não contam para este sinal. Candidato visto e não contado: a Unit 42 achou o mesmo gateway Sub2API em 31[.]40[.]205[.]155 e 173[.]254[.]220[.]78 em intrusões de organizações diferentes (única sobreposição, por co-localização), mas não entre dois atores nomeados (SRC-UNIT42-ARTEX-API-IDP-2026-10)."
     },
     {
       "id": "IW-012", "kj": ["KJ5"], "pir": ["PIR-04"], "direction": "raises",
@@ -233,10 +233,10 @@
       "id": "IW-027", "kj": ["KJ12"], "pir": [], "direction": "raises",
       "signal": "Linha mantida, fork ou kit do ARTEX passa a sortear ou remover o user agent e o título do console.",
       "observe": {"feeds": ["FEED-OFFENSIVE-AGENCY-STATS", "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS"], "logs": "Logs web e de WAF; acertos de DET-AI-048"},
-      "status": "observed", "last_checked": "2026-12-21",
-      "evidence": ["SRC-OA-AGENT-ARTEX-2026-12", "SRC-GH-ARTEX-ARSENAL-KIT-FILES", "TOOL-ARTEX-ARSENAL-KIT"],
+      "status": "observed", "last_checked": "2026-12-31",
+      "evidence": ["SRC-OA-AGENT-ARTEX-2026-12", "SRC-GH-ARTEX-ARSENAL-KIT-FILES", "TOOL-ARTEX-ARSENAL-KIT", "SRC-UNIT42-ARTEX-API-IDP-2026-10"],
       "baseline": ["PRED-2026-002", "DET-AI-048"], "confidence": "média",
-      "note": "RuoJi6 sorteia user agent desde 23/11 e ALKAID desde 15/12; o Arsenal Kit apaga o rótulo ARTEX-Assessment e os user agents padrão."
+      "note": "RuoJi6 sorteia user agent desde 23/11 e ALKAID desde 15/12; o Arsenal Kit apaga o rótulo ARTEX-Assessment e os user agents padrão. A Unit 42 (atividade de 24/09 a 27/10) viu, na mesma origem, user agents de Chrome rotativos misturados a curl, python-requests e ffuf, sem rótulo ARTEX; a ligação ao ARTEX é comportamental."
     },
     {
       "id": "IW-028", "kj": ["KJ12"], "pir": [], "direction": "lowers",

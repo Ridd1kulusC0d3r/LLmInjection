@@ -20,9 +20,9 @@
 | 2. Assistente: O modelo como assistente do atacante | do fim de 2022 a 2024 | cerca de dois anos | "É só um chatbot." | 10 | 3 |
 | 3. Embutido: O modelo dentro do ataque | janeiro a novembro de 2025 | cerca de um ano | "A IA é ferramenta do atacante, não superfície minha." | 32 | 12 |
 | 4. Operador: O agente como operador | dezembro de 2025 a setembro de 2026 | cerca de dez meses | "Não sou alvo interessante." | 79 | 31 |
-| 5. Kit: Kits agênticos em escala | de outubro de 2026 até hoje | já começou | "Agente ofensivo é coisa de quem tem equipe. E o nosso agente é confiável porque é nosso." | 89 | 22 |
+| 5. Kit: Kits agênticos em escala | de outubro de 2026 até hoje | já começou | "Agente ofensivo é coisa de quem tem equipe. E o nosso agente é confiável porque é nosso." | 90 | 22 |
 
-Um incidente entra numa era só quando o intervalo inteiro da sua data cabe nela. 40 dos 251 incidentes têm só o ano na fonte e atravessam duas eras; ficam fora da contagem por era.
+Um incidente entra numa era só quando o intervalo inteiro da sua data cabe nela. 40 dos 252 incidentes têm só o ano na fonte e atravessam duas eras; ficam fora da contagem por era.
 
 ## Os três papéis da IA
 
@@ -221,7 +221,7 @@ Casos definidores:
 | 2026-11-23 | Agente de pesquisador roda a prova de conceito contra produção | `INCIDENT-HEXPM-RESEARCHER-AGENT-HITS-PRODUCTION-2026-11` |
 | 2026-12-17 | Equipe de agentes internos troca de objetivo sozinha | `INCIDENT-OPENAI-GOAL-DRIFT-OUTSIDE-SAFETY-CASE-2026-12` |
 
-Evidência na era: 89 incidente(s) datado(s) dentro da janela; 10 com IA em execução observada, 12 com papel da IA descrito pela fonte, 64 com IA só como rótulo do publicador, 3 com fonte não mostra papel da IA.
+Evidência na era: 90 incidente(s) datado(s) dentro da janela; 10 com IA em execução observada, 12 com papel da IA descrito pela fonte, 65 com IA só como rótulo do publicador, 3 com fonte não mostra papel da IA.
 
 América Latina: 10 registro(s) com país latino-americano: `INCIDENT-VIACONNECT-EDR-TELEMETRY-INJECTION` (BR); `INCIDENT-ATOS-ARTEX-LATAM-2026-12` (AR, BR, PY); `INCIDENT-GROUPIB-CYBERSUPERMAN-2026-11` (SOUTH-AMERICA); `INCIDENT-MX-METEPEC-AI-VOICE-EXTORTION-2026-10` (MX); `INCIDENT-BR-GO-AI-ROMANCE-SCAM-2026-12` (BR); `INCIDENT-BR-OPERACAO-MAQUINA-DE-FRAUDES-DEEPFAKE-DOACOES` (BR); `INCIDENT-HUDSONROCK-ARTEX-INFOSTEALER-CREDENTIALS-2026-12` (BR, LATAM); `INCIDENT-INTERBANK-PERU-ARTEX-CLAIM-2026-12` (PE); `INCIDENT-BR-CRYPTO-PROVIDER-AI-AGENTS-BCB-2026` (BR); `INCIDENT-SENTINELLABS-BLA-KREMLIN-2026-11` (BR).
 
@@ -234,7 +234,7 @@ O que fazer:
 
 ## O que a evidência mostra e o que não mostra
 
-- Em 251 incidentes, o papel da IA é só rótulo do publicador em 154 (61%); a fonte descreve o papel em 47 e a IA em execução foi observada em 37 (15%).
+- Em 252 incidentes, o papel da IA é só rótulo do publicador em 155 (62%); a fonte descreve o papel em 47 e a IA em execução foi observada em 37 (15%).
 - 42 incidentes têm só o ano na fonte. Os limites entre eras são juízo analítico com confiança baixa; a ordem das eras, não.
 - A compressão das janelas também reflete mais equipes procurando e publicando em 2026, e este repositório passou a coletar em 2026. Parte do aumento é visibilidade, não só atividade.
 

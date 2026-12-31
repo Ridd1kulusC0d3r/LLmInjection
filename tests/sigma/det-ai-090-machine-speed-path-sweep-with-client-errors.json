@@ -1,0 +1,17 @@
+{
+  "rule": "det-ai-090-machine-speed-path-sweep-with-client-errors.yml",
+  "document": 0,
+  "behaviour": "building block: positives are non-static requests answered 4xx (what the value_count correlation counts per client and minute); negatives are 2xx/3xx/5xx answers and missing static assets",
+  "positive": [
+    {"c-ip": "203.0.113.50", "cs-method": "GET", "cs-uri-stem": "/admin/config.bak", "sc-status": "404"},
+    {"c-ip": "203.0.113.50", "cs-method": "POST", "cs-uri-stem": "/api/v2/users/export", "sc-status": "403"},
+    {"c-ip": "203.0.113.50", "cs-method": "GET", "cs-uri-stem": "/.git/HEAD", "sc-status": "401"}
+  ],
+  "negative": [
+    {"c-ip": "198.51.100.7", "cs-method": "GET", "cs-uri-stem": "/products/42", "sc-status": "200"},
+    {"c-ip": "198.51.100.7", "cs-method": "GET", "cs-uri-stem": "/login", "sc-status": "302"},
+    {"c-ip": "198.51.100.7", "cs-method": "GET", "cs-uri-stem": "/assets/app.min.js", "sc-status": "404"},
+    {"c-ip": "198.51.100.7", "cs-method": "GET", "cs-uri-stem": "/favicon.ico", "sc-status": "404"},
+    {"c-ip": "198.51.100.7", "cs-method": "GET", "cs-uri-stem": "/api/report", "sc-status": "503"}
+  ]
+}
