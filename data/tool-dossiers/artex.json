@@ -1963,16 +1963,13 @@
         "logs de IdP e de erro OAuth",
         "logs de gateway de API, WAF ou servidor web com timestamp ao segundo"
       ],
-      "logic": "Nomes-canário seguidos de 'admin' em segundos, redirect_uri não registrado em vários client IDs, autocadastro seguido de leitura em massa; rajadas de 1 a 14 requisições com pausas de 25 a 31 s; OpenAPI ou source map baixado e rotas internas chamadas em segundos; 422 seguido de escrita aceita e leitura de volta em 1 a 2 s.",
+      "logic": "Nomes-canário seguidos de 'admin' em segundos, redirect_uri não registrado em vários client IDs, autocadastro seguido de leitura em massa; rajadas de 1 a 14 requisições com pausas de 25 a 31 s; OpenAPI ou source map baixado e rotas internas chamadas em segundos; 422 seguido de escrita aceita e leitura de volta em 1 a 2 s. Base: Unit 42, SRC-UNIT42-ARTEX-API-IDP-2026-10; caçadas HUNT-013 a HUNT-015.",
       "existing_detections": [
         "DET-AI-049",
         "DET-AI-051"
       ],
       "new_rule_needed": true,
-      "fp": "Monitoramento sintético, clientes gerados da especificação, QA criando contas; tratar o ritmo como pista, não atribuição.",
-      "source_ids": [
-        "SRC-UNIT42-ARTEX-API-IDP-2026-10"
-      ]
+      "fp_notes": "Monitoramento sintético, clientes gerados da especificação, QA criando contas; tratar o ritmo como pista, não atribuição."
     }
   ],
   "judgments": [

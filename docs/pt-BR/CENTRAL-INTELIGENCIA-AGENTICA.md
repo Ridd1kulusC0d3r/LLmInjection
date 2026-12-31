@@ -280,10 +280,10 @@ Endereços e domínios defanged. Use para retro-hunt dentro da janela, nunca com
 - `CAMPAIGN-ARTEX-MADPOT-KYC-DEEPFAKE` (2026-10, moderate): ARTEX agents attempting crypto-exchange KYC bypass with real-time deepfakes (seen through Amazon MadPot)
 - `CAMPAIGN-ARTEX-MADPOT-AI-CREDENTIAL-THEFT` (2026-10, moderate): ARTEX agents stealing AI model credentials at industrial scale (seen through Amazon MadPot)
 - `CAMPAIGN-ARTEX-IT-SOFTWARE-VENDORS` (2026-10, moderate): ARTEX-using actor targeting IT and software vendors (overlaps Storm-0940)
-- `CAMPAIGN-ARTEX-IDENTITY-WORKFLOWS` (2026-10, moderate): ARTEX abuse of password-reset pages and exposed APIs to reach cloud access
 - `CAMPAIGN-ARTEX-HARVESTER` (2026-10, moderate): ARTEX-Harvester: opportunistic agentic intrusions through residential proxies (Wiz)
 - `CAMPAIGN-ARTEX-EXPOSED-SECRETS` (2026-10, moderate): ARTEX-driven search and abuse of secrets exposed on GitHub
 - `CAMPAIGN-ARTEX-BRA01-BB-OPENDIR` (2026-10, low): BRA-01: exposed operator server with reconnaissance and test scripts against the Banco do Brasil group and a list of Brazilian payment and BaaS institutions (Hunt.io label: ARTEX)
+- `CAMPAIGN-ARTEX-IDENTITY-WORKFLOWS` (2026-09-24, moderate): ARTEX abuse of password-reset pages and exposed APIs to reach cloud access
 - `CAMPAIGN-HIBS-ARTEX-JAPAN-CHINA-PUBLIC-SECTOR-2026` (2026-09-23, moderate): One ARTEX operator, 166 prompts: Japanese and Nigerian government hosts and Chinese universities
 - `INCIDENT-TAG-217-SOUTH-KOREA-FINANCE` (2026-09, moderate): TAG-217 ARTEX-linked intrusions at South Korean financial institutions
 - `INCIDENT-JAPAN-BREACH-WAVE-2026` (2026-09, moderate): Wave of intrusions at Japanese organisations, including AI pentest platforms
