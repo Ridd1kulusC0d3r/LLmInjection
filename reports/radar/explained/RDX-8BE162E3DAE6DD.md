@@ -14,7 +14,7 @@ Fonte: <https://aws.amazon.com/blogs/security/how-to-detect-and-defend-against-a
 | Status de evidência | reported |
 | Confiança automática | moderate |
 | Técnicas (automático) | LLMI-T024, LLMI-T015, LLMI-T016 |
-| Ainda no radar | sim |
+| Ainda no radar | não |
 
 ## Grafo
 

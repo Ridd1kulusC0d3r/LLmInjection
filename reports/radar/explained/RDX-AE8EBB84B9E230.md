@@ -14,7 +14,7 @@ Fonte: <https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.11>
 | Status de evidência | reported |
 | Confiança automática | moderate |
 | Técnicas (automático) | LLMI-T024 |
-| Ainda no radar | sim |
+| Ainda no radar | não |
 
 ## Grafo
 

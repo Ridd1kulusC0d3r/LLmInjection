@@ -14,7 +14,7 @@ Fonte: <https://arxiv.org/abs/2612.40648>
 | Status de evidência | demonstrated |
 | Confiança automática | moderate |
 | Técnicas (automático) | LLMI-T008 |
-| Ainda no radar | sim |
+| Ainda no radar | não |
 
 ## Grafo
 
