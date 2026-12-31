@@ -11386,7 +11386,7 @@
     },
     {
       "id": "RQ-DIG-20261121-12",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "B",
       "kind": "digest-research",
@@ -11401,9 +11401,10 @@
       "summary": "[LLMI-20261121-12] seal: secondary; new. Cited by Spectrum's 'Swarm Chasing' (2026-11-18) in its fingerprint and reference catalog; not opened here. Read before promoting.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261121-SPECTRUM. Read the primary source before promoting."
-      }
+        "decision": "accepted: already SRC-GITGUARDIAN-BEYOND-ARTEX, cited by 22 tool dossiers",
+        "notes": "Original read again on 2026-12-31 (HTTP 200). Supports what the dossiers use: about 45 frameworks, 24 reviewed at pinned commits for secret hunting (4 provisioned, 5 text only, 2 unwired, 13 none), Shodan counts on 2026-11-07 (ARTEX family 1,428, PentAGI 419, Agent Zero 173). No secret, key or fingerprint string is stored."
+      },
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261121-13",
@@ -11493,7 +11494,7 @@
     },
     {
       "id": "RQ-DOS-20261220-17",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "B",
       "kind": "dossier-research",
@@ -11508,10 +11509,10 @@
       "summary": "Separates exposure, intrusion, operator records, honeypot traffic, advisories and risk analysis; exposed-console counts differ up to eightfold between sources. Preprint; a model for evidence-type fields.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 18.6); original not read in this repository yet. Read the primary before promoting."
+        "decision": "accepted: SRC-ARXIV-2612-11607-AOF-TIMELINE (already cited by the Villager dossier and tools.json)",
+        "notes": "Original read on 2026-12-31: single author (Lupovis, UK), v1 of 2026-12-07, 51 events from Oct 2024 to 2026-12-05 coded by observation type. Eleven exposure counts for ARTEX run from 609 to 4,818, about eightfold, and the paper puts the gap on window, unit, fingerprint, family and honeypot inclusion. FBI alert 37 days and CISA alert 54 days after the first public ARTEX report. The dataset is not deposited yet (address 'to be added'). English-only search; no Latin American event. Impacto regional não demonstrado nas fontes consultadas."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261213-04",
@@ -30169,6 +30170,116 @@
         "decision": null,
         "notes": null
       }
+    },
+    {
+      "id": "RQ-AOF-20261231-01",
+      "status": "rejected",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "digest-research",
+      "title": "Cyble: summary of the CISA alert of 2026-11-30 on agentic offensive frameworks",
+      "url": "https://cyble.com/blog/aof-cisa-alert/",
+      "published": null,
+      "observed_at": "2026-12-31T17:00:00Z",
+      "relevance_score": 45,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "Secondary summary of an alert already recorded from CISA (SRC-CISA-AOF-2026-12). Page refused automated reads (HTTP 403); not read.",
+      "identifiers": [],
+      "review": {
+        "decision": "rejected: secondary of a primary already recorded",
+        "notes": "From the user's reading list of 2026-12-31."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-AOF-20261231-02",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "digest-research",
+      "title": "eWeek: AI-powered penetration testing and NeuroSploit",
+      "url": "https://www.eweek.com/news/ai-powered-penetration-testing-offensive-cybersecurity/",
+      "published": null,
+      "observed_at": "2026-12-31T17:00:00Z",
+      "relevance_score": 45,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "Press piece on NeuroSploit, already TOOL-NEUROSPLOIT with a dossier. Page refused automated reads (HTTP 403); not read. AppSec Santa places NeuroSploit under CyberSecurityUP while the registry and Wingback point to JoasASantos/NeuroSploit: check which repository eWeek names.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From the user's reading list of 2026-12-31."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-AOF-20261231-03",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "digest-research",
+      "title": "BlacksmithAI (yohannesgk/blacksmith): pentest agent first released March 2026, GPL-3.0",
+      "url": "https://github.com/yohannesgk/blacksmith",
+      "published": null,
+      "observed_at": "2026-12-31T17:00:00Z",
+      "relevance_score": 45,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "Named by AppSec Santa (SRC-APPSECSANTA-AI-PENTEST-AGENTS-2026); not in the registry or ecosystem. Repository not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From the user's reading list of 2026-12-31."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-AOF-20261231-04",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "digest-research",
+      "title": "ARACNE (stratosphereips/aracne): autonomous SSH pentest agent (arXiv 2502.18528)",
+      "url": "https://github.com/stratosphereips/aracne",
+      "published": null,
+      "observed_at": "2026-12-31T17:00:00Z",
+      "relevance_score": 45,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "Named by AppSec Santa with 60% against ShelLM and 57.58% on OverTheWire Bandit; not in the registry or ecosystem. Repository and paper not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From the user's reading list of 2026-12-31."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-AOF-20261231-05",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "digest-research",
+      "title": "Transilience communitytools: 104/104 claimed on a CTF benchmark (from an 89.4% baseline)",
+      "url": "https://github.com/transilienceai/communitytools",
+      "published": null,
+      "observed_at": "2026-12-31T17:00:00Z",
+      "relevance_score": 45,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "Named by AppSec Santa; benchmark claim unverified and from a summary portion of the page. Repository not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From the user's reading list of 2026-12-31."
+      },
+      "original_read": false
     }
   ]
 }

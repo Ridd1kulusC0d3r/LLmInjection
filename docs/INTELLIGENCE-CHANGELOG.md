@@ -2,6 +2,13 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-31 — Reading list on agentic offensive frameworks: what was new
+
+- **Already recorded from the originals, no change:** the CISA alert of 2026-11-30 (`SRC-CISA-AOF-2026-12`, now dated), Microsoft on ARTEX, FBI FLASH-20261113-001, Wiz, Check Point on HexStrike AI, Unit 42 on Cairn, the GitGuardian catalogue (cited by 22 tool dossiers) and PentestGPT's history (USENIX Security 2024).
+- **Queue closed:** `RQ-DIG-20261121-12` (GitGuardian) and `RQ-DOS-20261220-17` (arXiv 2612.11607), both read in the original. The paper's eleven ARTEX exposure counts run from 609 to 4,818, about eightfold, and its timeline puts the FBI alert 37 days and the CISA alert 54 days after the first public ARTEX report. Its dataset is not deposited yet. Impacto regional não demonstrado nas fontes consultadas.
+- **New sources, grade C:** `SRC-APPSECSANTA-AI-PENTEST-AGENTS-2026` (literature review, no agent run) and `SRC-WINGBACK-OSS-AI-OFFSEC-2026-11` (vendor guide to 14 tools). Neither reports misuse beyond the primaries above.
+- **Queue:** `RQ-AOF-20261231-01` rejected (Cyble's summary of the CISA alert; page refused automated reads); `-02` eWeek on NeuroSploit (page refused automated reads; the repository owner differs between sources); `-03..05` BlacksmithAI, ARACNE and Transilience communitytools, named by AppSec Santa and not yet read. The Ent Research ranking is a LinkedIn post and is not cited.
+
 ## 2026-12-31 — Exposure snapshot of 2026-12-30: six agents tied to the tool registry
 
 - The snapshot merged with #195 lists six agents with no `tool_id`, which broke the registry check on main. `oktos` now points to the existing `TOOL-OKTOS` (malicious use already recorded from SOCRadar). Five new records, each read in its own repository (README and LICENSE via git clone), tier C, no malicious use found: `TOOL-ARS0N` (GPL-3.0 bug-bounty workbench with an MCP server), `TOOL-HACKERAI` (Apache-2.0 pentest assistant with an agent mode), `TOOL-VIGOLIUM` (MIT scanner with an agentic mode), `TOOL-FLOUNDER` (AGPL-3.0 audit skill for coding agents) and `TOOL-ZEN-AI-PENTEST` (MIT, already `ECO-182`). Sources `SRC-REPO-ARS0N`, `SRC-REPO-HACKERAI`, `SRC-REPO-VIGOLIUM`, `SRC-REPO-FLOUNDER`, `SRC-REPO-ZEN-AI-PENTEST`.
