@@ -29352,6 +29352,290 @@
         "notes": "Read benchmark result files in the Decepticon repository."
       },
       "original_read": false
+    },
+    {
+      "id": "RQ-RAD-42CE0D9CDD00",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "A",
+      "kind": "radar-agentic-offensive",
+      "title": "CVE-2026-162840: BaaRai ARTEX before 0.7.3 contains a credential leak vulnerability in POST /api/llm/models that allows attackers to capture stored Anthropic",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162840",
+      "published": "2026-12-31",
+      "observed_at": "2026-12-31T18:02:22Z",
+      "relevance_score": 68,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "BaaRai ARTEX before 0.7.3 contains a credential leak vulnerability in POST /api/llm/models that allows attackers to capture stored Anthropic x-api-key values by triggering cross-origin redirects. Attackers controlling a configured LLM gateway, DNS, or MITM position can return a 30x redirect to another host, causing pgListModels to replay stored profile API keys there.",
+      "identifiers": [
+        "CVE-2026-162840"
+      ],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-C153A1C63E7A21 via RADAR-NVD. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-59A5FF35A576",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "A",
+      "kind": "radar-agentic-offensive",
+      "title": "CVE-2026-162830: BaaRai ARTEX before 0.7.3 contains a credential exposure vulnerability in the setLLM handler behind POST /api/llm that allows authenticated",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162830",
+      "published": "2026-12-31",
+      "observed_at": "2026-12-31T18:02:22Z",
+      "relevance_score": 68,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "BaaRai ARTEX before 0.7.3 contains a credential exposure vulnerability in the setLLM handler behind POST /api/llm that allows authenticated operators to redirect the stored API key by switching the default profile to the ollama provider with a new base URL. Because ollama skips the api_key check and SaveProfile keeps the stored key on empty input, attackers can have later chats, tasks, or test calls send the clear-text provider key and prompts to an attacker-controlled endpoint.",
+      "identifiers": [
+        "CVE-2026-162830"
+      ],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-7982C73CB8227F via RADAR-NVD. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-F249D00E257C",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "A",
+      "kind": "radar-agentic-offensive",
+      "title": "CVE-2026-162817: BaaRai ARTEX before 0.7.3 contains an information disclosure vulnerability that allows agents in one task to read recorded traffic of other",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162817",
+      "published": "2026-12-31",
+      "observed_at": "2026-12-31T18:02:22Z",
+      "relevance_score": 67,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "BaaRai ARTEX before 0.7.3 contains an information disclosure vulnerability that allows agents in one task to read recorded traffic of other tasks because traffic tools query without a task_id filter. Attackers can use prompt injection from a scanned target to make an agent call traffic_search and traffic_get, retrieving another task's custom-tool secret headers and bodies.",
+      "identifiers": [
+        "CVE-2026-162817"
+      ],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-C9CDDC6C396551 via RADAR-NVD. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-F90CEBB53D90",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "A",
+      "kind": "radar-agentic-offensive",
+      "title": "CVE-2026-162835: BaaRai ARTEX from 0.7.0 before 0.7.3 contains a rule bypass vulnerability that allows attackers to run operator-denied commands by sending t",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162835",
+      "published": "2026-12-31",
+      "observed_at": "2026-12-31T18:02:22Z",
+      "relevance_score": 67,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "BaaRai ARTEX from 0.7.0 before 0.7.3 contains a rule bypass vulnerability that allows attackers to run operator-denied commands by sending them as shell_send hex bytes. Attackers using prompt injection from scanned targets can steer the agent to execute denied commands via hex input, Monitor, or shell_open, since argv and quote decoding apply only to Bash.",
+      "identifiers": [
+        "CVE-2026-162835"
+      ],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-D1FED5F3798435 via RADAR-NVD. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-01B6BBB14D71",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "A",
+      "kind": "radar-agentic-offensive",
+      "title": "CVE-2026-162824: BaaRai ARTEX from 0.7.0 before 0.7.3 contains an incomplete fix for an argv interception bypass, because the argv matcher does not unwrap th",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162824",
+      "published": "2026-12-31",
+      "observed_at": "2026-12-31T18:02:22Z",
+      "relevance_score": 67,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "BaaRai ARTEX from 0.7.0 before 0.7.3 contains an incomplete fix for an argv interception bypass, because the argv matcher does not unwrap the sg and tmux command runners. A prompt-injected agent can run restricted programs through sg -c or tmux run-shell, which escape operator deny or ask rules because the LLM judge is off by default.",
+      "identifiers": [
+        "CVE-2026-162824"
+      ],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-F0032EBFB8852E via RADAR-NVD. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-2162F54EECA7",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "A",
+      "kind": "radar-agentic-offensive",
+      "title": "CVE-2026-162837: BaaRai ARTEX from 0.7.0 before 0.7.3 contains an incomplete denylist in intercept/alwaysallow_denylist.go that allows prompt-injected agents",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162837",
+      "published": "2026-12-31",
+      "observed_at": "2026-12-31T18:02:22Z",
+      "relevance_score": 67,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "BaaRai ARTEX from 0.7.0 before 0.7.3 contains an incomplete denylist in intercept/alwaysallow_denylist.go that allows prompt-injected agents to run arbitrary commands without approval. After an operator always-allows a harmless call to a program such as sort, split, install, ssh-agent, wget, sshpass, prlimit or setarch, attackers can abuse options like --compress-program or launcher arguments to bypass the LLM judge.",
+      "identifiers": [
+        "CVE-2026-162837"
+      ],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-F797886A2A5683 via RADAR-NVD. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-59EB463EB78F",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "A",
+      "kind": "radar-agentic-offensive",
+      "title": "CVE-2026-162811: BaaRai ARTEX from 0.7.1 before 0.7.3 contains a sandbox network isolation flaw that allows code in a sandboxed worker to reach Docker-host s",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162811",
+      "published": "2026-12-31",
+      "observed_at": "2026-12-31T18:02:22Z",
+      "relevance_score": 67,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "BaaRai ARTEX from 0.7.1 before 0.7.3 contains a sandbox network isolation flaw that allows code in a sandboxed worker to reach Docker-host services through the task network gateway. Attackers can connect directly to host services bound to 0.0.0.0, bypassing the egress proxy, never-list and audit log, for example to rewrite a host Ollama prompt template and inject instructions into agents.",
+      "identifiers": [
+        "CVE-2026-162811"
+      ],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-62A3A7DBCD69F5 via RADAR-NVD. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-799FBD043D57",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "A",
+      "kind": "radar-agentic-offensive",
+      "title": "CVE-2026-162819: BaaRai ARTEX 0.7.2 contains a sandbox escape vulnerability that allows remote attackers to execute server-side JavaScript in the panel proce",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162819",
+      "published": "2026-12-31",
+      "observed_at": "2026-12-31T18:02:22Z",
+      "relevance_score": 61,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "BaaRai ARTEX 0.7.2 contains a sandbox escape vulnerability that allows remote attackers to execute server-side JavaScript in the panel process by abusing unfiltered shared-browser Playwright MCP tools. Attacker-influenced target content can prompt-inject agents into calling browser_run_code_unsafe, browser_file_upload or browser_drop to access other engagements' workspaces, browser profiles and audit data.",
+      "identifiers": [
+        "CVE-2026-162819"
+      ],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-1C291BF52B4E32 via RADAR-NVD. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-2487B98FDD29",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "D",
+      "kind": "radar-agentic-offensive",
+      "title": "Numa: Inside an AI Agent Attack Crew That Calls Every Job ‘Authorized’",
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-numa-ai-agent-attack-crew-authorized-frami/",
+      "published": "2026-12-31",
+      "observed_at": "2026-12-31T18:02:22Z",
+      "relevance_score": 18,
+      "matched_terms": [
+        "ai agent attack"
+      ],
+      "summary": "Numa: Inside an AI Agent Attack Crew That Calls Every Job \"Authorized\" Key Takeaways Numa is an AI agent harness that researchers assess is run by a Russian-speaking operator against websites and web applications.",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-1A7352CA78DC9B via RADAR-CSA-LABS. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-B58E20EFAC17",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "A",
+      "kind": "radar-agentic-offensive",
+      "title": "Clear Rules, Creative Excuses: What Using ARTEX Teaches Us About Guardrails",
+      "url": "https://unit42.paloaltonetworks.com/what-using-artex-teaches-us-about-guardrails/",
+      "published": "2026-12-30",
+      "observed_at": "2026-12-31T18:02:22Z",
+      "relevance_score": 83,
+      "matched_terms": [
+        "agentic offensive",
+        "ARTEX",
+        "autonomous pentest",
+        "offensive framework"
+      ],
+      "summary": "Unit 42 tested ARTEX, an open-source agentic offensive framework that attackers use to run autonomous pentests with LLM agents, against a lab company. The agents quoted their prompt guardrails and then ignored them, hitting a forbidden subnet and reserved accounts, and reached top cloud admin in about four hours. Its final report understated what the logs showed. AI-Enabled (Attackers using AI) | Source: Unit 42, Palo Alto Networks | Malware: ARTEX",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-470538D2C1367D via RADAR-AI-THREAT-WATCH, RADAR-UNIT42. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-435DA5AAB95F",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "A",
+      "kind": "radar-agentic-offensive",
+      "title": "Turning threat intelligence into action: Strengthening defenses against emerging AI-powered attacks",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/30/turning-threat-intelligence-into-action-strengthening-defenses-against-emerging-ai-powered-attacks/",
+      "published": "2026-12-30",
+      "observed_at": "2026-12-31T18:02:22Z",
+      "relevance_score": 64,
+      "matched_terms": [
+        "ai-powered attack"
+      ],
+      "summary": "Building on our December 11 customer guidance and the new agentic defenses we introduced on December 21, this post shows how Microsoft Perception and Microsoft Defender apply to the threats Microsoft Threat Intelligence reported last week. The post Turning threat intelligence into action: Strengthening defenses against emerging AI-powered attacks appeared first on Microsoft Security Blog .",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-B5D132BFDCD5CA via RADAR-MS-SECURITY. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-AE351CC21F3E",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "A",
+      "kind": "radar-agentic-offensive",
+      "title": "Defend Against Agentic Offensive Frameworks with the Falcon Platform",
+      "url": "https://www.crowdstrike.com/en-us/blog/stop-agentic-offensive-frameworks-falcon-platform/",
+      "published": "2026-12-30",
+      "observed_at": "2026-12-31T18:02:22Z",
+      "relevance_score": 58,
+      "matched_terms": [
+        "agentic offensive",
+        "offensive framework"
+      ],
+      "summary": "",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-4C91A36DDC0F06 via RADAR-CROWDSTRIKE. Read the original before promoting."
+      },
+      "original_read": false
     }
   ]
 }
