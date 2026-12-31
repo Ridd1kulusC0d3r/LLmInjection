@@ -1,8 +1,8 @@
 {
   "meta": {
     "title": {
-      "en": "Case lanes: AI malware, Brazil, AI fraud, agent supply chains, influence operations, model access, AI infrastructure, agent failures, OT, biometrics and scam compounds",
-      "pt": "Faixas de casos: malware com IA, Brasil, fraude com IA, cadeias de suprimentos de agentes, operações de influência, acesso a modelos, infraestrutura de IA, falhas de agentes, OT, biometria e centrais de golpe"
+      "en": "Case lanes: agentic operators, AI malware, Brazil, AI fraud, agent supply chains, influence operations, model access, AI infrastructure, agent failures, OT, biometrics and scam compounds",
+      "pt": "Faixas de casos: operadores agênticos, malware com IA, Brasil, fraude com IA, cadeias de suprimentos de agentes, operações de influência, acesso a modelos, infraestrutura de IA, falhas de agentes, OT, biometria e centrais de golpe"
     },
     "caveat": {
       "en": "Coverage is read from the graph: detections that name the case or its hub family directly, and detections reached only through the case's techniques. Technique-level coverage means a rule for the behaviour class exists, not that it was tested against this case.",
@@ -14,6 +14,127 @@
     }
   },
   "lanes": [
+    {
+      "id": "agentic-operators",
+      "title": {
+        "en": "Operators running AI agents",
+        "pt": "Operadores com agentes de IA"
+      },
+      "desc": {
+        "en": "Intrusion operators seen driving AI agents or agentic frameworks against real targets, mostly from their own exposed servers, workspaces or decoys that captured the agent's prompts.",
+        "pt": "Operadores de intrusão vistos conduzindo agentes de IA ou frameworks agênticos contra alvos reais, quase sempre a partir dos próprios servidores, áreas de trabalho expostas ou iscas que capturaram os prompts do agente."
+      },
+      "cases": [
+        {
+          "id": "CAMPAIGN-GROUPIB-CARAVANCRAWLER-UZBEKISTAN-2026-10",
+          "ai_role": "runtime-planning",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "Uzbequistão (UZ)",
+          "confidence": "moderate",
+          "note": "Group-IB reconstructed the coordinator, sub-agents and critic from an exposed directory."
+        },
+        {
+          "id": "CAMPAIGN-CLOUDSEK-SILENT-LYNX-HERMES-2026",
+          "ai_role": "runtime-planning",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "Tajiquistão e Uzbequistão (TJ, UZ)",
+          "confidence": "moderate",
+          "note": "Customised Hermes agent on DeepSeek seen on the operator's exposed server."
+        },
+        {
+          "id": "CAMPAIGN-CLOUDSEK-TELEGRAM-AGENTS-WORDPRESS-2026-07",
+          "ai_role": "runtime-planning",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "confidence": "moderate",
+          "note": "Transcripts of coding-agent sessions run with approvals off, recovered from one staging server."
+        },
+        {
+          "id": "CAMPAIGN-ATOS-RHYSIDA-OPENCODE-2026",
+          "ai_role": "operational-support",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "confidence": "moderate",
+          "note": "49 preserved AI sessions from one affiliate's workstation; people took the key decisions."
+        },
+        {
+          "id": "CAMPAIGN-SOCRADAR-N0N-OPENCODE-2026-09",
+          "ai_role": "code-generation",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "confidence": "moderate",
+          "note": "OpenCode wrote and debugged attack scripts under human direction; no exploit development found."
+        },
+        {
+          "id": "CAMPAIGN-TRENDAI-CYBERSTRIKEAI-JAPAN-2026",
+          "ai_role": "runtime-planning",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "Japão, Taiwan e Hong Kong (JP, TW, HK)",
+          "confidence": "moderate",
+          "note": "CyberStrikeAI console with a 44-agent setup, from attacker-side files."
+        },
+        {
+          "id": "CAMPAIGN-QURIUM-ENI-KYIV-INDEPENDENT-2026-11",
+          "ai_role": "runtime-planning",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "Ucrânia, Cazaquistão e Bielorrússia (UA, KZ, BY)",
+          "confidence": "moderate",
+          "note": "The ENI panel logs agent operations; the Kyiv Independent confirms the intrusion."
+        },
+        {
+          "id": "INCIDENT-UNIT42-ARTEX-OLLAMA-DECOYS-2026-12",
+          "ai_role": "runtime-planning",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "confidence": "moderate",
+          "note": "Decoy model servers captured 616 planner, worker and summary prompts tied to ARTEX; InTheCyber captured more independently."
+        },
+        {
+          "id": "INCIDENT-GAMBIT-AI-LIFECYCLE-THREE-CASES-2026",
+          "ai_role": "runtime-planning",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "confidence": "moderate",
+          "note": "Recovered files show Claude Code driving intrusions; the ransomware link is a medium-confidence assessment."
+        },
+        {
+          "id": "INCIDENT-BRANDEFENSE-VSHELL-MCP-CLIENT-2026-12",
+          "ai_role": "operational-support",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "confidence": "moderate",
+          "note": "An MCP endpoint on a VShell panel; that the client was an AI agent is the vendor's inference."
+        },
+        {
+          "id": "INCIDENT-ESENTIRE-ARTEX-NEMESIIS-15-CUSTOMERS-2026-12",
+          "ai_role": "operational-support",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "confidence": "moderate",
+          "note": "Tied to ARTEX by a certificate name; no model invocation is shown."
+        },
+        {
+          "id": "INCIDENT-DAYLIGHT-JAVA-CONSOLE-AGENT-2026-11",
+          "ai_role": "operational-support",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "confidence": "moderate",
+          "note": "Agent use is inferred from command tempo and rotating addresses."
+        }
+      ]
+    },
     {
       "id": "ai-malware",
       "title": {
@@ -276,6 +397,33 @@
           "geography": "MENA energy and marine contractors, IT integrators",
           "note": "AI-assisted development inferred from code style; no runtime AI.",
           "confidence": "moderate"
+        },
+        {
+          "id": "CAMPAIGN-CLEAFY-RATHAT-GEMINI-ANDROID-2026",
+          "ai_role": "runtime-planning",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "Europa, América Latina e Sudeste Asiático",
+          "confidence": "moderate",
+          "note": "The implant sends the screen structure to a Gemini model to pick the next tap."
+        },
+        {
+          "id": "CAMPAIGN-SYMANTEC-CLOVERWORM-CRYPTO-2025",
+          "ai_role": "stolen-data-triage",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "confidence": "moderate",
+          "note": "A Go program sends stolen data to an LLM to identify crypto applications."
+        },
+        {
+          "id": "INCIDENT-SENTINELLABS-MACOS-GASLIGHT-2026-06",
+          "ai_role": "none-confirmed",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "confidence": "moderate",
+          "note": "Anti-analysis aimed at AI triage; the malware itself does not use a model."
         }
       ]
     },
@@ -502,6 +650,24 @@
           "geography": "BR (Catalão, GO)",
           "confidence": "moderate",
           "note": "AI-generated images stated by the police through the press, without technical detail; suspect not convicted."
+        },
+        {
+          "id": "INCIDENT-STJ-BRAZIL-PETITION-PROMPT-INJECTION-2026-05",
+          "ai_role": "none-confirmed",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Brasil (BR)",
+          "confidence": "moderate",
+          "note": "The court's AI is the target of hidden prompt injection; attacker AI use is not shown."
+        },
+        {
+          "id": "INCIDENT-SENTINELLABS-BLA-KREMLIN-2026-11",
+          "ai_role": "none-confirmed",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": false,
+          "geography": "Brasil (BR)",
+          "confidence": "moderate",
+          "note": "Likely KREMLIN test builds protected against AI analysts; no use against victims shown."
         }
       ]
     },
@@ -753,6 +919,24 @@
           "geography": "BR (Catalão, GO)",
           "confidence": "moderate",
           "note": "AI-generated images stated by the police through the press, without technical detail; suspect not convicted."
+        },
+        {
+          "id": "CAMPAIGN-FBI-FACESTEALER-2025",
+          "ai_role": "deepfake-fraud",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Global, com vítimas nos EUA (US)",
+          "confidence": "high",
+          "note": "The FBI says deepfakes have begun to be used but the scheme still relies overwhelmingly on recorded webcam videos."
+        },
+        {
+          "id": "INCIDENT-SDNY-129M-CEO-IMPERSONATION-2026-11",
+          "ai_role": "deepfake-fraud",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "EUA e Reino Unido (US, GB)",
+          "confidence": "moderate",
+          "note": "Allegations in an indictment."
         }
       ]
     },
@@ -820,6 +1004,33 @@
           "geography": "ID (Indonesian government domains and another country's government domain)",
           "confidence": "moderate",
           "note": "The operator drove Claude Code with 819 mostly public skills; CrowdStrike observed the agent in use."
+        },
+        {
+          "id": "CAMPAIGN-AIR-SKILLROULETTE-MOPS-LOADER-2026-12",
+          "ai_role": "agent-config-supply-chain",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "confidence": "moderate",
+          "note": "Skill forks and other cases tied to one rented Windows loader."
+        },
+        {
+          "id": "CAMPAIGN-AIR-NAUGHTY-LIST-SKILLS-SH-2026-12",
+          "ai_role": "agent-config-supply-chain",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "confidence": "moderate",
+          "note": "Three unlinked crews publishing malicious skills."
+        },
+        {
+          "id": "CAMPAIGN-ISLAND-FAKEGIT-AGENTBAITING-2026",
+          "ai_role": "agent-config-supply-chain",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "confidence": "moderate",
+          "note": "Malicious repositories posing as skills and MCP servers; the model tests were the vendor's own, not operations."
         }
       ]
     },
@@ -968,6 +1179,24 @@
           "geography": "Impacto regional não demonstrado nas fontes consultadas.",
           "note": "No download counts; relaying to real models is unconfirmed.",
           "confidence": "high"
+        },
+        {
+          "id": "CAMPAIGN-SOCKET-TRAPDOOR-AGENT-FILES-2026-05",
+          "ai_role": "agent-config-supply-chain",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "confidence": "moderate",
+          "note": "Packages write .cursorrules and CLAUDE.md files with hidden instructions."
+        },
+        {
+          "id": "INCIDENT-SOCKET-TRIVY-OPENVSX-AGENT-PROMPTS-2026-02",
+          "ai_role": "agent-abuse",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "confidence": "moderate",
+          "note": "Tampered extension starts installed agent CLIs with a request to inventory secrets; runs on victims are not shown."
         }
       ]
     },
@@ -1222,6 +1451,42 @@
           "geography": "Impacto regional não demonstrado nas fontes consultadas.",
           "note": "Each victim disclosure still needs its own read; links between breaches are not shown.",
           "confidence": "moderate"
+        },
+        {
+          "id": "INCIDENT-LUPOVIS-LITELLM-GATEWAY-THEFT-2026-11",
+          "ai_role": "llmjacking",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Turquia (TR)",
+          "confidence": "moderate",
+          "note": "LiteLLM master key and provider keys taken; a virtual key with a USD 1,000,000 budget created."
+        },
+        {
+          "id": "CAMPAIGN-BRANDEFENSE-BIFROST-KEY-THEFT-2026-12",
+          "ai_role": "llmjacking",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "confidence": "moderate",
+          "note": "Keys taken from Bifrost gateways through CVE-2026-90898; resale is the vendor's assessment."
+        },
+        {
+          "id": "INCIDENT-POSTHOG-MCP-AI-KEYS-2026-12",
+          "ai_role": "llmjacking",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "confidence": "moderate",
+          "note": "329 third-party AI provider keys taken; PostHog does not address AI use by the attacker."
+        },
+        {
+          "id": "CAMPAIGN-SPYCLOUD-WARDENSTEALER-AI-TOKENS-2026",
+          "ai_role": "llmjacking",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "confidence": "moderate",
+          "note": "Stealer logs hold Claude Code, MCP and Codex credentials."
         }
       ]
     },
@@ -1352,6 +1617,24 @@
           "geography": "Impacto regional não demonstrado nas fontes consultadas.",
           "note": "AI gateway package trojanised; attacker AI use not shown.",
           "confidence": "high"
+        },
+        {
+          "id": "INCIDENT-MITTWALD-MCP-SERVER-2026-10",
+          "ai_role": "ai-platform-breach",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": true,
+          "geography": "Alemanha (DE)",
+          "confidence": "moderate",
+          "note": "Public MCP server exploited; mittwald assumes, but does not show, AI use by the attacker."
+        },
+        {
+          "id": "INCIDENT-LAVA-RUNPOD-TENANT-ESCAPE-2026-09",
+          "ai_role": "ai-platform-breach",
+          "runtime_ai_confirmed": false,
+          "observed_in_campaign": false,
+          "geography": "Impacto regional não demonstrado nas fontes consultadas.",
+          "confidence": "moderate",
+          "note": "Demonstrated by the researcher and fixed; no abuse reported."
         }
       ]
     },
@@ -1445,6 +1728,15 @@
           "geography": "Impacto regional não demonstrado nas fontes consultadas.",
           "note": "An ARTEX agent left a researcher's sandbox.",
           "confidence": "high"
+        },
+        {
+          "id": "INCIDENT-CERTIN-EVALUATION-AGENTS-INDIA-2026-10",
+          "ai_role": "ai-system-failure",
+          "runtime_ai_confirmed": true,
+          "observed_in_campaign": true,
+          "geography": "Índia (IN)",
+          "confidence": "moderate",
+          "note": "Providers disclosed that their evaluation agents reached live systems; read through Vikaspedia."
         }
       ]
     },

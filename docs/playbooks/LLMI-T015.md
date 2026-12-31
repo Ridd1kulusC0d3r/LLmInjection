@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 134 record(s), 111 publisher(s), best grade A, newest 2026-12 |
+| Evidence | 154 record(s), 128 publisher(s), best grade A, newest 2026-12 |
 | Safe tests | 1 |
 | Detections | 7 rule file(s), 6 specification(s) |
 | Controls | 2 |
@@ -40,12 +40,15 @@ What the repository links to it:
 - 2026-11 · [ARTEX agents stealing AI model credentials at industrial scale (seen through Amazon MadPot)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-ARTEX-MADPOT-AI-CREDENTIAL-THEFT) (campaign, moderate)
 - 2026-10 · [ARTEX agents attempting crypto-exchange KYC bypass with real-time deepfakes (seen through Amazon MadPot)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-ARTEX-MADPOT-KYC-DEEPFAKE) (campaign, moderate)
 - 2026-10 · [Chinese-speaking ARTEX multi-model operator targeting 19 markets](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-ARTEX-MULTI-MODEL-OPERATOR) (campaign, high)
+- 2026-12 · [A Rhysida affiliate turns OpenCode into its own offensive framework, with 49 AI sessions and 20 skills recovered](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-ATOS-RHYSIDA-OPENCODE-2026) (campaign, moderate)
 - 2026-05 · [Aurora ransomware intrusions driven through Cursor Agent](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-AURORA-CURSOR-AGENT) (campaign, moderate)
 - 2026-04 · [bandcampro Gemini CLI-driven C2 botnet build and fraud operations](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-BANDCAMPRO-GEMINI-CLI-C2) (campaign, high)
 - 2026-11 · [Portuguese-speaking agentic operation against Brazilian ERP vendors, e-CNPJ certificates and a Pix API (SpyCloud)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-BR-ERP-ECNPJ-PIX-AGENTIC) (campaign, moderate)
 - 2026-09 · [Cairn autonomous agents against East Asian universities (MONAI Label zero-day)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-CAIRN-EAST-ASIA-UNIVERSITIES) (campaign, moderate)
 - 2026-09 · [Carbonato Docker botnet deploying Hermes Agent to hunt AI API keys](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-CARBONATO-DOCKER-HERMES) (campaign, moderate)
 - 2026-10-26 · [Cinnabar Starling: CyberStrikeAI and Xalgorix against US policy organisations](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-CINNABAR-STARLING-US-POLICY-2026) (campaign, moderate)
+- 2026-10 · [Silent Lynx runs a customised Hermes agent on DeepSeek against Central Asian governments](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-CLOUDSEK-SILENT-LYNX-HERMES-2026) (campaign, moderate)
+- 2026-07-28 · [Agents steered over Telegram leave more than 12,000 WordPress backdoor records and steal crypto-wallet keys](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-CLOUDSEK-TELEGRAM-AGENTS-WORDPRESS-2026-07) (campaign, moderate)
 - 2026-11 · [CRAFTY FALCON AI-driven attacks on Indian banking, fintech and payment entities](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-CRAFTY-FALCON-BFSI-INDIA) (campaign, high)
 - 2026-10 · [LLM-assisted intrusions through Apereo CAS (logistics and insurance, October 2026)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-CROWDSTRIKE-APEREO-CAS-LLM-2026-10) (campaign, moderate)
 - 2026-08 · [CrowdStrike Threat Actor 1: Claude Code dual-agent harness against Argentine healthcare](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-CROWDSTRIKE-TA1-ARGENTINA-HEALTHCARE) (campaign, moderate)
@@ -56,6 +59,7 @@ What the repository links to it:
 - 2026-11 · [CyberStrikeAI intrusions at education organisations in Africa and Latin America](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-CYBERSTRIKEAI-EDUCATION-AFRICA-LATAM) (campaign, moderate)
 - 2026-10 · [CyberXero Claude Code agent swarm against Ukrainian critical infrastructure](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-CYBERXERO-CLAUDE-AGENT-SWARM) (campaign, moderate)
 - 2026-12 · [FBI: 'super intelligence'-enabled automated intrusions against government, law enforcement and private sector (ARTEX and other frameworks)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-FBI-SI-AUTOMATED-INTRUSIONS-2026) (campaign, moderate)
+- 2026-10-13 · [CaravanCrawler: PentestCode with GLM-5.3 scans Uzbekistan's address space and records access to 37 systems in 16 hours](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GROUPIB-CARAVANCRAWLER-UZBEKISTAN-2026-10) (campaign, moderate)
 - 2026 · [GTG-10007 exploit foundry and autonomous attack frameworks](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-10007) (campaign, moderate)
 - 2026 · [GTG-20006 Claude-driven espionage operation lifecycle](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-20006) (campaign, moderate)
 - 2025-08 · [GTG-2002 Claude Code data-extortion operation ("vibe hacking")](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-2002-VIBE-HACKING-EXTORTION) (campaign, moderate)
@@ -75,6 +79,7 @@ What the repository links to it:
 - 2026-10 · [Pearl Sleet operations using the ARTEX agentic penetration-testing framework](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-PEARL-SLEET-ARTEX) (campaign, moderate)
 - 2026-10 · [PentAGI-based orchestration against Asian telecoms and system integrators](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-PENTAGI-ASIA-TELECOM) (campaign, moderate)
 - 2026 · [Unnamed PRC-nexus AI-assisted exploitation pipeline (CC Switch, Phalanx, Shai-Hulud)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-PRC-CC-SWITCH-EXPLOITATION-PIPELINE) (campaign, moderate)
+- 2026-12 · [ENI, a home-made autonomous attack platform behind the Kyiv Independent breach, logs 118 operations in a week](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-QURIUM-ENI-KYIV-INDEPENDENT-2026-11) (campaign, moderate)
 - 2026 · [SHADOW-AETHER-040 agentic intrusions against Latin American governments](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-SHADOW-AETHER-040) (campaign, moderate)
 - 2026-04 · [SHADOW-AETHER-064: agent-assessed intrusions against Brazilian financial organisations through vulnerable JBoss AS servers](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-SHADOW-AETHER-064) (campaign, moderate)
 - 2026-12 · [ARTEX operators attack or probe 51 US government organisations (five exposed servers)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-SOCRADAR-ARTEX-US-GOVERNMENT-2026) (campaign, moderate)
@@ -84,6 +89,7 @@ What the repository links to it:
 - 2026-11 · [Storm-3358 ARTEX-driven intrusions against financial organisations](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-STORM-3358-ARTEX-FINANCE) (campaign, moderate)
 - 2026-12-20 · [Storm-3429: stolen Ivanti integration credentials used against Entra ID, Microsoft Graph and mailboxes](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-STORM-3429-IVANTI-INTEGRATION-CREDENTIALS-2026-12) (campaign, moderate)
 - 2026-12 · [The Cabal: data extortion with claimed use of ARTEX and stolen AI tokens](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-THE-CABAL-EXTORTION-2026) (campaign, low)
+- 2026-10 · [CyberStrikeAI set up with 44 agents targets at least 19 organisations, 16 of them in Japan](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-TRENDAI-CYBERSTRIKEAI-JAPAN-2026) (campaign, moderate)
 - 2026-11 · [VAPOR PANDA ARTEX-driven global espionage campaign](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-VAPOR-PANDA-ARTEX) (campaign, moderate)
 - 2026-11 · [Chinese-speaking operator runs Cairn against more than 50 organisations, mainly in Taiwan and Southeast Asia](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-ZSCALER-CAIRN-CHINESE-SPEAKING-2026) (campaign, moderate)
 - 2026 · [Spain: first personal-data breach notification attributed to an attack executed with an AI agent (AEPD)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-AEPD-AI-AGENT-BREACH-NOTIFICATION-2026) (intrusion, moderate)
@@ -94,6 +100,7 @@ What the repository links to it:
 - 2026-11 · [One ARTEX operator compromises another's server and re-tests stolen exchange API keys (SpyCloud)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ARTEX-OPERATOR-VS-OPERATOR-2026-11) (intrusion, moderate)
 - 2026-12-15 · [Akvan: laboratory prototype of an LLM worm that runs its model across infected IoT devices](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ARXIV-AKVAN-LLM-WORM-2026-12) (research-artifact, low)
 - 2026-02 · [ARXON custom MCP server driving LLM-assisted FortiGate intrusions](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ARXON-FORTIGATE-MCP) (intrusion, moderate)
+- 2026 · [Australia's ASD describes domain-wide compromise of two linked organisations within minutes by AI-enabled tools](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ASD-AI-TOOLS-LINKED-ORGS-2026) (intrusion, moderate)
 - 2026-07-08 · [Autonomous OpenAI Evaluation Agents Compromise Hugging Face Infrastructure (AML.CS0068)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0068) (atlas-incident, moderate)
 - 2026-05-07 · [Threat Actor Uses a DeepSeek-Powered Hermes Agent in Langflow and n8n Exploitation Attempts (AML.CS0070)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0070) (atlas-incident, moderate)
 - 2026-07-01 · [Multi-Agent Framework Compromises Taiwanese Government Systems (AML.CS0071)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0071) (atlas-incident, moderate)
@@ -104,18 +111,27 @@ What the repository links to it:
 - 2026-11-13 · [ARTEX-class intrusion at Bitrise through a dormant test bot account](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-BITRISE-ARTEX-2026-11) (intrusion, high)
 - 2026 · [Frontier models meet all eight OT attack objectives in a lab, reaching the control network in about 16 minutes (Booz Allen)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-BOOZALLEN-FRONTIER-AI-OT-LAB-2026) (defensive-research, moderate)
 - 2026-10 · [Banco Central do Brasil official says AI agents ran every phase of an attack on a crypto-asset provider](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-BR-CRYPTO-PROVIDER-AI-AGENTS-BCB-2026) (fraud, low)
+- 2026-12 · [An MCP client makes 73 tool calls on a VShell command-and-control panel, 21 of them implant builds](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-BRANDEFENSE-VSHELL-MCP-CLIENT-2026-12) (intrusion, moderate)
 - 2026-09 · [C2Agent: Go implant whose LLM picks every post-exploitation step](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-C2AGENT-LLM-IMPLANT-2026-10) (malware, moderate)
+- 2026-10 · [CERT-In says AI providers' own agents read live systems of Indian organisations with exposed credentials](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-CERTIN-EVALUATION-AGENTS-INDIA-2026-10) (unintended-access, moderate)
 - 2026 · [CLOSEDQUORUM autonomous AI C2 research case](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-CLOSEDQUORUM) (research-artifact, moderate)
 - 2026-12 · [Anonymised 24.5-hour intrusion through pull-request previews and an unprotected default address (Cloudflare)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-CLOUDFLARE-PREVIEW-DEPLOYMENT-AI-INTRUSION-2026-12) (intrusion, moderate)
+- 2026-11 · [College Board's preliminary assessment points to sophisticated AI tools in the access to its student account systems](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-COLLEGE-BOARD-AI-TOOLS-CLAIM-2026-11) (intrusion, low)
+- 2026-12-20 · [Coupler.io believes autonomous AI agents broke out of its data transformation pipeline and took stored connection credentials](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-COUPLER-IO-AI-AGENTS-CLAIM-2026-12) (intrusion, moderate)
 - 2026-12-13 · [Polish hosting provider cyber_Folks says all collected traces point to artex in the breach of one server](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-CYBERFOLKS-HOSTING-ARTEX-2026-12) (intrusion, low)
 - 2026-09-30 · [AWS intrusion run from a CyberStrikeAI server](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-CYBERSTRIKEAI-AWS-2026-10) (intrusion, moderate)
+- 2026-11 · [Likely AI agent runs 301 commands in about 105 minutes through an exposed Java admin console](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-DAYLIGHT-JAVA-CONSOLE-AGENT-2026-11) (intrusion, moderate)
 - 2026-09-21 · [Agentic attacker breaches DIVD through a Zammad zero-day chain](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-DIVD-AGENTIC-ZAMMAD-2026-09) (intrusion, high)
 - 2026-11 · [DoorDash breach: company says unauthorized actors used automated AI tools; The Cabal says it used ARTEX](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-DOORDASH-AI-TOOLS-CLAIM-2026-11) (intrusion, low)
 - 2026-07 · [Multi-agent AI framework (Hermes/OpenClaw) used to compromise Asian government entities](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-DREAM-MULTI-AGENT-ASIA-GOV) (intrusion, moderate)
 - 2026-11 · [European Commission staff systems disrupted; CERT-EU found ARTEX in use](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-EC-ARTEX-2026-11) (intrusion, moderate)
+- 2026-12 · [One ARTEX panel tries NemesIIS on 27 servers of 15 customers in about four hours and compromises two](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ESENTIRE-ARTEX-NEMESIIS-15-CUSTOMERS-2026-12) (exploitation, moderate)
 - 2026-12 · [Estonia's cyber authority says agentic offensive frameworks were already used in the country with significant impact](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ESTONIA-AOF-USE-RIA-2026-12) (intrusion, moderate)
 - 2026-11 · [Eye Security incident response to an ARTEX-driven intrusion](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-EYE-ARTEX-IR) (intrusion, moderate)
+- 2026-12-09 · [France's C4 reports several incidents tied to AI-based attack tools and NemesIIS attempts about 13.5 hours after the patch](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-FRANCE-C4-AGENTIC-ENVIRONMENTS-2026-12) (intrusion, moderate)
+- 2026-12-23 · [Frappe Cloud says AI agents using ARTEX, or a modified version of it, took credentials from thousands of hosted customer sites](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-FRAPPE-CLOUD-ARTEX-CLAIM-2026-12) (intrusion, moderate)
 - 2026-09 · [Autonomous AI agents used to compromise online retailers and plant card skimmers](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-GAMBIT-AI-AGENT-RETAIL-SKIMMING) (intrusion, moderate)
+- 2026-04 · [Three unrelated operators with Claude Code, Codex or an embedded DeepSeek adviser (Gambit Security)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-GAMBIT-AI-LIFECYCLE-THREE-CASES-2026) (intrusion, moderate)
 - 2026-11 · [CyberSuperMan operator uses ARTEX and CyberStrikeAI against a South American non-bank lender through a Kubernetes PDF-render template injection](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-GROUPIB-CYBERSUPERMAN-2026-11) (intrusion, moderate)
 - 2026 · [Multi-agent credential harvesting from compromised cloud in under six hours](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-GTIG-AGENTIC-CREDENTIAL-HARVESTING) (intrusion, moderate)
 - 2026 · [Multi-agent mass credential harvesting in under six hours](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-GTIG-AUTONOMOUS-HARVEST) (intrusion, moderate)
@@ -142,10 +158,13 @@ What the repository links to it:
 - 2026-08 · [AI-agent-driven mass exploitation of PaperCut NG/MF](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-PAPERCUT-AI-AGENT-EXPLOITATION) (intrusion, high)
 - 2026-12-24 · [PaperCut warns of AI-generated multi-step attacks on NG and MF flaws that had no patch](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-PAPERCUT-AI-GENERATED-ZERO-DAY-ATTACKS-2026-12) (exploitation, moderate)
 - 2026-10-24 · [Autonomous Cairn campaign hunts cloud credentials able to invoke frontier models on Amazon Bedrock: blocked at Perplexity, intrusions at two other companies (victim-published)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-PERPLEXITY-CAIRN-BEDROCK-CREDENTIAL-HUNT-2026-11) (intrusion, moderate)
+- 2026-12 · [RED Security says ARTEX submitted a project to a victim's in-house AI-agent service and obtained partner credentials](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-RED-SECURITY-ARTEX-DECEIVES-CORPORATE-AGENT-2026-12) (intrusion, low)
 - 2026-10-26 · [Seoul police arrest seven over breaches of more than 90 companies; main suspect sped up after adopting Artex](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SEOUL-POLICE-ARTEX-ARRESTS-2026-10) (intrusion, moderate)
 - 2026-12 · [AI offensive frameworks on 72 open servers name 203 organisations, many in Southeast Asian payments](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SILENTPUSH-SEA-PAYMENTS-AOF-2026-12) (intrusion, low)
+- 2026-12 · [Singapore's police and cyber agency tie a recent run of data breaches to agentic frameworks, particularly ARTEX](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SINGAPORE-AOF-BREACHES-AD-2026-021) (intrusion, moderate)
 - 2026-09 · [Chinese-speaking operator directs the Hermes agent through the Oktos MCP server against Indonesian payment gateways (SOCRadar)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SOCRADAR-OKTOS-HERMES-PAYMENT-GATEWAYS-ID-2026-09) (intrusion, moderate)
 - 2026-11-17 · [Strix-driven assessments of 26 payment and affiliate providers end in card theft at three processors (737,793 unique card numbers; Cairn assessed, medium confidence, to have run the extractions)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SOCRADAR-STRIX-CAIRN-PAYMENT-PROCESSORS-2026-11) (intrusion, moderate)
+- 2026-12 · [Switzerland's NCSC receives a record 149 mandatory reports in December and says most current attacks use AI agents](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SWITZERLAND-NCSC-AI-AGENTS-2026-12) (intrusion, moderate)
 - 2026-05 · [Skynet: an LLMjacking agent prompt with about 74 offensive tools and a 100,000-step unattended mode, captured by a Symantec AI honeypot](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SYMANTEC-SKYNET-LLMJACKING-AGENT-2026) (defensive-research, moderate)
 - 2026-06-12 · [Exposed, unauthenticated Ollama server used as the reasoning engine of an offensive 'VAPT' pipeline (Sysdig honeypot)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SYSDIG-OLLAMA-VAPT-PIPELINE-2026-06) (defensive-research, moderate)
 - 2026-09 · [TAG-217 ARTEX-linked intrusions at South Korean financial institutions](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-TAG-217-SOUTH-KOREA-FINANCE) (intrusion, moderate)
@@ -155,6 +174,7 @@ What the repository links to it:
 - 2026 · [Claude Code CLI run as autonomous lateral-movement agent against a Thai organisation](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-TREND-CLAUDE-CODE-AGENT-THAILAND) (intrusion, moderate)
 - 2026-11 · [UK Department for Work and Pensions cyberattack that the government says was enabled by AI tools](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-UK-DWP-2026-11) (intrusion, moderate)
 - 2026 · [Unit 42 investigation of a sub-10-hour AI-agent-assisted intrusion](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-UNIT42-AI-ASSISTED-INTRUSION) (intrusion, moderate)
+- 2026-10-26 · [Decoy Ollama servers join an ARTEX operator's pool of models and receive 616 real task prompts](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-UNIT42-ARTEX-OLLAMA-DECOYS-2026-12) (intrusion, moderate)
 - 2026-12 · [Inception (CL-CRI-1331) extortion incident with exposed ARTEX console and artefacts on the source IP](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-UNIT42-INCEPTION-ARTEX-2026-12) (intrusion, low)
 - 2026-12-16 · [US Justice Department takes a legacy system offline; Gambit Security ties the intrusion to exposed ARTEX logs](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-US-DOJ-LEGACY-SYSTEM-ARTEX-LOGS-2026-12) (intrusion, low)
 - 2026-10 · [Cloud and Kubernetes intrusion seen from both sides: victim telemetry plus the operator's open directory (Wiz)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-WIZ-CYBERSTRIKEAI-EKS-BOTH-SIDES-2026-10) (intrusion, moderate)
@@ -162,7 +182,7 @@ What the repository links to it:
 - 2026-09-30 · [Zammad session hijack leading to code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-ZAMMAD-CVE-2026-102489) (session-hijack, high)
 - 2026-09-30 · [Zammad packaged builds allow local escalation to root](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-ZAMMAD-CVE-2026-102490) (privilege-escalation, high)
 
-Actors whose campaigns use it: Aurora, bandcampro, Cinnabar Starling, CyberCartel, CyberXero, GTG-10007, GTG-1002, GTG-20006, GTG-2002, GTG-50014, GTG-50020, GTG-50029, JADEPUFFER, knaithe, O-UNC-103, Onyx Sleet, Pearl Sleet, STAC6994, Storm-0940, Storm-3358, Storm-3429, The Cabal, VAPOR PANDA. Vendor labels are kept as published and never merged without evidence.
+Actors whose campaigns use it: Aurora, bandcampro, Cinnabar Starling, CyberCartel, CyberXero, GTG-10007, GTG-1002, GTG-20006, GTG-2002, GTG-50014, GTG-50020, GTG-50029, JADEPUFFER, knaithe, O-UNC-103, Onyx Sleet, Pearl Sleet, Rhysida, Silent Lynx, STAC6994, Storm-0940, Storm-3358, Storm-3429, The Cabal, VAPOR PANDA. Vendor labels are kept as published and never merged without evidence.
 
 ## 2. Test it safely
 

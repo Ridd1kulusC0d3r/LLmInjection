@@ -10,20 +10,20 @@ The 20 frameworks with the widest public reporting among the 35 the exposure tra
 
 | # | Framework | First seen | Domains | Hosts | Quadrant | OpenAttacks (entries / domains) | External chart (domains / hosts) |
 |---:|---|---|---:|---:|---|---|---|
-| 1 | [ARTEX](../data/tool-dossiers/artex.json) | 2026-07 | 62 | 4,874 | Widely reported, widely exposed | 58 / 92 | 84 / 5,200 |
-| 2 | [CyberStrikeAI](../data/tool-dossiers/cyberstrikeai.json) | 2025-11 | 18 | 818 | Widely reported, widely exposed | 23 / 37 | 41 / 661 |
+| 1 | [ARTEX](../data/tool-dossiers/artex.json) | 2026-07 | 70 | 4,874 | Widely reported, widely exposed | 58 / 92 | 84 / 5,200 |
+| 2 | [CyberStrikeAI](../data/tool-dossiers/cyberstrikeai.json) | 2025-11 | 19 | 818 | Widely reported, widely exposed | 23 / 37 | 41 / 661 |
 | 3 | [CAIRN](../data/tool-dossiers/cairn.json) | 2026-04 | 18 | 37 | Widely reported, widely exposed | 15 / 31 | 43 / 48 |
 | 4 | [PentAGI](../data/tool-dossiers/pentagi.json) | 2025-01-04 | 11 | 152 | Widely reported, widely exposed | 8 / 16 | 38 / 189 |
 | 5 | [Strix](../data/tool-dossiers/strix.json) | 2025-08-08 | 11 | 13 | Widely reported, widely exposed | 4 / 9 | 10 / 13 |
-| 6 | [HexStrike AI](../data/tool-dossiers/hexstrike.json) | 2025-08 | 8 | 0 | Reported, little exposed | 6 / 13 | 23 / 0 |
+| 6 | [HexStrike AI](../data/tool-dossiers/hexstrike.json) | 2025-08 | 9 | 0 | Reported, little exposed | 6 / 13 | 23 / 0 |
 | 7 | [AntiFox](../data/tool-dossiers/antifox.json) | 2026-10 | 6 | 3,638* | Widely reported, widely exposed | 5 / 10 | 11 / 955 |
 | 8 | [Xalgorix](../data/tool-dossiers/xalgorix.json) | 2026-03-13 | 5 | 5 | Reported, little exposed | 2 / 2 | 3 / 8 |
 | 9 | [ScopeWeaver](../data/tool-dossiers/scopeweaver.json) | 2026-10-02 | 4 | 307* | Widely reported, widely exposed | 4 / 8 | 9 / 51 |
 | 10 | [RedAmon](../data/tool-dossiers/redamon.json) | 2025-12 | 4 | 67 | Widely reported, widely exposed | 2 / 4 | 6 / 27 |
 | 11 | [Viper](../data/tool-dossiers/viper.json) | 2020-05 | 4 | 18 | Widely reported, widely exposed | – | – |
 | 12 | [CyberStrike](../data/tool-dossiers/cyberstrike.json) | 2026-02 | 4 | 11 | Reported, little exposed | 4 / 10 | 4 / 8 |
-| 13 | [Decepticon](../data/tool-dossiers/decepticon.json) | 2025 | 3 | 6 | Little of either | 1 / 1 | 1 / 6 |
-| 14 | [PentestCode](../data/tool-dossiers/pentestcode.json) | 2026-07 | 3 | 0 | Little of either | 1 / 1 | 2 / 0 |
+| 13 | [PentestCode](../data/tool-dossiers/pentestcode.json) | 2026-07 | 4 | 0 | Reported, little exposed | 1 / 1 | 2 / 0 |
+| 14 | [Decepticon](../data/tool-dossiers/decepticon.json) | 2025 | 3 | 6 | Little of either | 1 / 1 | 1 / 6 |
 | 15 | [Pojun (破军)](../data/tool-dossiers/pojun.json) | – | 2 | 436* | Exposed beyond their reporting | 1 / 3 | 2 / 195 |
 | 16 | [FORANG](../data/tool-dossiers/forang.json) | – | 2 | 8* | Little of either | – | – |
 | 17 | [ARTEX-CC](../data/tool-dossiers/artex-cc.json) | 2026-11-21 | 2 | 4 | Little of either | – | – |
@@ -35,7 +35,7 @@ The 20 frameworks with the widest public reporting among the 35 the exposure tra
 
 Two outside views are used only to measure agreement; neither is imported as evidence (`data/aof-quadrant-validation.json`).
 
-- **Independent chart dated 2026-12-22** (Admiralty C3; reporting from Sekoia, Unit 42 and OpenAttacks, hosts from the same tracker): 15 of 20 in common. Rank correlation (Spearman) +0.95 on domains and +0.99 on hosts.
+- **Independent chart dated 2026-12-22** (Admiralty C3; reporting from Sekoia, Unit 42 and OpenAttacks, hosts from the same tracker): 15 of 20 in common. Rank correlation (Spearman) +0.93 on domains and +0.99 on hosts.
   - Only in the external chart: LuaN1aoAgent, BugTraceAI, AIRecon, Pentest Swarm AI, sapper-v2. Only here: Viper, FORANG, ARTEX-CC, Z3r0, NeuroSploit.
-- **OpenAttacks catalog** (MagicSword, Apache-2.0, commit `a1cb5013d744`, `SRC-OPENATTACKS-CATALOG`): 14 frameworks in common, Spearman +0.88 on domains.
+- **OpenAttacks catalog** (MagicSword, Apache-2.0, commit `a1cb5013d744`, `SRC-OPENATTACKS-CATALOG`): 14 frameworks in common, Spearman +0.85 on domains.
 - Expected differences: the external chart uses three reporting sources and a 20 December host snapshot with its own confirmation rule; here every source read into the repository counts, with the tracker's latest snapshot. For the derivatives the external chart shows fewer hosts (AntiFox 955, Pojun 195, ScopeWeaver 51) than the tracker's clusters, probably because it confirms each host.

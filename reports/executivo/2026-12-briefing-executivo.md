@@ -35,9 +35,9 @@ A confiança é a do julgamento-chave que o número sustenta, na escala ICD 203.
 | 16 | falhas de software de IA entraram no CISA KEV em 2026 | alta (quase certo, KJ1) | Catálogo KEV da CISA, sistema de registro (A) · data/vulnerabilities.json |
 | ~36 h | do aviso à exploração do LiteLLM | moderada (provável, KJ8) | Medida de um único fornecedor · base do KJ8 no relatório principal |
 | 11 de 91 | ferramentas ofensivas com uso malicioso descrito em fonte primária (tier A) | alta (muito provável, KJ4) | Dossiês de ferramenta · data/tool-dossiers |
-| 9 | incidentes reais causados por agentes sem adversário, todos com IA em execução mostrada pela fonte | alta (muito provável, KJ6) | Divulgações das partes afetadas · data/case-lanes.json |
+| 10 | incidentes reais causados por agentes sem adversário, todos com IA em execução mostrada pela fonte | alta (muito provável, KJ6) | Divulgações das partes afetadas · data/case-lanes.json |
 | 86% | dos atores, campanhas e incidentes apoiados em um único publicador | medida da base, não julgamento | data/stats.json (single_publisher) |
-| 0 de 96 | atores com atribuição de país em confiança alta | moderada (provável, KJ15) | data/stats.json (attribution_confidence) |
+| 0 de 100 | atores com atribuição de país em confiança alta | moderada (provável, KJ15) | data/stats.json (attribution_confidence) |
 
 ## 4. Riscos principais
 
@@ -64,35 +64,31 @@ Os 16 julgamentos-chave do relatório principal, por impacto e probabilidade (IC
 
 ## 5. O que mudou em dezembro de 2026
 
-- **O ataque chegou ao que o agente carrega** (21 casos de skill e configuração). Skills maliciosas, hooks e arquivos de instrução plantados em repositórios entregam ladrões de credenciais. Julgamento novo (KJ2: quase certo, confiança alta).
-- **Chaves de IA viraram mercadoria** (14 casos de LLMjacking). Acesso a modelos roubado e revendido. Julgamento novo (KJ3: muito provável, confiança moderada).
-- **Agentes sem adversário causam incidentes reais** (9 falhas de agentes). KJ6 subiu para muito provável, confiança alta: as falhas vêm de divulgações das próprias partes afetadas.
-- **Falhas usadas, achadas ou miradas por IA** (19 registros de CVE ligados a agentes). 14 usadas por agente de IA, 4 encontradas por IA e 1 com payload que mira agentes.
-- **Método mais exigente** (6 de 16 julgamentos são novos). Regra do publicador único: só 4 atores, 14 campanhas e 27 incidentes ficaram em confiança alta. KJ8 perdeu confiança (confiança cai de alta para moderada) e KJ13 perdeu probabilidade.
+- **O ataque chegou ao que o agente carrega** (26 casos de skill e configuração). Skills maliciosas, hooks e arquivos de instrução plantados em repositórios entregam ladrões de credenciais. Julgamento novo (KJ2: quase certo, confiança alta).
+- **Chaves de IA viraram mercadoria** (18 casos de LLMjacking). Acesso a modelos roubado e revendido. Julgamento novo (KJ3: muito provável, confiança moderada).
+- **Agentes sem adversário causam incidentes reais** (10 falhas de agentes). KJ6 subiu para muito provável, confiança alta: as falhas vêm de divulgações das próprias partes afetadas.
+- **Falhas usadas, achadas ou miradas por IA** (20 registros de CVE ligados a agentes). 14 usadas por agente de IA, 5 encontradas por IA e 1 com payload que mira agentes.
+- **Método mais exigente** (6 de 16 julgamentos são novos). Regra do publicador único: só 4 atores, 15 campanhas e 27 incidentes ficaram em confiança alta. KJ8 perdeu confiança (confiança cai de alta para moderada) e KJ13 perdeu probabilidade.
 
 ## 6. Brasil e América Latina
 
-O risco regional mais demonstrado é fraude contra meios de pagamento (Pix, boleto, CNAB) com scripts e iscas acelerados por IA. Em 8 dos 39 registros da região uma fonte mostra IA em operação.
+O risco regional mais demonstrado é fraude contra meios de pagamento (Pix, boleto, CNAB) com scripts e iscas acelerados por IA. Em 9 dos 42 registros da região uma fonte mostra IA em operação.
 
-- 39 registros com região latino-americana nos dados (20 campanhas, 19 incidentes); em 8 deles uma fonte mostra IA em operação.
-- Faixa Brasil e América Latina: 24 casos, 7 com IA em execução mostrada pela fonte.
+- 42 registros com região latino-americana nos dados (21 campanhas, 21 incidentes); em 9 deles uma fonte mostra IA em operação.
+- Faixa Brasil e América Latina: 26 casos, 7 com IA em execução mostrada pela fonte.
 - KJ9: Operadores lusófonos já usam agentes de IA em intrusões contra o setor financeiro brasileiro. (provável, confiança baixa)
 - KJ16: O desenho da CRAFTY FALCON (API de pagamento chamada da infraestrutura allowlistada da vítima) vai aparecer fora da Índia, inclusive contra Pix e Open Finance. (provável, confiança baixa)
 - Exploração de gateways LLM e servidores MCP contra organizações da região: Impacto regional não demonstrado nas fontes consultadas.
 
 | Faixa de casos | Casos | Com região latino-americana | Leitura |
 | --- | --- | --- | --- |
-| Malware que usa IA | 28 | 1 | 1 caso com região latino-americana nos dados |
-| Fraude e personificação com IA | 27 | 7 | 7 casos com região latino-americana nos dados |
-| Cadeia de suprimentos de skills de agente | 6 | 0 | Impacto regional não demonstrado nas fontes consultadas. |
-| Cadeia de suprimentos de configuração de agentes | 15 | 0 | Impacto regional não demonstrado nas fontes consultadas. |
+| Malware que usa IA | 31 | 2 | 2 casos com região latino-americana nos dados |
+| Fraude e personificação com IA | 29 | 7 | 7 casos com região latino-americana nos dados |
 | Operações de influência com IA | 12 | 2 | 2 casos com região latino-americana nos dados |
-| Sequestro de acesso a modelos (LLMjacking) | 14 | 1 | 1 caso com região latino-americana nos dados |
-| Comprometimento de infraestrutura de IA | 13 | 0 | Impacto regional não demonstrado nas fontes consultadas. |
-| Falhas operacionais de agentes | 9 | 0 | Impacto regional não demonstrado nas fontes consultadas. |
-| IA contra OT e sistemas industriais | 3 | 0 | Impacto regional não demonstrado nas fontes consultadas. |
+| Sequestro de acesso a modelos (LLMjacking) | 18 | 1 | 1 caso com região latino-americana nos dados |
 | Burla de biometria e KYC | 4 | 1 | 1 caso com região latino-americana nos dados |
-| Centrais de golpe na Ásia | 2 | 0 | Impacto regional não demonstrado nas fontes consultadas. |
+
+Sem caso latino-americano nos dados (7 faixas): Operadores com agentes de IA, Cadeia de suprimentos de skills de agente, Cadeia de suprimentos de configuração de agentes, Comprometimento de infraestrutura de IA, Falhas operacionais de agentes, IA contra OT e sistemas industriais, Centrais de golpe na Ásia. Impacto regional não demonstrado nas fontes consultadas.
 
 ## 7. O que financiar, o que parar e os próximos 90 dias
 
@@ -154,7 +150,7 @@ De `data/indicators-warnings.json` (2026-12-21): 44 sinais, 15 observados, 5 par
 
 **Confiança (ICD 203).** Alta, moderada ou baixa: mede a qualidade da base do julgamento, não a probabilidade.
 
-**Fonte (Admiralty).** A letra é a confiabilidade de quem publica (A sistema de registro ou divulgação da própria vítima; B pesquisa original de fornecedor, governo ou academia; C imprensa, blog ou demonstração; D repositório, comunidade ou agregador). O número é a credibilidade da informação (1 confirmada por outro publicador; 2 relato de primeira mão; 3 repassada; 4 demonstração; 6 não dá para julgar). Das 1194 fontes, 417 têm confiabilidade A.
+**Fonte (Admiralty).** A letra é a confiabilidade de quem publica (A sistema de registro ou divulgação da própria vítima; B pesquisa original de fornecedor, governo ou academia; C imprensa, blog ou demonstração; D repositório, comunidade ou agregador). O número é a credibilidade da informação (1 confirmada por outro publicador; 2 relato de primeira mão; 3 repassada; 4 demonstração; 6 não dá para julgar). Das 1266 fontes, 429 têm confiabilidade A.
 
 **Regra do publicador único.** Confiança alta só com dois publicadores independentes ou justificativa escrita; dois relatórios da mesma empresa contam como um. A divulgação da própria parte afetada é fonte primária.
 

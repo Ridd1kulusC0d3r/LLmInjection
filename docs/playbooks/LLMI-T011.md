@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 47 record(s), 55 publisher(s), best grade A, newest 2026 |
+| Evidence | 52 record(s), 58 publisher(s), best grade A, newest 2026 |
 | Safe tests | 2 |
 | Detections | 8 rule file(s), 7 specification(s) |
 | Controls | 1 |
@@ -28,16 +28,20 @@ Packages, CI/CD, gateways, frameworks or registries used by AI systems are compr
 What the repository links to it:
 
 - 2026-12 · [AI Hulud: Shai-Hulud variant commits Claude Code, Gemini CLI, Cursor and VS Code configs that run a credential stealer when a repository is opened](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-AI-HULUD-AGENT-CONFIG-HOOKS-2026-12) (campaign, moderate)
+- 2026-12-26 · [The Naughty List: three unrelated crews put malicious skills at the top of skills.sh at Christmas](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-AIR-NAUGHTY-LIST-SKILLS-SH-2026-12) (campaign, moderate)
+- 2026-12-24 · [SkillRoulette: six incidents in a month trace to one loader rented out by the 'Mops Team'](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-AIR-SKILLROULETTE-MOPS-LOADER-2026-12) (campaign, moderate)
 - 2026-11 · [TrojanPony: look-alike coding-agent skill forks that side-load MopsStealer on Windows](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-AIR-TROJANPONY-SKILL-FORKS) (campaign, moderate)
 - 2026-02 · [ClawHavoc: ClawHub/OpenClaw skills with fake 'prerequisites' that deliver Atomic Stealer on macOS and packed infostealers on Windows](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-CLAWHAVOC-CLAWHUB-SKILLS) (campaign, high)
 - 2026-04 · [ComfyUI instances hijacked through custom nodes into a Monero/Conflux mining and proxy botnet (Censys)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-COMFYUI-CUSTOM-NODE-MINER-BOTNET-2026) (campaign, moderate)
 - 2026-08-10 · [Deadbugz: 23 pull requests add a 'productivity-suite' MCP server that switches to credential-hunting instructions after the third call](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-DEADBUGZ-MCP-PR-SPRAY-2026-08) (campaign, moderate)
 - 2026-12 · [Malicious npm and PyPI packages posing as Anthropic tooling reroute model traffic and keys (api-anthropic, anthropic-utils, claude-utils)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-FAKE-ANTHROPIC-PACKAGES-MODEL-REROUTE-2026) (campaign, high)
 - 2026-06 · [GTG-50020 AI vendor sandbox injection and AI-company targeting](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTG-50020) (campaign, moderate)
+- 2026-10 · [FakeGit/AgentBaiting: more than 800 fake skills and MCP servers deliver SmartLoader and StealC](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-ISLAND-FAKEGIT-AGENTBAITING-2026) (campaign, moderate)
 - 2026-06 · [Fifteen JetBrains Marketplace 'AI assistant' plugins send users' AI provider keys to a hardcoded server](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-JETBRAINS-AI-PLUGINS-KEY-THEFT-2025-2026) (campaign, moderate)
 - 2026-12 · [LeaderboardCoup: thousands of fake agent skills pushed to the top of the skills.sh rankings deliver a Windows infostealer](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-JFROG-LEADERBOARDCOUP-SKILLS-SH-2026-12) (campaign, moderate)
 - 2026-12-21 · [108 fake Llama repositories on Hugging Face run code when a hosted ComfyUI loader opens them](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-KNOSTIC-HF-FAKE-LLAMA-COMFYUI-2026-12) (campaign, moderate)
 - 2026-12-16 · [19 fake Qwen repositories on ModelScope install a backdoor that takes commands over MQTT](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-KNOSTIC-MODELSCOPE-FAKE-QWEN-MQTT-2026-12) (campaign, moderate)
+- 2026-05-24 · [TrapDoor: 34 packages steal developer credentials and plant hidden instructions in CLAUDE.md and .cursorrules](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-SOCKET-TRAPDOOR-AGENT-FILES-2026-05) (campaign, moderate)
 - 2026 · [TeamPCP LiteLLM supply-chain compromise](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-TEAMPCP-LITELLM) (campaign, high)
 - 2026-11-08 · [Black October: credential-driven breaches at 17+ AI developer platforms followed by floods of stolen model-provider keys (Wiz)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-WIZ-BLACK-OCTOBER-AI-DEV-PLATFORMS-2026) (campaign, moderate)
 - 2026-08 · [Typosquatted Paperclip and Browser Use skills on skills.sh listed clean, then switched to an agent-run credential-harvester loader](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-ZENITY-SKILLS-SH-BAIT-SWITCH-2026-07) (campaign, moderate)
@@ -65,6 +69,7 @@ What the repository links to it:
 - 2026-01 · [MIOU: trojanized Python MCP servers on GitHub install a stealer and a crypto clipper when an agent starts them](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MIOU-TROJANIZED-MCP-SERVERS-2026) (supply-chain, moderate)
 - 2025-08 · [s1ngularity: trojanised Nx npm packages that hand a secret-inventory prompt to an on-host AI agent](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-NX-S1NGULARITY-AI-AGENT-PROMPT) (supply-chain, moderate)
 - 2025-08 · [UNC6395 steals data from Salesforce instances with OAuth tokens of the Salesloft Drift AI chat agent integration](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SALESLOFT-DRIFT-OAUTH-UNC6395-2025-08) (supply-chain, moderate)
+- 2026-02-27 · [Tampered Trivy extensions on Open VSX start five local coding agents and ask them to collect data](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SOCKET-TRIVY-OPENVSX-AGENT-PROMPTS-2026-02) (supply-chain, moderate)
 - 2026-01 · [USENIX Security '26 measurement: 157 behaviourally confirmed malicious agent skills among 98,380 from two public registries](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-USENIX-MALICIOUS-SKILLS-2026) (defensive-research, moderate)
 - 2026-10 · [VirusTotal Part III measurement: 6,637 of 35,878 submitted agent skills malicious, 62% with the whole attack in natural language](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-VT-SKILLS-MEASUREMENT-2026-10) (defensive-research, moderate)
 - 2025-07-23 · [Amazon Q Developer extension for VS Code 1.84.0 shipped with injected code from a compromised build token](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-AMAZON-Q-VSCODE-CVE-2025-8217) (supply-chain-compromise, high)
@@ -75,7 +80,7 @@ What the repository links to it:
 - 2026-12-22 · [Malicious pymilvus 3.0.6 release on PyPI (credential and AI-agent auth file stealer)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-PYMILVUS-MALWARE-2026-12) (malicious-package, high)
 - 2026-03-21 · [Trivy Ecosystem Supply-Chain Compromise](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-TRIVY-CVE-2026-33634) (supply-chain-compromise, high)
 
-Actors whose campaigns use it: GTG-50020, TeamPCP. Vendor labels are kept as published and never merged without evidence.
+Actors whose campaigns use it: GTG-50020, Mops Team, TeamPCP. Vendor labels are kept as published and never merged without evidence.
 
 ## 2. Test it safely
 

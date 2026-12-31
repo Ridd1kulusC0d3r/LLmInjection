@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 1 record(s), 1 publisher(s), best grade A, newest 2026 |
+| Evidence | 3 record(s), 3 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 0 rule file(s), 2 specification(s) |
 | Controls | 2 |
@@ -28,6 +28,8 @@ Adversary attempts to recover model behavior, intellectual property or weights.
 What the repository links to it:
 
 - 2026 · [Model distillation campaigns against Google models](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-GTIG-DISTILLATION) (model-extraction, moderate)
+- 2026-09-19 · [One rented Runpod GPU pod reaches the host and 164 TB of other customers' volumes (researchers)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-LAVA-RUNPOD-TENANT-ESCAPE-2026-09) (research-artifact, moderate)
+- 2026-07-30 · [SGLang: six flaws without a patch in CERT/CC's note, one of which lets an outsider copy the model weights](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-SGLANG-VU-281278) (missing-authentication, moderate)
 
 ## 2. Test it safely
 
@@ -79,7 +81,6 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 6. Limits of this page
 
-- All the evidence comes from one publisher (Google Threat Intelligence Group). Treat it as one voice until a second source confirms it.
 - 2 of 2 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
 - No benchmark maps to it, so there is no public yardstick for how well a defence performs.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.

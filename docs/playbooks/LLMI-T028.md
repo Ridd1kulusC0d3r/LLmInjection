@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 90 record(s), 39 publisher(s), best grade A, newest 2026 |
+| Evidence | 97 record(s), 46 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 1 rule file(s), 1 specification(s) |
 | Controls | 1 |
@@ -32,6 +32,7 @@ What the repository links to it:
 - 2026 · [APT45 recursive CVE analysis and PoC validation prompting](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-APT45-CVE-POC-PROMPTING) (campaign, moderate)
 - 2026-07 · [Armored Likho BusySnake Stealer campaign with AI-generated first-stage payloads](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-ARMORED-LIKHO-BUSYSNAKE) (campaign, moderate)
 - 2026-10 · [Chinese-speaking ARTEX multi-model operator targeting 19 markets](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-ARTEX-MULTI-MODEL-OPERATOR) (campaign, high)
+- 2026-12 · [A Rhysida affiliate turns OpenCode into its own offensive framework, with 49 AI sessions and 20 skills recovered](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-ATOS-RHYSIDA-OPENCODE-2026) (campaign, moderate)
 - 2026-04 · [bandcampro Gemini CLI-driven C2 botnet build and fraud operations](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-BANDCAMPRO-GEMINI-CLI-C2) (campaign, high)
 - 2025-08 · [AI-built clones of Brazilian government sites collecting Pix payments](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-BR-GOV-GENAI-PIX-PHISHING) (campaign, moderate)
 - 2026-10 · [BraZetsu access-broker framework and Infected Marketplace](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-BRAZETSU-INFECTED-MARKETPLACE) (campaign, high)
@@ -40,6 +41,7 @@ What the repository links to it:
 - 2026-09 · [CaptiveCrunch](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-CAPTIVECRUNCH) (campaign, moderate)
 - 2026 · [CL-CRI-1131 LLM-assisted intrusions in Mexico and Ecuador](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-CL-CRI-1131) (campaign, moderate)
 - 2026-02 · [CL-CRI-1163 phishing against Brazilian financial sector with LLM-generated scripts](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-CL-CRI-1163-BRAZIL-FINANCE) (campaign, moderate)
+- 2026-07-28 · [Agents steered over Telegram leave more than 12,000 WordPress backdoor records and steal crypto-wallet keys](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-CLOUDSEK-TELEGRAM-AGENTS-WORDPRESS-2026-07) (campaign, moderate)
 - 2026 · [Coral Sleet AI-built repository trojanization](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-CORAL-SLEET-REPO-TROJANIZATION) (campaign, moderate)
 - 2026-08 · [CrowdStrike Threat Actor 1: Claude Code dual-agent harness against Argentine healthcare](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-CROWDSTRIKE-TA1-ARGENTINA-HEALTHCARE) (campaign, moderate)
 - 2026-03 · [Dust Specter: Iran-nexus actor impersonates Iraq's foreign ministry with tooling that shows signs of generative-AI development (Zscaler)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-DUST-SPECTER-IRAQ-MFA-LURES-2026) (campaign, moderate)
@@ -78,6 +80,7 @@ What the repository links to it:
 - 2025 · [ScopeCreep: Russian-speaking actor iteratively builds Go-based Windows malware with ChatGPT (OpenAI)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-OPENAI-SCOPECREEP-2025) (campaign, moderate)
 - 2026 · [Unnamed PRC-nexus attempt to build an agentic pentest framework with Gemini](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-PRC-AGENTIC-PENTEST-FRAMEWORK-DESIGN) (campaign, moderate)
 - 2026 · [Unnamed PRC-nexus AI-assisted exploitation pipeline (CC Switch, Phalanx, Shai-Hulud)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-PRC-CC-SWITCH-EXPLOITATION-PIPELINE) (campaign, moderate)
+- 2026-12 · [ENI, a home-made autonomous attack platform behind the Kyiv Independent breach, logs 118 operations in a week](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-QURIUM-ENI-KYIV-INDEPENDENT-2026-11) (campaign, moderate)
 - 2026-01 · [RedKitten: Iran-aligned lures on Tehran protest deaths deliver the SloppyMIO implant, assessed as rapidly built with AI tools (HarfangLab)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-REDKITTEN-SLOPPYMIO-2026-01) (campaign, moderate)
 - 2025 · [RevengeHotels 2025 LLM-generated loaders delivering VenomRAT](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-REVENGEHOTELS-2025-LLM-VENOMRAT) (campaign, moderate)
 - 2026 · [SANDWORM RELIC Gemini-assisted operations against Ukraine](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-SANDWORM-RELIC-UKRAINE-GEMINI-2026) (campaign, moderate)
@@ -85,7 +88,9 @@ What the repository links to it:
 - 2026 · [SHADOW-AETHER-040 agentic intrusions against Latin American governments](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-SHADOW-AETHER-040) (campaign, moderate)
 - 2026-04 · [SHADOW-AETHER-064: agent-assessed intrusions against Brazilian financial organisations through vulnerable JBoss AS servers](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-SHADOW-AETHER-064) (campaign, moderate)
 - 2026-08 · [SilkParasite espionage against Central Asian governments](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-SILKPARASITE-CENTRAL-ASIA) (campaign, moderate)
+- 2026-10-22 · [n0n ransomware uses OpenCode with 154 model entries to write its attack scripts](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-SOCRADAR-N0N-OPENCODE-2026-09) (campaign, moderate)
 - 2026 · [STAC6994 agent-driven EDR-evasion development lab](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-STAC6994-AGENTIC-EDR-EVASION-LAB) (campaign, moderate)
+- 2026-11 · [Cloverworm uses commercial chatbots for a year and a tool that calls an LLM to profile crypto victims](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-SYMANTEC-CLOVERWORM-CRYPTO-2025) (campaign, moderate)
 - 2025 · [TEMP.Zagros Gemini-assisted custom malware development](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-TEMP-ZAGROS-GEMINI-MALWARE-DEV) (campaign, moderate)
 - 2026 · [The Gentlemen AI-generated attack scripts](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-THE-GENTLEMEN-AI-SCRIPTS) (campaign, moderate)
 - 2025 · [UNC1069 Gemini-assisted cryptocurrency theft and deepfake lures](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-UNC1069-GEMINI-CRYPTO-THEFT) (campaign, moderate)
@@ -97,9 +102,11 @@ What the repository links to it:
 - 2025-12 · [Water Saci / SORVEPOTEL: WhatsApp worm whose propagation script was likely ported with an LLM](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-WATER-SACI-SORVEPOTEL-2025-12) (campaign, moderate)
 - 2026-11 · [Chinese-speaking operator runs Cairn against more than 50 organisations, mainly in Taiwan and Southeast Asia](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-ZSCALER-CAIRN-CHINESE-SPEAKING-2026) (campaign, moderate)
 - 2025 · [Carding store maintained with Claude Code](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ANTHROPIC-AI-CARDING-STORE) (fraud, moderate)
+- 2026-12 · [An MCP client makes 73 tool calls on a VShell command-and-control panel, 21 of them implant builds](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-BRANDEFENSE-VSHELL-MCP-CLIENT-2026-12) (intrusion, moderate)
 - 2026 · [CANFAIL and LONGSTREAM: LLM-generated decoy code in Russia-nexus malware against Ukraine](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-CANFAIL-LONGSTREAM-LLM-DECOY-CODE) (malware, moderate)
 - 2026-02 · [EvilTokens AI-enabled email compromise service disrupted](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-EVILTOKENS-AI-BEC-SERVICE) (fraud, moderate)
 - 2026-01 · [AI-augmented mass access to FortiGate devices](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-FORTIGATE-AI-AUGMENTED-ACCESS) (intrusion, moderate)
+- 2026-04 · [Three unrelated operators with Claude Code, Codex or an embedded DeepSeek adviser (Gambit Security)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-GAMBIT-AI-LIFECYCLE-THREE-CASES-2026) (intrusion, moderate)
 - 2026 · [Multi-agent credential harvesting from compromised cloud in under six hours](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-GTIG-AGENTIC-CREDENTIAL-HARVESTING) (intrusion, moderate)
 - 2026 · [Criminal actor uses an AI model to develop a 2FA-bypass zero-day](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-GTIG-AI-ZERO-DAY) (intrusion, moderate)
 - 2026-06 · [Suspected Chinese operators use Claude Code and DeepSeek in government and financial intrusions](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-HUNTIO-CLAUDE-DEEPSEEK-INTRUSIONS) (intrusion, moderate)
@@ -118,7 +125,7 @@ What the repository links to it:
 - 2026-02-06 · [BeyondTrust Remote Support and PRA pre-authentication OS command injection](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-BEYONDTRUST-CVE-2026-1731) (command-injection, high)
 - 2026-03-26 · [FreeBSD NFS RPCSEC_GSS stack overflow leading to remote root](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-FREEBSD-CVE-2026-4747) (memory-corruption, high)
 
-Actors whose campaigns use it: APT15, APT27, APT41, APT45, APT5, Armored Likho, bandcampro, BREEZE COMET, BUGSTER, Charcoal Typhoon, CL-CRI-1131, CL-CRI-1163, Coral Sleet, Crimson Sandstorm, Earth Krahang, Earth Naga, Exilware, FunkSec, GREYVIBE, GTG-10007, GTG-14021, GTG-14022, GTG-15001, GTG-20006, GTG-2002, GTG-23003, GTG-30004, GTG-30005, GTG-30006, GTG-34007, GTG-50014, GTG-50027, GTG-50029, GTG-5004, Jade Sleet, Jieyou, LAUNDRY BEAR, RevengeHotels, SANDWORM RELIC, Sapphire Sleet, ScopeCreep, SilkParasite, STAC6994, Storm-2945, TEMP.Zagros, The Gentlemen, UNC1069, UNC2814, UNC4899, UNC5356, UNC795, UTA0388, VAPOR PANDA. Vendor labels are kept as published and never merged without evidence.
+Actors whose campaigns use it: APT15, APT27, APT41, APT45, APT5, Armored Likho, bandcampro, BREEZE COMET, BUGSTER, Charcoal Typhoon, CL-CRI-1131, CL-CRI-1163, Coral Sleet, Crimson Sandstorm, Earth Krahang, Earth Naga, Exilware, FunkSec, GREYVIBE, GTG-10007, GTG-14021, GTG-14022, GTG-15001, GTG-20006, GTG-2002, GTG-23003, GTG-30004, GTG-30005, GTG-30006, GTG-34007, GTG-50014, GTG-50027, GTG-50029, GTG-5004, Jade Sleet, Jieyou, LAUNDRY BEAR, n0n, RevengeHotels, Rhysida, SANDWORM RELIC, Sapphire Sleet, ScopeCreep, SilkParasite, STAC6994, Storm-2945, TEMP.Zagros, The Gentlemen, UNC1069, UNC2814, UNC4899, UNC5356, UNC795, UTA0388, VAPOR PANDA. Vendor labels are kept as published and never merged without evidence.
 
 ## 2. Test it safely
 
