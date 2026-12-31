@@ -14,7 +14,7 @@ Fonte: <https://www.zscaler.com/blogs/security-research/indirect-prompt-injectio
 | Status de evidência | reported |
 | Confiança automática | low |
 | Técnicas (automático) | LLMI-T002, LLMI-T014 |
-| Ainda no radar | sim |
+| Ainda no radar | não |
 
 ## Grafo
 
