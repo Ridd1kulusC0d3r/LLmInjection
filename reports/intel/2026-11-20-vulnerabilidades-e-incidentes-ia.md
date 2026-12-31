@@ -70,7 +70,7 @@ Ordenados por impacto para o defensor e, dentro do mesmo impacto, por confiança
 ### A base em números
 
 <!-- BEGIN cti:report-base -->
-Contagens de `data/stats.json` em 2026-12-30. Confiança na escala ICD 203; "observada" é o status de evidência (uma fonte relata a atividade em primeira mão); "um só publicador" conta registros cujas fontes vêm todas de um único publicador.
+Contagens de `data/stats.json` em 2026-12-31. Confiança na escala ICD 203; "observada" é o status de evidência (uma fonte relata a atividade em primeira mão); "um só publicador" conta registros cujas fontes vêm todas de um único publicador.
 
 | Registro | Total | Confiança alta | Moderada | Baixa | Evidência observada | Um só publicador |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -79,7 +79,7 @@ Contagens de `data/stats.json` em 2026-12-30. Confiança na escala ICD 203; "obs
 | Incidentes | 251 | 27 | 206 | 18 | 98 | 208 |
 | Relações no grafo | 1315 | 58 | 1197 | 60 | 410 | 1164 |
 
-**Fontes:** 1266. Confiabilidade A 429, B 588, C 128, D 115; credibilidade 1 184, 2 871, 3 176, 4 1, 6 34. **Vulnerabilidades:** 322. **Detecções:** 88 (N0 54, N1 4, N2 30, N3 0, N4 0). **Faixas de casos:** 13, com 171 casos distintos. **Dossiês de ferramenta:** 91. **IOCs:** 237.
+**Fontes:** 1271. Confiabilidade A 429, B 588, C 128, D 120; credibilidade 1 184, 2 871, 3 181, 4 1, 6 34. **Vulnerabilidades:** 322. **Detecções:** 88 (N0 54, N1 4, N2 30, N3 0, N4 0). **Faixas de casos:** 13, com 171 casos distintos. **Dossiês de ferramenta:** 91. **IOCs:** 237.
 <!-- END cti:report-base -->
 
 ## 2. Como avaliamos: evidência, confiança e fontes
@@ -109,7 +109,7 @@ Hoje <!--n:pct(sum(s.single_publisher.actors,s.single_publisher.campaigns,s.sing
 
 ### Notas das fontes: Admiralty em duas dimensões
 
-Antes cada fonte tinha uma letra só, e <!--n:pct(s.sources.grade.A,s.counts.sources)-->68%<!--/n--> eram "A". Agora são duas notas, calculadas por regra a partir do papel da fonte:
+Antes cada fonte tinha uma letra só, e <!--n:pct(s.sources.grade.A,s.counts.sources)-->67%<!--/n--> eram "A". Agora são duas notas, calculadas por regra a partir do papel da fonte:
 
 - **Confiabilidade de quem publica (A a F):** A para sistema de registro (catálogo de CVE, KEV, registro de pacote) ou divulgação da própria vítima; B para pesquisa original de fornecedor, governo ou academia; C para imprensa, blog de fornecedor ou demonstração; D para repositório, comunidade ou agregador.
 - **Credibilidade da informação (1 a 6):** 1 confirmada por outro publicador; 2 relato de primeira mão; 3 repassada por terceiros; 4 demonstração de fornecedor; 6 não dá para julgar.

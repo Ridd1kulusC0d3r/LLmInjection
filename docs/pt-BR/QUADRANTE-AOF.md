@@ -2,7 +2,7 @@
 
 > Gerado por `scripts/build_aof_quadrant.py` a partir de `data/tools.json`, `data/tool-dossiers/`, `data/relationships.json`, `data/sources.json` e `data/exposure/offensive-agency.json`. Não edite à mão.
 
-Os 20 frameworks com reporte público mais amplo, entre os 35 que o rastreador de exposição acompanha. O eixo horizontal conta os domínios distintos das fontes ligadas a cada framework no repositório (repositórios de código, registros de pacotes, redes sociais e o próprio rastreador ficam de fora). O vertical usa os hosts públicos confirmados do offensive.agency sobre dados ONYPHE (`SRC-OFFENSIVE-AGENCY-TRACKER`, recorte de 2026-12-31). Os dois eixos usam postos; empates dividem a posição. As medianas são 4 domínios e 10 hosts, e empates na mediana vão para a metade de cima ou da direita.
+Os 20 frameworks com reporte público mais amplo, entre os 40 que o rastreador de exposição acompanha. O eixo horizontal conta os domínios distintos das fontes ligadas a cada framework no repositório (repositórios de código, registros de pacotes, redes sociais e o próprio rastreador ficam de fora). O vertical usa os hosts públicos confirmados do offensive.agency sobre dados ONYPHE (`SRC-OFFENSIVE-AGENCY-TRACKER`, recorte de 2026-12-31). Os dois eixos usam postos; empates dividem a posição. As medianas são 4 domínios e 15 hosts, e empates na mediana vão para a metade de cima ou da direita.
 
 ![Quadrante](../../assets/aof-quadrant.svg)
 
@@ -14,7 +14,7 @@ Os 20 frameworks com reporte público mais amplo, entre os 35 que o rastreador d
 | 2 | [CyberStrikeAI](../../data/tool-dossiers/cyberstrikeai.json) | 2025-11 | 19 | 870 | Muito reportados e muito expostos | 23 / 37 | 41 / 661 |
 | 3 | [CAIRN](../../data/tool-dossiers/cairn.json) | 2026-04 | 18 | 43 | Muito reportados e muito expostos | 15 / 31 | 43 / 48 |
 | 4 | [PentAGI](../../data/tool-dossiers/pentagi.json) | 2025-01-04 | 11 | 164 | Muito reportados e muito expostos | 8 / 16 | 38 / 189 |
-| 5 | [Strix](../../data/tool-dossiers/strix.json) | 2025-08-08 | 11 | 12 | Muito reportados e muito expostos | 4 / 9 | 10 / 13 |
+| 5 | [Strix](../../data/tool-dossiers/strix.json) | 2025-08-08 | 11 | 12 | Reportados, pouco expostos | 4 / 9 | 10 / 13 |
 | 6 | [HexStrike AI](../../data/tool-dossiers/hexstrike.json) | 2025-08 | 9 | 0 | Reportados, pouco expostos | 6 / 13 | 23 / 0 |
 | 7 | [AntiFox](../../data/tool-dossiers/antifox.json) | 2026-10 | 6 | 3.658* | Muito reportados e muito expostos | 5 / 10 | 11 / 955 |
 | 8 | [Xalgorix](../../data/tool-dossiers/xalgorix.json) | 2026-03-13 | 5 | 7 | Reportados, pouco expostos | 2 / 2 | 3 / 8 |
@@ -27,15 +27,15 @@ Os 20 frameworks com reporte público mais amplo, entre os 35 que o rastreador d
 | 15 | [Pojun (破军)](../../data/tool-dossiers/pojun.json) | – | 2 | 456* | Expostos além do que se reporta | 1 / 3 | 2 / 195 |
 | 16 | [FORANG](../../data/tool-dossiers/forang.json) | – | 2 | 8* | Pouco reportados e pouco expostos | – | – |
 | 17 | [ARTEX-CC](../../data/tool-dossiers/artex-cc.json) | 2026-11-21 | 2 | 3 | Pouco reportados e pouco expostos | – | – |
-| 18 | [NeuroSploit](../../data/tool-dossiers/neurosploit.json) | 2025-08 | 1 | 3 | Pouco reportados e pouco expostos | – | – |
-| 19 | [Z3r0](../../data/tool-dossiers/z3r0.json) | – | 1 | 3 | Pouco reportados e pouco expostos | – | – |
-| 20 | [REDCELL](../../data/tool-dossiers/redcell.json) | – | 1 | 1 | Pouco reportados e pouco expostos | – | 1 / 2 |
+| 18 | Oktos | 2026-07 | 1 | 27 | Expostos além do que se reporta | – | – |
+| 19 | [NeuroSploit](../../data/tool-dossiers/neurosploit.json) | 2025-08 | 1 | 3 | Pouco reportados e pouco expostos | – | – |
+| 20 | [Z3r0](../../data/tool-dossiers/z3r0.json) | – | 1 | 3 | Pouco reportados e pouco expostos | – | – |
 
 ## Validação
 
 Duas visões de fora servem só para medir concordância; nenhuma entra como evidência (`data/aof-quadrant-validation.json`).
 
-- **Gráfico independente de 22/12/2026** (Admiralty C3; reporte de Sekoia, Unit 42 e OpenAttacks, hosts do mesmo rastreador): 15 dos 20 em comum. Correlação de postos (Spearman) +0,93 nos domínios e +0,99 nos hosts.
-  - Só no gráfico externo: LuaN1aoAgent, BugTraceAI, AIRecon, Pentest Swarm AI, sapper-v2. Só aqui: Viper, FORANG, ARTEX-CC, NeuroSploit, Z3r0.
+- **Gráfico independente de 22/12/2026** (Admiralty C3; reporte de Sekoia, Unit 42 e OpenAttacks, hosts do mesmo rastreador): 14 dos 20 em comum. Correlação de postos (Spearman) +0,92 nos domínios e +0,99 nos hosts.
+  - Só no gráfico externo: LuaN1aoAgent, BugTraceAI, REDCELL, AIRecon, Pentest Swarm AI, sapper-v2. Só aqui: Viper, FORANG, ARTEX-CC, Oktos, NeuroSploit, Z3r0.
 - **Catálogo OpenAttacks** (MagicSword, Apache-2.0, commit `a1cb5013d744`, `SRC-OPENATTACKS-CATALOG`): 14 frameworks em comum, Spearman +0,85 nos domínios.
 - Diferenças esperadas: o gráfico externo usa só três fontes de reporte e um recorte de hosts de 20/12 com critério próprio de confirmação; aqui contam todas as fontes lidas no repositório e o recorte mais recente do rastreador. Para os derivados, o gráfico externo mostra menos hosts (AntiFox 955, Pojun 195, ScopeWeaver 51) que os clusters do rastreador, provavelmente por exigir confirmação por host.

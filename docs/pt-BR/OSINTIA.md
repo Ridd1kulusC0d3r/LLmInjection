@@ -14,7 +14,7 @@ Impacto regional não demonstrado nas fontes consultadas.
 |---|---:|
 | tráfego e infraestrutura | 4 |
 | só pelo tráfego no alvo | 6 |
-| só pela infraestrutura exposta | 33 |
+| só pela infraestrutura exposta | 39 |
 | sem rastro externo conhecido | 40 |
 
 ## O que distingue um agente no tráfego
@@ -32,7 +32,7 @@ Medido pelo estudo em 26 capturas de 14 frameworks; vale para a pergunta "isto �
 | Alvos distintos por ator | 3 | 4,548 | 51 |
 | Entropia do formato da requisição | 0.439 | 0.000 | 0.450 |
 
-## Frameworks (83)
+## Frameworks (89)
 
 Nomes diferentes: 11 frameworks aparecem no estudo com um nome e no nosso catálogo com outro. A tabela mostra os dois, mais os apelidos dos dossiês, e a busca da página encontra qualquer um deles.
 
@@ -60,6 +60,8 @@ Nomes diferentes: 11 frameworks aparecem no estudo com um nome e no nosso catál
 | DeepAudit <br><sub>também: XCodeReviewer (nome anterior)</sub> | `TOOL-DEEPAUDIT` · dossiê `deepaudit` | não encontrado | 42 | não auditado | – | só pela infraestrutura exposta |
 | StrikeAgent AtkBrain-Flash <br><sub>também: AtkBrain-Flash, StrikeAgent</sub> | `TOOL-STRIKEAGENT-ATKBRAIN` · dossiê `strikeagent-atkbrain` | não encontrado | 13 | não auditado | – | só pela infraestrutura exposta |
 | CyberStrike <br><sub>também: cyberstrike (CLI e pacote npm), CyberStrike Pro (camada paga)</sub> | `TOOL-CYBERSTRIKE` · dossiê `cyberstrike` | não encontrado | 12 | parcial | rodou, sem assinatura | só pela infraestrutura exposta |
+| HackerAI | `TOOL-HACKERAI` | não encontrado | 8 | não auditado | – | só pela infraestrutura exposta |
+| The Ars0n Framework v2 | `TOOL-ARS0N` | não encontrado | 8 | não auditado | – | só pela infraestrutura exposta |
 | Decepticon <br><sub>também: Decepticon Autonomous Red Team Platform</sub> | `TOOL-DECEPTICON` · dossiê `decepticon` | não encontrado | 7 | não | não executável | só pela infraestrutura exposta |
 | Muteki | `TOOL-MUTEKI` · dossiê `muteki` | não encontrado | 7 | não auditado | – | só pela infraestrutura exposta |
 | AutoCVE | `TOOL-AUTOCVE` · dossiê `autocve` | não encontrado | 6 | não auditado | – | só pela infraestrutura exposta |
@@ -68,12 +70,14 @@ Nomes diferentes: 11 frameworks aparecem no estudo com um nome e no nosso catál
 | OpenHack | `TOOL-OPENHACK` · dossiê `openhack` | não encontrado | 4 | não auditado | – | só pela infraestrutura exposta |
 | AIDA (AI-Driven Security Assessment) <br><sub>no estudo: AIDA</sub> | `TOOL-AIDA` · dossiê `aida` | não encontrado | 3 | não | não executável | só pela infraestrutura exposta |
 | NeuroSploit | `TOOL-NEUROSPLOIT` · dossiê `neurosploit` | não encontrado | 3 | não | binário offline | só pela infraestrutura exposta |
+| Vigolium | `TOOL-VIGOLIUM` | não encontrado | 3 | não auditado | – | só pela infraestrutura exposta |
 | Z3r0 | `TOOL-Z3R0` · dossiê `z3r0` | não encontrado | 3 | não auditado | – | só pela infraestrutura exposta |
 | BugTraceAI <br><sub>também: BugTraceAI-CLI, BugTraceAI-WEB, BugTraceAI-API, btai</sub> | `TOOL-BUGTRACEAI` · dossiê `bugtraceai` | não encontrado | 2 | não | não executável | só pela infraestrutura exposta |
 | Vulnerator AI <br><sub>também: vulnerator-mcp, vulnerator-web</sub> | `TOOL-VULNERATOR-AI` · dossiê `vulnerator-ai` | não encontrado | 2 | não | não executável | só pela infraestrutura exposta |
 | AIRecon | `TOOL-AIRECON` · dossiê `airecon` | não encontrado | 1 | parcial | não executável | só pela infraestrutura exposta |
 | AiScan-N | `TOOL-AISCAN-N` · dossiê `aiscan-n` | não encontrado | 1 | não auditado | – | só pela infraestrutura exposta |
 | Chufeng Agent Core <br><sub>também: 楚锋 Agent Core, SecForge Agent Core</sub> | `TOOL-CHUFENG-AGENT-CORE` · dossiê `chufeng-agent-core` | não encontrado | 1 | não auditado | – | só pela infraestrutura exposta |
+| Flounder | `TOOL-FLOUNDER` | não encontrado | 1 | não auditado | – | só pela infraestrutura exposta |
 | LuaN1aoAgent <br><sub>também: 鸾鸟, Luanniao, LuaN1ao</sub> | `TOOL-LUAN1AOAGENT` · dossiê `luan1aoagent` | não encontrado | 1 | não | não executável | só pela infraestrutura exposta |
 | NyxStrike <br><sub>também: hexstrike-ai-community-edition (forks)</sub> | `TOOL-NYXSTRIKE` · dossiê `nyxstrike` | não encontrado | 1 | não auditado | – | só pela infraestrutura exposta |
 | Ocellus | `TOOL-OCELLUS` · dossiê `ocellus` | não encontrado | 1 | não auditado | – | só pela infraestrutura exposta |
@@ -81,6 +85,8 @@ Nomes diferentes: 11 frameworks aparecem no estudo com um nome e no nosso catál
 | Pentest-Swarm-AI <br><sub>também: pentestswarm</sub> | `TOOL-PENTESTSWARM` · dossiê `pentestswarm` | não encontrado | 1 | não | só dry run | só pela infraestrutura exposta |
 | REDCELL | `TOOL-REDCELL` · dossiê `redcell` | não encontrado | 1 | não | não executável | só pela infraestrutura exposta |
 | WormXGPT <br><sub>também: WormGPT Red Terminal, WormGPT Terminal</sub> | `TOOL-WORMXGPT` · dossiê `wormxgpt` | não encontrado | 1 | não auditado | – | só pela infraestrutura exposta |
+| Zen-AI-Pentest | `TOOL-ZEN-AI-PENTEST` | não encontrado | 1 | não auditado | – | só pela infraestrutura exposta |
+| Oktos | `TOOL-OKTOS` | – | 33 | não auditado | – | só pela infraestrutura exposta |
 | exploit_agent <br><sub>também: exploit_agent (pilot)</sub> | `TOOL-EXPLOIT-AGENT` · dossiê `exploit-agent` | confirmado | – | não auditado | – | sem rastro externo conhecido |
 | HalberdStrike | `TOOL-HALBERDSTRIKE` · dossiê `halberdstrike` | confirmado | – | não auditado | – | sem rastro externo conhecido |
 | OpenClaw <br><sub>também: Little Claw (apelido do operador BOSSAI), 寄生獸 / Parasyte (nome dado ao nó no caso CounterCraft), parasite-openclaw (serviço systemd no caso CounterCraft)</sub> | `TOOL-OPENCLAW` · dossiê `openclaw` | confirmado | – | não auditado | – | sem rastro externo conhecido |

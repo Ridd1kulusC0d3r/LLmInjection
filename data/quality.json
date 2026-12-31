@@ -1,6 +1,6 @@
 {
   "meta": {
-    "as_of": "2026-12-30",
+    "as_of": "2026-12-31",
     "generated_by": "scripts/data_quality.py",
     "datasets": [
       "actors",
@@ -13,14 +13,14 @@
     "note": "Measurements, not pass/fail. Lists of ids are cut at 25 per dataset."
   },
   "summary": {
-    "records": 961,
-    "single_source_share": 0.657,
-    "single_publisher_share": 0.669,
-    "top5_publisher_share": 0.176,
-    "orphan_share": 0.303,
+    "records": 966,
+    "single_source_share": 0.653,
+    "single_publisher_share": 0.666,
+    "top5_publisher_share": 0.178,
+    "orphan_share": 0.306,
     "missing_evidence": 2,
-    "sources_median_verification_age_days": 9,
-    "iocs_past_valid_until": 24
+    "sources_median_verification_age_days": 10,
+    "iocs_past_valid_until": 126
   },
   "datasets": {
     "actors": {
@@ -180,13 +180,13 @@
       "missing_evidence_records": []
     },
     "tools": {
-      "records": 95,
+      "records": 100,
       "single_source": 7,
-      "single_source_share": 0.074,
+      "single_source_share": 0.07,
       "single_publisher": 7,
-      "single_publisher_share": 0.074,
-      "orphans": 72,
-      "orphan_share": 0.758,
+      "single_publisher_share": 0.07,
+      "orphans": 77,
+      "orphan_share": 0.77,
       "missing_evidence": 2,
       "required_evidence_fields": [
         "malicious_use_evidence"
@@ -312,8 +312,8 @@
     }
   },
   "publisher_concentration": {
-    "citations": 1565,
-    "publishers": 494,
+    "citations": 1575,
+    "publishers": 499,
     "hhi": 0.0122,
     "top": [
       {
@@ -323,8 +323,8 @@
       },
       {
         "publisher": "offensive.agency / ONYPHE",
-        "citations": 52,
-        "share": 0.033
+        "citations": 57,
+        "share": 0.036
       },
       {
         "publisher": "GitHub Advisory Database",
@@ -345,12 +345,12 @@
   },
   "verification_age": {
     "sources": {
-      "records": 1266,
-      "median_days": 9,
-      "max_days": 91,
+      "records": 1271,
+      "median_days": 10,
+      "max_days": 92,
       "buckets": {
-        "0-90": 1233,
-        "91-180": 33,
+        "0-90": 1237,
+        "91-180": 34,
         "181-365": 0,
         ">365": 0,
         "missing": 0
@@ -358,8 +358,8 @@
     },
     "actors": {
       "records": 100,
-      "median_days": 50,
-      "max_days": 91,
+      "median_days": 51,
+      "max_days": 92,
       "buckets": {
         "0-90": 95,
         "91-180": 5,
@@ -372,10 +372,10 @@
   "iocs": {
     "total": 237,
     "by_status": {
-      "active": 213,
-      "expired": 24
+      "active": 111,
+      "expired": 126
     },
-    "past_valid_until": 24,
+    "past_valid_until": 126,
     "past_valid_until_still_active": 0
   }
 }

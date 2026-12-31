@@ -2,6 +2,10 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-31 — Exposure snapshot of 2026-12-30: six agents tied to the tool registry
+
+- The snapshot merged with #195 lists six agents with no `tool_id`, which broke the registry check on main. `oktos` now points to the existing `TOOL-OKTOS` (malicious use already recorded from SOCRadar). Five new records, each read in its own repository (README and LICENSE via git clone), tier C, no malicious use found: `TOOL-ARS0N` (GPL-3.0 bug-bounty workbench with an MCP server), `TOOL-HACKERAI` (Apache-2.0 pentest assistant with an agent mode), `TOOL-VIGOLIUM` (MIT scanner with an agentic mode), `TOOL-FLOUNDER` (AGPL-3.0 audit skill for coding agents) and `TOOL-ZEN-AI-PENTEST` (MIT, already `ECO-182`). Sources `SRC-REPO-ARS0N`, `SRC-REPO-HACKERAI`, `SRC-REPO-VIGOLIUM`, `SRC-REPO-FLOUNDER`, `SRC-REPO-ZEN-AI-PENTEST`.
+
 ## 2026-12-30 — procyon.sh series on AI pentest frameworks: who supplies each attack stage
 
 - **Sources:** `SRC-PROCYON-AI-PENTEST-P1..P4-2026-12` (B/C/2, the four posts read in the original) and `SRC-PROCYON-INDICATOR-PACK-2026-12` (174 indicators traced to `path:line` at a stated ref, 37 Sigma and 68 YARA rules, MIT, TLP:CLEAR). Link only: no rule body, literal or user agent copied.

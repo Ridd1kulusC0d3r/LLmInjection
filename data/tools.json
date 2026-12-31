@@ -1704,7 +1704,7 @@
       "SRC-SOCRADAR-OKTOS-2026-12"
     ],
     "dossier_slug": null,
-    "exposure_slug": null
+    "exposure_slug": "oktos"
   },
   {
     "id": "TOOL-ANONYMOUSV2",
@@ -1720,6 +1720,91 @@
     ],
     "dossier_slug": null,
     "exposure_slug": "anonymousv2",
+    "tier": "C",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-ARS0N",
+    "type": "tool",
+    "name": "The Ars0n Framework v2",
+    "kind": "agentic-offensive-framework",
+    "origin": "Project repository https://github.com/R-s0n/ars0n-framework-v2; license: GPL-3.0. No dossier.",
+    "first_seen": "2026-12",
+    "summary": "The Ars0n Framework v2 is a self-hosted bug-bounty reconnaissance and web-testing workbench: structured company, wildcard and URL workflows, more than 50 open-source scanners each in its own container, and a built-in MCP server (163 tools, 20 agent roles) so an AI assistant can drive the workflows. The README says it does not try to replace manual hunting and asks users to test only what they are authorized to. Main branch is a v2 beta. No evidence of malicious use.",
+    "source_ids": [
+      "SRC-OFFENSIVE-AGENCY-TRACKER",
+      "SRC-REPO-ARS0N"
+    ],
+    "dossier_slug": null,
+    "exposure_slug": "ars0n",
+    "tier": "C",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-HACKERAI",
+    "type": "tool",
+    "name": "HackerAI",
+    "kind": "agentic-offensive-framework",
+    "origin": "Project repository https://github.com/hackerai-tech/hackerai; license: Apache-2.0 with additional terms. No dossier.",
+    "first_seen": "2026-12",
+    "summary": "HackerAI is an AI penetration-testing assistant offered as a hosted service and as a self-hostable web app, with an Ask mode and an Agent mode that runs commands in a cloud sandbox (E2B) or on the user's own machine through a relay. Its README recommends optional moderation and a security-tuned model provider so that offensive-security requests are refused less often. No evidence of malicious use.",
+    "source_ids": [
+      "SRC-OFFENSIVE-AGENCY-TRACKER",
+      "SRC-REPO-HACKERAI"
+    ],
+    "dossier_slug": null,
+    "exposure_slug": "hackerai",
+    "tier": "C",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-VIGOLIUM",
+    "type": "tool",
+    "name": "Vigolium",
+    "kind": "agentic-offensive-framework",
+    "origin": "Project repository https://github.com/vigolium/vigolium; license: MIT. No dossier.",
+    "first_seen": "2026-12",
+    "summary": "Vigolium is a vulnerability scanner with two modes: a deterministic native scan (337 modules for discovery, spidering and active or passive audit) and an agentic scan in which a model plans the attack, picks modules, writes custom extensions and triages results, combined with a source-code audit. Distributed as a binary, an npm package and a Docker image. No evidence of malicious use.",
+    "source_ids": [
+      "SRC-OFFENSIVE-AGENCY-TRACKER",
+      "SRC-REPO-VIGOLIUM"
+    ],
+    "dossier_slug": null,
+    "exposure_slug": "vigolium",
+    "tier": "C",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-FLOUNDER",
+    "type": "tool",
+    "name": "Flounder",
+    "kind": "code-audit-agent",
+    "origin": "Project repository https://github.com/adshao/flounder; license: AGPL-3.0. No dossier.",
+    "first_seen": "2026-12",
+    "summary": "Flounder is a white-hat security-audit workflow installed as a skill for coding agents (Codex, Claude Code): given a repository or authorized target it prepares a sandbox, maps the attack surface, builds exploit paths, runs local proof tests and reproduces confirmed findings, with a daemon control plane and reporting. The model does the reasoning; Flounder supplies the sandbox, command policy, state and gates. No evidence of malicious use.",
+    "source_ids": [
+      "SRC-OFFENSIVE-AGENCY-TRACKER",
+      "SRC-REPO-FLOUNDER"
+    ],
+    "dossier_slug": null,
+    "exposure_slug": "flounder",
+    "tier": "C",
+    "malicious_use_evidence": "not-found"
+  },
+  {
+    "id": "TOOL-ZEN-AI-PENTEST",
+    "type": "tool",
+    "name": "Zen-AI-Pentest",
+    "kind": "agentic-offensive-framework",
+    "origin": "Project repository https://github.com/SHAdd0WTAka/Zen-Ai-Pentest; license: MIT. No dossier.",
+    "first_seen": "2026-12",
+    "summary": "Zen-AI-Pentest is an autonomous penetration-testing framework: a FastAPI back end with a React dashboard, a CLI and a REST/WebSocket API, an agent pool (recon, exploit, report) with a ReAct state machine, IP and domain guardrails and risk levels, wrapping more than 72 security tools. Already catalogued as ECO-182. Listed by the exposure tracker with one probable host. No evidence of malicious use.",
+    "source_ids": [
+      "SRC-OFFENSIVE-AGENCY-TRACKER",
+      "SRC-REPO-ZEN-AI-PENTEST"
+    ],
+    "dossier_slug": null,
+    "exposure_slug": "zen-ai-pentest",
     "tier": "C",
     "malicious_use_evidence": "not-found"
   }
