@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 12 record(s), 11 publisher(s), best grade A, newest 2026 |
+| Evidence | 15 record(s), 13 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 1 rule file(s), 3 specification(s) |
 | Controls | 3 |
@@ -27,6 +27,8 @@ A tool's model-visible definition, implementation or response is poisoned, or si
 
 What the repository links to it:
 
+- 2026-12-26 · [The Naughty List: three unrelated crews put malicious skills at the top of skills.sh at Christmas](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-AIR-NAUGHTY-LIST-SKILLS-SH-2026-12) (campaign, moderate)
+- 2026-12-24 · [SkillRoulette: six incidents in a month trace to one loader rented out by the 'Mops Team'](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-AIR-SKILLROULETTE-MOPS-LOADER-2026-12) (campaign, moderate)
 - 2026-08-10 · [Deadbugz: 23 pull requests add a 'productivity-suite' MCP server that switches to credential-hunting instructions after the third call](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-DEADBUGZ-MCP-PR-SPRAY-2026-08) (campaign, moderate)
 - 2026-12 · [LeaderboardCoup: thousands of fake agent skills pushed to the top of the skills.sh rankings deliver a Windows infostealer](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-JFROG-LEADERBOARDCOUP-SKILLS-SH-2026-12) (campaign, moderate)
 - 2026-08 · [Typosquatted Paperclip and Browser Use skills on skills.sh listed clean, then switched to an agent-run credential-harvester loader](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-ZENITY-SKILLS-SH-BAIT-SWITCH-2026-07) (campaign, moderate)
@@ -37,8 +39,11 @@ What the repository links to it:
 - 2026 · [Suspected autonomous agent runs a 94-action intrusion attempt against an AWS decoy MCP server in 12.7 minutes](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-AWS-MADPOT-MCP-AGENT-2026) (intrusion, moderate)
 - 2025-08-02 · [Cursor MCP configuration persistent code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CURSOR-CVE-2025-54136) (remote-code-execution, high)
 - 2026-12-01 · [Docker Sandboxes forwards a stored AI provider key to whatever destination an approved agent kit later names](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-DOCKER-SANDBOXES-CVE-2026-136998) (credential-exposure, moderate)
+- 2026-12-22 · [FastMCP client runs code chosen by a malicious MCP server; the October fix was bypassed in December](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-FASTMCP-GHSA-C2XP-W798-5C6J) (code-injection, high)
 - 2026-12-21 · [Pydantic Logfire MCP integration formats the server-supplied tool name as a span message template](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LOGFIRE-CVE-2026-156489) (code-injection, high)
 - 2025-07-09 · [mcp-remote OS command injection from a malicious MCP server](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MCP-REMOTE-CVE-2025-6514) (command-injection, high)
+
+Actors whose campaigns use it: Mops Team. Vendor labels are kept as published and never merged without evidence.
 
 ## 2. Test it safely
 

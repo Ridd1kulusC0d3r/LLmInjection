@@ -225,7 +225,8 @@ def content(f: dict) -> dict:
         "lead": "O risco regional mais demonstrado é fraude contra meios de pagamento (Pix, boleto, CNAB) com scripts e iscas acelerados por IA. "
                 f"Em {f['latam_rt']} dos {f['latam_cam'] + f['latam_inc']} registros da região uma fonte mostra IA em operação.",
         "gateways": NO_REGIONAL,
-        "rows": regional_rows,
+        "rows": [r for r in regional_rows if r["regional"]],
+        "none": [r["lane"] for r in regional_rows if not r["regional"]],
     }
     fund = ["Inventário de gateways LLM, construtores de agentes, MLOps e servidores MCP, inclusive os não homologados.",
             "SLA de 72 horas para software de IA com exploração observada, com assinatura do feed do KEV.",
@@ -299,6 +300,8 @@ def markdown(f: dict, c: dict) -> str:
     L += [f"- Exploração de gateways LLM e servidores MCP contra organizações da região: {b['gateways']}", "",
           "| Faixa de casos | Casos | Com região latino-americana | Leitura |", "| --- | --- | --- | --- |"]
     L += [f"| {r['lane']} | {r['cases']} | {r['regional']} | {r['read']} |" for r in b["rows"]] + [""]
+    if b["none"]:
+        L += [f"Sem caso latino-americano nos dados ({len(b['none'])} faixas): {', '.join(b['none'])}. {NO_REGIONAL}", ""]
     L += ["## 7. O que financiar, o que parar e os próximos 90 dias", "", "**Financiar**", ""] + [f"- {x}" for x in c["fund"]]
     L += ["", "**Parar**", ""] + [f"- {x}" for x in c["stop"]] + [""]
     for w, h, items in c["plan"]:
@@ -419,6 +422,9 @@ def html_doc(f: dict, c: dict) -> str:
     br += ('<table class="t reg"><thead><tr><th>Faixa de casos</th><th>Casos</th><th>Na América Latina</th><th>Leitura</th></tr></thead><tbody>'
            + "".join(f'<tr><td>{esc(r["lane"])}</td><td class="n">{r["cases"]}</td><td class="n">{r["regional"]}</td>'
                      f'<td class="{"no" if r["read"] == NO_REGIONAL else ""}">{esc(r["read"])}</td></tr>' for r in b["rows"]) + "</tbody></table>")
+    if b["none"]:
+        br += (f'<div class="m" style="margin-top:10px"><b>Sem caso latino-americano nos dados ({len(b["none"])} faixas):</b> {esc(", ".join(b["none"]))}. '
+               f'{esc(NO_REGIONAL)}</div>')
     P_.append(("", br))
 
     fs = head("07 · Orçamento", "O que financiar e o que parar")

@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 28 record(s), 29 publisher(s), best grade A, newest 2026 |
+| Evidence | 36 record(s), 37 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 6 rule file(s), 2 specification(s) |
 | Controls | 1 |
@@ -31,10 +31,12 @@ What the repository links to it:
 - 2026-11 · [ARTEX-Harvester: opportunistic agentic intrusions through residential proxies (Wiz)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-ARTEX-HARVESTER) (campaign, moderate)
 - 2026-11 · [ARTEX agents stealing AI model credentials at industrial scale (seen through Amazon MadPot)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-ARTEX-MADPOT-AI-CREDENTIAL-THEFT) (campaign, moderate)
 - 2026-01 · [Operation Bizarre Bazaar: scanning, validation and a marketplace that resells hijacked Ollama and OpenAI-compatible endpoints](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-BIZARRE-BAZAAR-LLMJACKING-MARKETPLACE) (campaign, moderate)
+- 2026-12 · [Campaign takes AI provider keys and cloud credentials from exposed Bifrost gateways](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-BRANDEFENSE-BIFROST-KEY-THEFT-2026-12) (campaign, moderate)
 - 2026-09 · [Carbonato Docker botnet deploying Hermes Agent to hunt AI API keys](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-CARBONATO-DOCKER-HERMES) (campaign, moderate)
 - 2026-12 · [Malicious npm and PyPI packages posing as Anthropic tooling reroute model traffic and keys (api-anthropic, anthropic-utils, claude-utils)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-FAKE-ANTHROPIC-PACKAGES-MODEL-REROUTE-2026) (campaign, high)
 - 2026 · [LLMjacking with stolen cloud identities: UNC6993 and 'LLM mixer' resale gateways such as Jet Night (GTIG/Mandiant)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTIG-LLMJACKING-UNC6993-LLM-MIXERS-2026) (campaign, moderate)
 - 2026-06 · [Fifteen JetBrains Marketplace 'AI assistant' plugins send users' AI provider keys to a hardcoded server](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-JETBRAINS-AI-PLUGINS-KEY-THEFT-2025-2026) (campaign, moderate)
+- 2026-10 · [WardenStealer and Aoki take coding-agent tokens, MCP tokens and instruction files](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-SPYCLOUD-WARDENSTEALER-AI-TOKENS-2026) (campaign, moderate)
 - 2026 · [TeamPCP LiteLLM supply-chain compromise](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-TEAMPCP-LITELLM) (campaign, high)
 - 2026-11-08 · [Black October: credential-driven breaches at 17+ AI developer platforms followed by floods of stolen model-provider keys (Wiz)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-WIZ-BLACK-OCTOBER-AI-DEV-PLATFORMS-2026) (campaign, moderate)
 - 2026-11-17 · [Microsoft agent-framework 1.26.1 and 1.26.2 on PyPI ship a startup-hook stealer for Azure, CI/CD, model-provider and Hugging Face secrets](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-AGENT-FRAMEWORK-PYPI-PTH-STEALER-2026-11) (supply-chain, moderate)
@@ -44,9 +46,15 @@ What the repository links to it:
 - 2026-11-13 · [ARTEX-class intrusion at Bitrise through a dormant test bot account](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-BITRISE-ARTEX-2026-11) (intrusion, high)
 - 2026-10 · [Cursor: inference-provider key exposed at Fireworks leads to coding-agent traces, SaaS access and a tampered Claude Code extension in Cursor's marketplace](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-CURSOR-FIREWORKS-KEY-EXTENSION-2026-10) (supply-chain, moderate)
 - 2026-08-03 · [Fireworks AI two-stage breach exposes stored secrets, account data, some datasets and model weights, and Notion AI chat transcripts](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-FIREWORKS-AI-BREACH-2026) (intrusion, high)
+- 2026-12-23 · [Frappe Cloud says AI agents using ARTEX, or a modified version of it, took credentials from thousands of hosted customer sites](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-FRAPPE-CLOUD-ARTEX-CLAIM-2026-12) (intrusion, moderate)
+- 2026-04 · [Three unrelated operators with Claude Code, Codex or an embedded DeepSeek adviser (Gambit Security)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-GAMBIT-AI-LIFECYCLE-THREE-CASES-2026) (intrusion, moderate)
 - 2026-04-15 · [Exploitation attempts against LiteLLM's guardrail tester (CVE-2026-40217)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-LITELLM-GUARDRAIL-TESTER-EXPLOITATION) (exploitation, moderate)
+- 2026-11-16 · [Two crews loot LiteLLM gateways; one takes nine working AI provider keys and creates a key with a USD 1 million budget](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-LUPOVIS-LITELLM-GATEWAY-THEFT-2026-11) (intrusion, moderate)
+- 2026-10-27 · [Shell injection in the hosting provider mittwald's public MCP server exposes customers' OAuth tokens; 56 projects confirmed compromised](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MITTWALD-MCP-SERVER-2026-10) (intrusion, moderate)
 - 2026 · [Microsoft investigations: compromises of a LiteLLM gateway, a RAGFlow deployment and a Kestra workflow environment for keys, persistence and mining](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MSFT-AI-WORKLOAD-COMPROMISES-2026-08) (intrusion, moderate)
 - 2026-10-24 · [Autonomous Cairn campaign hunts cloud credentials able to invoke frontier models on Amazon Bedrock: blocked at Perplexity, intrusions at two other companies (victim-published)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-PERPLEXITY-CAIRN-BEDROCK-CREDENTIAL-HUNT-2026-11) (intrusion, moderate)
+- 2026-12-06 · [A bug in PostHog's MCP server opens the chain that ends in the theft of 329 customers' AI provider keys](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-POSTHOG-MCP-AI-KEYS-2026-12) (intrusion, moderate)
+- 2026-12 · [RED Security says ARTEX submitted a project to a victim's in-house AI-agent service and obtained partner credentials](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-RED-SECURITY-ARTEX-DECEIVES-CORPORATE-AGENT-2026-12) (intrusion, low)
 - 2026-12-01 · [One-click account takeover through open client registration in the MCP servers of three unnamed services](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SALT-MCP-OAUTH-ACCOUNT-TAKEOVER-2026-12) (research-artifact, moderate)
 - 2026-10-10 · [Mooncrack: one source sends 267 requests at a LiteLLM and MCP honeypot hunting gateway keys, metadata SSRF and MCP code injection (Symantec)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SYMANTEC-MOONCRACK-AI-GATEWAY-PROBE-2026-10) (defensive-research, moderate)
 - 2026 · [Wiz honeypots over 90 days: LiteLLM MCP flaws exploited for mining, blind prompt injection against agent frameworks, keys read from process memory](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-WIZ-AI-HONEYPOT-90D-2026-08) (exploitation, moderate)

@@ -1,6 +1,6 @@
 # Radar explicado
 
-Gerado por `scripts/radar_pipeline.py` em 2026-12-30 17:56 UTC, a partir do radar de 2026-12-30. Pistas com 45+ pontos passam pelo coletor, pelo avaliador de CTI e, se aprovadas, pelo explicador. Método: [docs/RADAR-AGENTS.md](../../../docs/RADAR-AGENTS.md).
+Gerado por `scripts/radar_pipeline.py` em 2026-12-31 00:46 UTC, a partir do radar de 2026-12-30. Pistas com 45+ pontos passam pelo coletor, pelo avaliador de CTI e, se aprovadas, pelo explicador. Método: [docs/RADAR-AGENTS.md](../../../docs/RADAR-AGENTS.md).
 
 **51 aprovadas e explicadas · 27 aguardam analista · 0 rejeitadas.**
 

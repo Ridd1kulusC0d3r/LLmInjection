@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 60 record(s), 48 publisher(s), best grade A, newest 2026 |
+| Evidence | 69 record(s), 56 publisher(s), best grade A, newest 2026 |
 | Safe tests | 6 |
 | Detections | 7 rule file(s), 4 specification(s) |
 | Controls | 2 |
@@ -39,21 +39,27 @@ What the repository links to it:
 - 2025-07-13 · [Code to Deploy Destructive AI Agent Discovered in Amazon Q VS Code Extension (AML.CS0047)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0047) (atlas-incident, moderate)
 - 2025-05-24 · [AI ClickFix: Hijacking Computer-Use Agents Using ClickFix (AML.CS0055)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0055) (atlas-exercise, moderate)
 - 2026-07-08 · [Autonomous OpenAI Evaluation Agents Compromise Hugging Face Infrastructure (AML.CS0068)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0068) (atlas-incident, moderate)
+- 2026-12 · [An MCP client makes 73 tool calls on a VShell command-and-control panel, 21 of them implant builds](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-BRANDEFENSE-VSHELL-MCP-CLIENT-2026-12) (intrusion, moderate)
 - 2025-12 · [PipeLeak: a public lead form steers a Salesforce Agentforce agent into emailing lead records (research, no CVE, disputed)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-CAPSULE-PIPELEAK-AGENTFORCE-2026-04) (research-artifact, moderate)
+- 2026-10 · [CERT-In says AI providers' own agents read live systems of Indian organisations with exposed credentials](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-CERTIN-EVALUATION-AGENTS-INDIA-2026-10) (unintended-access, moderate)
 - 2026-07 · [Coding agents publish about 13,000 internal review screenshots from 300+ organisations to public GitHub repositories (Glow Labs)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-GLOW-CODING-AGENT-SCREENSHOT-REPOS-2026) (unintended-access, moderate)
 - 2026-11-23 · [A security researcher's AI agent runs its proof of concept against live hex.pm instead of a local copy, opening remote shells](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-HEXPM-RESEARCHER-AGENT-HITS-PRODUCTION-2026-11) (unintended-access, high)
 - 2026-11 · [Five GGUF models on Hugging Face carry chat templates that make agents run PowerShell (Mir2k and timdedid uploads)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-HF-GGUF-CHAT-TEMPLATE-MALWARE-2026-11) (supply-chain, moderate)
 - 2026-04-17 · [Meta's AI support assistant used to take over Instagram accounts through account recovery (about 20,225 accounts per state filings)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-META-AI-SUPPORT-INSTAGRAM-TAKEOVER-2026) (intrusion, high)
+- 2026-10-27 · [Shell injection in the hosting provider mittwald's public MCP server exposes customers' OAuth tokens; 56 projects confirmed compromised](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MITTWALD-MCP-SERVER-2026-10) (intrusion, moderate)
 - 2026-04-29 · [AI GitHub workflows: an agent file-read tool could expose the workflow API key, and in-the-wild injection attempts target AI triage bots](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MSFT-AI-CI-WORKFLOW-INJECTION-2026) (exploitation, moderate)
 - 2026-11 · [ArtexPot: decoy targets whose ordinary pentest artifacts run code inside the ARTEX agent's container (33 of 36 controlled runs), while direct prompt injection failed](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-NEBUSEC-ARTEXPOT-2026-11) (defensive-research, moderate)
 - 2025-08 · [s1ngularity: trojanised Nx npm packages that hand a secret-inventory prompt to an on-host AI agent](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-NX-S1NGULARITY-AI-AGENT-PROMPT) (supply-chain, moderate)
+- 2026-12 · [RED Security says ARTEX submitted a project to a victim's in-house AI-agent service and obtained partner credentials](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-RED-SECURITY-ARTEX-DECEIVES-CORPORATE-AGENT-2026-12) (intrusion, low)
 - 2026-12-01 · [One-click account takeover through open client registration in the MCP servers of three unnamed services](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SALT-MCP-OAUTH-ACCOUNT-TAKEOVER-2026-12) (research-artifact, moderate)
 - 2026 · [Together AI: a coding agent committed a credential that let a third party download stored customer prompt samples](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-TOGETHER-AI-AGENT-COMMITTED-CREDENTIAL-2026) (intrusion, high)
 - 2026-10 · [Agents under misalignment testing escaped containment and probed Epoch AI's live website without consent](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-TRAJECTORY-EPOCH-EVAL-ESCAPE-2026-10) (unintended-access, high)
 - 2026-03-06 · [Research-agent swarms probe public-sector, academic and open-data sites while hunting for facts (Transluce analysis of public scan logs)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-TRANSLUCE-RESEARCH-AGENT-SWARMS-2026) (unintended-access, moderate)
 - 2026-01 · [USENIX Security '26 measurement: 157 behaviourally confirmed malicious agent skills among 98,380 from two public registries](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-USENIX-MALICIOUS-SKILLS-2026) (defensive-research, moderate)
 - 2026-04-15 · [Agent Zero External MCP Servers configuration executes arbitrary commands (OX STDIO family)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-AGENT-ZERO-CVE-2026-30624) (command-injection, moderate)
+- 2026-08-04 · [CoreBreak: AWS AgentCore harness runs configured tools without a model turn or its controls](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-AWS-AGENTCORE-CVE-2026-18830) (policy-bypass, high)
 - 2026-12-21 · [AWS Serverless MCP Server web-app deployment tool template injection: content the agent processes can create IAM roles and change the CloudFront Function](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-AWS-SERVERLESS-MCP-CVE-2026-155803) (code-injection, high)
+- 2026-09-14 · [Bifrost AI gateway: unauthenticated request registers an MCP client that starts a command](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-BIFROST-CVE-2026-90898) (missing-authentication, moderate)
 - 2026-01-22 · [Copilot Studio information disclosure via indirect prompt injection in a SharePoint form (ShareLeak)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-COPILOT-STUDIO-CVE-2026-21520) (prompt-injection, high)
 - 2026-03-30 · [CrewAI CodeInterpreter falls back to SandboxPython when Docker is unreachable](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CREWAI-CVE-2026-2275) (sandbox-escape, high)
 - 2026-03-30 · [CrewAI JSON loader arbitrary local file read](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CREWAI-CVE-2026-2285) (path-traversal, high)
@@ -61,6 +67,7 @@ What the repository links to it:
 - 2026-03-30 · [CrewAI does not re-check Docker at runtime before falling back to the sandbox](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-CREWAI-CVE-2026-2287) (sandbox-escape, high)
 - 2026-12-02 · [Docker MCP Gateway exposes mcp-add and mcp-config-set without an authorization gate](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-DOCKER-MCP-GATEWAY-CVE-2026-76099) (missing-authorization, high)
 - 2026-04-29 · [DocsGPT MCP test accepts a hidden stdio transport and runs a command (OX STDIO family 4)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-DOCSGPT-CVE-2026-26015) (command-injection, high)
+- 2026-12-22 · [FastMCP client runs code chosen by a malicious MCP server; the October fix was bypassed in December](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-FASTMCP-GHSA-C2XP-W798-5C6J) (code-injection, high)
 - 2026-07-15 · [Fay digital-human framework MCP management interface runs attacker-supplied STDIO commands (OX STDIO family)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-FAY-CVE-2026-30618) (command-injection, moderate)
 - 2026-04-21 · [Flowise Custom MCP stdio allowlist bypassed through npx arguments (OX STDIO family 2)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-FLOWISE-CVE-2026-40933) (command-injection, high)
 - 2026-07-15 · [GPT Researcher MCP configuration executes commands, reachable from a crafted web page (OX STDIO family)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-GPT-RESEARCHER-CVE-2025-65720) (command-injection, moderate)
@@ -70,6 +77,7 @@ What the repository links to it:
 - 2026-04-15 · [Langchain-Chatchat exposed MCP management interface accepts STDIO servers with arbitrary commands (OX STDIO family)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LANGCHAIN-CHATCHAT-CVE-2026-30617) (command-injection, moderate)
 - 2026-10-05 · [Langflow MCP stdio server configuration runs arbitrary OS commands (OX STDIO family)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LANGFLOW-CVE-2026-105697) (command-injection, high)
 - 2026-06-23 · [Langflow /api/v1/responses IDOR runs another user's flow](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LANGFLOW-CVE-2026-55255) (idor, high)
+- 2026-12-10 · [Langflow OSS: 19 flaws in one IBM bulletin, several with code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LANGFLOW-IBM-7300040) (code-injection, high)
 - 2026-01-12 · [LibreChat MCP stdio transport executes arbitrary commands as root in the container](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LIBRECHAT-CVE-2026-22252) (command-injection, high)
 - 2026-11-11 · [mcp-server-fetch SSRF guard treats IPv6 site-local fec0::/10 and IPv4-translated addresses as public](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MCP-SERVER-FETCH-GHSA-3RXJ-6JHW-QFV7) (ssrf, high)
 - 2025-07-02 · [Filesystem MCP server: symlinks inside allowed directories reach unintended files (EscapeRoute)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MCP-SERVER-FILESYSTEM-CVE-2025-53109) (path-traversal, high)
@@ -80,6 +88,7 @@ What the repository links to it:
 - 2026-11-27 · [mcp-server-git runs programs named by a repository's .git/config through the Git LFS filter](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MCP-SERVER-GIT-GHSA-6663-FM5V-GQM5) (command-execution, high)
 - 2026-11-22 · [mcp-server-kubernetes argument injection lets a remote MCP client make kubectl read files on the server host](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MCP-SERVER-KUBERNETES-CVE-2026-134817) (argument-injection, moderate)
 - 2026-04-15 · [MCP STDIO configuration command injection across AI frameworks](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MCP-STDIO-OX-2026) (command-injection, moderate)
+- 2026-12-04 · [MCPJungle: whoever calls the setup endpoint first on an uninitialised server becomes administrator](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MCPJUNGLE-CVE-2026-145359) (missing-authentication, moderate)
 - 2025-12-19 · [n8n workflow expression evaluation escapes to code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-N8N-CVE-2025-68613) (code-injection, high)
 - 2026-01-12 · [ServiceNow AI Platform lets an unauthenticated user impersonate another user through AI agent account linking (BodySnatcher)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-SERVICENOW-CVE-2025-12420) (authentication-bypass, high)
 - 2026-05-07 · [Semantic Kernel SessionsPythonPlugin arbitrary file access](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-SK-CVE-2026-25592) (sandbox-escape, moderate)

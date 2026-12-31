@@ -2802,7 +2802,7 @@
     },
     {
       "id": "RQ-DIG-20261130-02",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "digest-threat-report",
@@ -2818,9 +2818,10 @@
       "summary": "[LLMI-20261130-02] seal: original; recovered. The Swiss NCSC reports the first confirmed attacks using agentic offensive frameworks (ARTEX, CyberStrikeAI) against organisations and critical infrastructure operators in at least two sectors; in all known cases the agents led to compromise. Weaknesses were default or guessable passwords and known vulnerabilities; the number of internet-reachable such agents almost doubled since October 2026.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261130. Read the primary source before promoting."
-      }
+        "decision": "promoted: INCIDENT-SWITZERLAND-NCSC-AI-AGENTS-2026-12",
+        "notes": "Read on 2026-12-29. 'All successful' was true of the cases known on 2026-11-24; later figures include unsuccessful attacks."
+      },
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261130-03",
@@ -6817,7 +6818,7 @@
     },
     {
       "id": "RQ-NOV-20261227-03",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
       "source_grade": "A",
       "kind": "claim-to-verify",
@@ -6832,10 +6833,10 @@
       "summary": "Only the landing page was read; the TLP:CLEAR PDF was not.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "Read the PDF before promoting."
+        "decision": "promoted: SRC-NCSC-NL-AI-FRAMEWORKS-REPORT-2026-12",
+        "notes": "The TLP:CLEAR PDF was read on 2026-12-29."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-NOV-20261227-05",
@@ -7367,7 +7368,7 @@
     },
     {
       "id": "RQ-RAD-F8F862580220",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-SOURCE-RADAR",
       "source_grade": "B",
       "kind": "radar-agentic-offensive",
@@ -7382,10 +7383,10 @@
       "summary": "An operator tracked as CaravanCrawler used PentestCode, an open-source LLM-driven multi-agent penetration-testing framework running GLM-5.3, against all 224 Uzbekistan IPv4 prefixes. In about 16 hours the agents recorded 9,378 hosts and logged access to 37 systems using known CVEs, default credentials and exposed services. Group-IB found the operator's exposed server. AI-Enabled (Attackers using AI) | Source: Group-IB | Actors: CaravanCrawler | Malware: PentestCode, PHP2Shell | Vulnerabilities:…",
       "identifiers": [],
       "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-BED14E1A6BAA19 via RADAR-AI-THREAT-WATCH. Read the original before promoting."
+        "decision": "promoted: SRC-GROUPIB-CARAVANCRAWLER-2026-12, CAMPAIGN-GROUPIB-CARAVANCRAWLER-UZBEKISTAN-2026-10",
+        "notes": "Original read on 2026-12-29."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-AIT-ACTOR-GLOBAL-GROUP",
@@ -10850,7 +10851,7 @@
     },
     {
       "id": "RQ-DIG-20261120-88",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "B",
       "kind": "digest-incident",
@@ -10865,9 +10866,10 @@
       "summary": "[LLMI-20261120-88] seal: secondary; backfill. Source #126 of the authored report 'Threat Intelligence: Vulnerabilidades e Incidentes em Sistemas de IA 2026' (2026-11-20), category Identidade e cadeia de suprimentos, type Pesquisa de fornecedor. Consulted as: Resumo de busca. Cited in report sections 5, 6. Access: 2026-11-20.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261120-REPORT. Read the primary source before promoting."
-      }
+        "decision": "promoted: SRC-SPYCLOUD-WARDENSTEALER-AOKI-2026-10, CAMPAIGN-SPYCLOUD-WARDENSTEALER-AI-TOKENS-2026",
+        "notes": "Original read on 2026-12-29."
+      },
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261120-91",
@@ -11235,7 +11237,7 @@
     },
     {
       "id": "RQ-DIG-20261121-03",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "B",
       "kind": "digest-research",
@@ -11250,9 +11252,10 @@
       "summary": "[LLMI-20261121-03] seal: secondary; new. Cited by Spectrum's 'Swarm Chasing' (2026-11-18) in its fingerprint and reference catalog; not opened here. Read before promoting.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "From digest LLMI-20261121-SPECTRUM. Read the primary source before promoting."
-      }
+        "decision": "promoted: SRC-AHNLAB-ARTEX-COPYCAT-2026-10",
+        "notes": "Original read on 2026-12-29."
+      },
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261121-06",
@@ -13301,7 +13304,7 @@
     },
     {
       "id": "RQ-DOS-20261221-50",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "A",
       "kind": "dossier-threat-report",
@@ -13316,10 +13319,10 @@
       "summary": "Batch 2 dossier lead (2026-12-21). Also deep_sectors #12. The DOJ release was not fetched in this round; read it before promoting.",
       "identifiers": [],
       "review": {
-        "decision": null,
-        "notes": "Original not read in this repository; read the primary before promoting."
+        "decision": "promoted: SRC-DOJ-SDNY-129M-AI-IMPERSONATION-2026-11, INCIDENT-SDNY-129M-CEO-IMPERSONATION-2026-11",
+        "notes": "Original read on 2026-12-29."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-DOS-20261221-39",
@@ -13367,7 +13370,7 @@
     },
     {
       "id": "RQ-DEC-20261223-04",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
       "source_grade": "C",
       "kind": "claim-to-verify",
@@ -13386,10 +13389,10 @@
         "CVE-2026-142748"
       ],
       "review": {
-        "decision": null,
-        "notes": "Dec memo ingest 2026-12-23. Read eSentire's own write-up before adding it to the incident."
+        "decision": "promoted: INCIDENT-ESENTIRE-ARTEX-NEMESIIS-15-CUSTOMERS-2026-12",
+        "notes": "eSentire's own write-up read on 2026-12-29."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-DOS-20261221-47",

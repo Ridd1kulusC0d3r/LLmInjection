@@ -7595,9 +7595,10 @@
     "published": "2026-12-22",
     "confidence": "high",
     "confidence_basis": "Single publisher, but SRC-GHSA-3QRM-JMPJ-X547-PYMILVUS is the GitHub/OpenSSF malware advisory (role security-advisory).",
-    "summary": "The advisory says code prepended to pymilvus/__init__.py in release 3.0.6 runs on every import. It reads cloud and CLI credential files, git and SSH tokens, shell history and AI-agent auth files (Gemini, Claude, Codex and OpenAI credentials), and dumps the process and PID 1 environments. It then gzip-compresses the data and POSTs it to a hard-coded IP address. The sender runs in a background thread, fails silently and removes its module-level names. Recorded as malicious code published: the advisory does not report victims or confirmed exfiltration, and it does not say the payload failed before exfiltration (that claim in the user memo is not supported by the original). No patched version is listed; treat any environment that imported 3.0.6 as exposed and rotate its credentials. Impacto regional não demonstrado nas fontes consultadas.",
+    "summary": "The advisory says code prepended to pymilvus/__init__.py in release 3.0.6 runs on every import. It reads cloud and CLI credential files, git and SSH tokens, shell history and AI-agent auth files (Gemini, Claude, Codex and OpenAI credentials), and dumps the process and PID 1 environments. It then gzip-compresses the data and POSTs it to a hard-coded IP address. The sender runs in a background thread, fails silently and removes its module-level names. StepSecurity's analysis of the published file finds two bugs that stop it before it sends anything: an error in the loop that walks directories, and helper names deleted while the background thread still needs them. It concludes that, as shipped, the code does not send any data. The GitHub advisory does not mention this. The release was published on 22 December 2026 by the project's own automation account through trusted publishing and removed from PyPI about half an hour later; how that account was taken over is not established. No victim is reported. Rotating credentials on hosts that imported 3.0.6 remains a reasonable precaution. Corrected on 2026-12-29: this record used to say that the failure of the payload had no support in the original. Impacto regional não demonstrado nas fontes consultadas.",
     "source_ids": [
-      "SRC-GHSA-3QRM-JMPJ-X547-PYMILVUS"
+      "SRC-GHSA-3QRM-JMPJ-X547-PYMILVUS",
+      "SRC-STEPSECURITY-PYMILVUS-2026-12"
     ],
     "ai_relation": "ai-software"
   },
@@ -8360,5 +8361,344 @@
     "source_ids": [
       "SRC-GHSA-VSCODE-120782"
     ]
+  },
+  {
+    "id": "VULN-BIFROST-CVE-2026-90898",
+    "type": "vulnerability",
+    "name": "Bifrost AI gateway: unauthenticated request registers an MCP client that starts a command",
+    "kind": "missing-authentication",
+    "package": "maximhq/bifrost",
+    "ecosystem": "Go",
+    "identifiers": [
+      "CVE-2026-90898",
+      "GHSA-86gf-xh3g-rvxq"
+    ],
+    "severity": "critical",
+    "affected": [
+      "transports < 2.1.0"
+    ],
+    "patched": [
+      "transports 2.1.0"
+    ],
+    "published": "2026-09-14",
+    "confidence": "moderate",
+    "ai_relation": "ai-software",
+    "summary": "With management authentication off, which is the default, anyone who reaches the gateway can register a stdio MCP client and start a command as the gateway process. CVSS 9.8, disputed by the maintainer according to secondary reporting. Used in the campaign reported by Brandefense in December 2026. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-BRANDEFENSE-BIFROST-2026-12"
+    ]
+  },
+  {
+    "id": "VULN-CLAUDE-CODE-ACTION-GHSA-3P87-CMGV-85J2",
+    "type": "vulnerability",
+    "name": "Claude Code Action: outsiders without write access could run commands in the workflow or reach its credentials",
+    "kind": "authorization-bypass",
+    "package": "anthropics/claude-code-action",
+    "ecosystem": "GitHub Actions",
+    "identifiers": [
+      "GHSA-3p87-cmgv-85j2"
+    ],
+    "severity": "high",
+    "affected": [
+      "< 1.0.298"
+    ],
+    "patched": [
+      "1.0.298"
+    ],
+    "published": "2026-12-16",
+    "confidence": "high",
+    "ai_relation": "ai-software",
+    "summary": "People without write access could run commands in the workflow job or reach its credentials. Fixed in 1.0.298. The @beta and @v0 tags do not carry the fix, so workflows must move to @v1. Anthropic advises considering rotation of workflow secrets if an affected version processed content from untrusted people. No CVE and no exploitation mentioned. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-GHSA-3P87-CLAUDE-CODE-ACTION"
+    ],
+    "confidence_basis": "The vendor's or maintainer's own advisory was read."
+  },
+  {
+    "id": "VULN-VSCODE-FORKS-CVE-2026-70094",
+    "type": "vulnerability",
+    "name": "AI editors built on VS Code run attacker code when a folder is opened, weeks after Microsoft's fix",
+    "kind": "code-injection",
+    "package": "VS Code forks (Antigravity IDE, Grok Build, Positron)",
+    "ecosystem": "IDE",
+    "identifiers": [
+      "CVE-2026-70094"
+    ],
+    "severity": "high",
+    "affected": [
+      "Google Antigravity IDE 2.8.0",
+      "Grok Build 3.34.14",
+      "Positron 2026.11.1-4"
+    ],
+    "patched": [
+      "VS Code 1.145.3",
+      "Devin Desktop 3.17.16"
+    ],
+    "published": "2026-12-21",
+    "confidence": "moderate",
+    "ai_relation": "ai-software",
+    "summary": "Microsoft fixed the flaw in VS Code 1.145.3 on 10 November 2026. In Pluto's macOS tests, code in an opened folder still ran before the trust prompt in the three editors listed as affected. On 21 December Google had a fix in progress and Posit had acknowledged the report. The article's title names Cursor, but its test table does not. Exploitation in the wild is not confirmed. The severity label is this repository's reading, since the source gives no score. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-PLUTO-AI-IDES-70094-2026-12"
+    ]
+  },
+  {
+    "id": "VULN-GEMINI-CLI-CVE-2026-85259",
+    "type": "vulnerability",
+    "name": "Gemini CLI issue-triage workflows let any issue author run commands on the GitHub Actions runner",
+    "kind": "prompt-injection-to-rce",
+    "package": "google-gemini/run-gemini-cli",
+    "ecosystem": "GitHub Actions",
+    "identifiers": [
+      "CVE-2026-85259",
+      "GHSA-g6vw-c6rx-j9ph"
+    ],
+    "severity": "critical",
+    "affected": [
+      "automated triage workflows from before 2026-05-12"
+    ],
+    "patched": [
+      "workflow fixes merged on 2026-05-11 and 2026-05-12"
+    ],
+    "published": "2026-12-01",
+    "confidence": "moderate",
+    "ai_relation": "ai-software",
+    "summary": "CVSS 4.0 10.0. Google fixed its own workflows in May 2026 and published the CVE on 1 December. Copies of the old workflow in other repositories remain exposed, and the GitHub advisory has no package range, so Dependabot does not warn about them. CISA lists no known exploitation. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-STEPSECURITY-GEMINI-CLI-85259-2026-12"
+    ]
+  },
+  {
+    "id": "VULN-SYSBOX-CVE-2026-138002",
+    "type": "vulnerability",
+    "name": "SyncJack: a Sysbox flaw lets one paid account reach root on servers that host AI-agent sandboxes",
+    "kind": "sandbox-escape",
+    "package": "nestybox/sysbox",
+    "ecosystem": "Container runtime",
+    "identifiers": [
+      "CVE-2026-138002",
+      "GHSA-x9jv-fw95-9w3q",
+      "GHSA-29f3-v999-h2q5"
+    ],
+    "severity": "high",
+    "affected": [
+      "Sysbox CE < 0.7.2",
+      "Sysbox EE < 0.7.10",
+      "Docker Desktop < 4.101.0"
+    ],
+    "patched": [
+      "Sysbox CE 0.7.2",
+      "Sysbox EE 0.7.10",
+      "Docker Desktop 4.101.0"
+    ],
+    "published": "2026-12-03",
+    "confidence": "moderate",
+    "ai_relation": "ai-software",
+    "summary": "CVSS 4.0 7.1; a second flaw in the same set has no CVE. CodeAnt says it reached root on eight Daytona servers that run customers' agent sandboxes, plus registry credentials, and read no customer secrets. Daytona put a hotfix in production on 5 October 2026. No use by others is reported. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-CODEANT-SYNCJACK-2026-12"
+    ]
+  },
+  {
+    "id": "VULN-AWS-AGENTCORE-CVE-2026-18830",
+    "type": "vulnerability",
+    "name": "CoreBreak: AWS AgentCore harness runs configured tools without a model turn or its controls",
+    "kind": "policy-bypass",
+    "package": "Amazon Bedrock AgentCore harness",
+    "ecosystem": "AWS",
+    "identifiers": [
+      "CVE-2026-18830"
+    ],
+    "severity": "unrated",
+    "affected": [
+      "service before 2026-07-31"
+    ],
+    "patched": [
+      "server-side fix of 2026-07-31"
+    ],
+    "published": "2026-08-04",
+    "confidence": "high",
+    "ai_relation": "ai-software",
+    "summary": "An authenticated caller of InvokeHarness could run the configured tools without invoking the model, so controls that act on the model turn never saw the action. Fixed on the server side with nothing for customers to do. Press reports describe the same pattern in Google ADK for Python (CVE-2026-18236) and two Vercel harnesses (CVE-2026-64650 and CVE-2026-64651); those advisories were not read, so they are not recorded as separate entries. No confirmed exploitation. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-AWS-2026-073-AGENTCORE"
+    ],
+    "confidence_basis": "The vendor's or maintainer's own advisory was read."
+  },
+  {
+    "id": "VULN-FIRECRACKER-CVE-2026-122192",
+    "type": "vulnerability",
+    "name": "Firecracker: guest root reaches the memory of the host process that runs the microVM",
+    "kind": "sandbox-escape",
+    "package": "firecracker-microvm/firecracker",
+    "ecosystem": "Virtualisation",
+    "identifiers": [
+      "CVE-2026-122192",
+      "GHSA-48ww-rqpp-2mgm"
+    ],
+    "severity": "high",
+    "affected": [
+      "0.23.0 to 1.16.1"
+    ],
+    "patched": [
+      "1.16.2",
+      "1.17.0"
+    ],
+    "published": "2026-10-01",
+    "confidence": "moderate",
+    "ai_relation": "ai-discovered",
+    "summary": "Needs a VM restored from a snapshot with the file memory backend and a balloon or virtio-mem device. Coinspect reports code execution in the host process, still inside Firecracker's own confinement, and says OpenAI Codex wrote tests and tooling for the work. AWS says its services, Lambda included, are not affected. Several agent sandboxes are built on Firecracker, but none was assessed. No exploitation reported. The severity label is this repository's reading. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-COINSPECT-FIRECRACKER-2026-11"
+    ]
+  },
+  {
+    "id": "VULN-SGLANG-VU-281278",
+    "type": "vulnerability",
+    "name": "SGLang: six flaws without a patch in CERT/CC's note, one of which lets an outsider copy the model weights",
+    "kind": "missing-authentication",
+    "package": "sglang",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "VU#281278",
+      "CVE-2026-15969",
+      "CVE-2026-15971",
+      "CVE-2026-15974",
+      "CVE-2026-15976",
+      "CVE-2026-15977",
+      "CVE-2026-15978"
+    ],
+    "severity": "critical",
+    "affected": [
+      "all versions known on 2026-07-30"
+    ],
+    "patched": [],
+    "published": "2026-07-30",
+    "confidence": "moderate",
+    "ai_relation": "ai-software",
+    "summary": "The note lists code execution through the LoRA adapter endpoint, a sandbox escape in the optional dumper, server-side requests and file reads through image URLs, code execution when loading .bin weights, an API key leak from an info endpoint and transfer of the weights to a remote party when no API key is set. When last revised, on 30 July 2026, there was no patch and no vendor statement; check the project for a later fix. The severity label is this repository's reading. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-CERTCC-VU-281278-SGLANG"
+    ]
+  },
+  {
+    "id": "VULN-FASTMCP-GHSA-C2XP-W798-5C6J",
+    "type": "vulnerability",
+    "name": "FastMCP client runs code chosen by a malicious MCP server; the October fix was bypassed in December",
+    "kind": "code-injection",
+    "package": "fastmcp",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "GHSA-c2xp-w798-5c6j",
+      "GHSA-gpgx-58w2-xwwf"
+    ],
+    "severity": "high",
+    "affected": [
+      "< 3.4.17",
+      "4.x < 4.2.11"
+    ],
+    "patched": [
+      "3.4.17",
+      "4.2.11"
+    ],
+    "published": "2026-12-22",
+    "confidence": "high",
+    "ai_relation": "ai-software",
+    "summary": "CVSS 8.8. The client built code from a schema supplied by the server, so a malicious server could run code on the client. The first fix (GHSA-gpgx-58w2-xwwf, 16 October 2026) was bypassed. No fixed 2.x version exists. Proxies made with create_proxy are also affected. No CVE and no exploitation reported. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-GHSA-C2XP-W798-5C6J-FASTMCP"
+    ],
+    "confidence_basis": "The vendor's or maintainer's own advisory was read."
+  },
+  {
+    "id": "VULN-MCPJUNGLE-CVE-2026-145359",
+    "type": "vulnerability",
+    "name": "MCPJungle: whoever calls the setup endpoint first on an uninitialised server becomes administrator",
+    "kind": "missing-authentication",
+    "package": "mcpjungle",
+    "ecosystem": "Go",
+    "identifiers": [
+      "CVE-2026-145359"
+    ],
+    "severity": "critical",
+    "affected": [
+      "0.1.11 to 0.4.7"
+    ],
+    "patched": [],
+    "published": "2026-12-04",
+    "confidence": "moderate",
+    "ai_relation": "ai-software",
+    "summary": "CVSS 4.0 9.2. The first caller gets the administrator token and can then register a server that runs commands on the host. Servers already initialised are not reachable this way, according to a secondary source. The advisory states no fixed version. A public proof of concept is referenced; no exploitation reported. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-VULNCHECK-MCPJUNGLE-145359"
+    ]
+  },
+  {
+    "id": "VULN-HEXSTRIKE-AI-CVE-2026-90620",
+    "type": "vulnerability",
+    "name": "HexStrike AI: the command endpoint has no authentication",
+    "kind": "missing-authentication",
+    "package": "hexstrike-ai",
+    "ecosystem": "GitHub",
+    "identifiers": [
+      "CVE-2026-90620"
+    ],
+    "severity": "high",
+    "affected": [
+      "all versions known on 2026-09-14"
+    ],
+    "patched": [],
+    "published": "2026-09-14",
+    "confidence": "moderate",
+    "ai_relation": "ai-software",
+    "summary": "CVSS 4.0 6.9, CVSS 3.1 7.3. An independent lab test published on the andpalmier.com blog confirms that the endpoint accepts commands without login. VulDB says the project did not respond. For a tool built to run commands the security boundary is debatable, but an exposed instance can be driven by anyone. No exploitation reported. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-THREATINT-CVE-2026-90620-HEXSTRIKE",
+      "SRC-ANDPALMIER-AGENTIC-FRAMEWORKS-2026-11"
+    ]
+  },
+  {
+    "id": "VULN-LANGFLOW-IBM-7300040",
+    "type": "vulnerability",
+    "name": "Langflow OSS: 19 flaws in one IBM bulletin, several with code execution",
+    "kind": "code-injection",
+    "package": "langflow",
+    "ecosystem": "PyPI",
+    "identifiers": [
+      "CVE-2026-136670",
+      "CVE-2026-136645",
+      "CVE-2026-136636",
+      "CVE-2026-136664",
+      "CVE-2026-136634",
+      "CVE-2026-136646",
+      "CVE-2026-136661",
+      "CVE-2026-140345",
+      "CVE-2026-136662",
+      "CVE-2026-136660",
+      "CVE-2026-136203",
+      "CVE-2026-136201",
+      "CVE-2026-136176",
+      "CVE-2026-135900",
+      "CVE-2026-137608",
+      "CVE-2026-136239",
+      "CVE-2026-136205",
+      "CVE-2026-137605",
+      "CVE-2026-136200"
+    ],
+    "severity": "critical",
+    "affected": [
+      "1.0.0 to 1.13.3"
+    ],
+    "patched": [
+      "1.13.4"
+    ],
+    "published": "2026-12-10",
+    "confidence": "high",
+    "ai_relation": "ai-software",
+    "summary": "The highest score is 9.9 (CVE-2026-136670, a flow node that switches off protection against server-side requests for the whole server); eight others are rated 8.8 or 8.3 and several allow code execution. This is one of four bulletins in three days. Corgea counts 57 CVEs across the four and gives 1.13.5 as the version to install. No exploitation known on 17 December 2026, per Corgea. Impacto regional não demonstrado nas fontes consultadas.",
+    "source_ids": [
+      "SRC-IBM-7300040-LANGFLOW"
+    ],
+    "confidence_basis": "The vendor's or maintainer's own advisory was read."
   }
 ]

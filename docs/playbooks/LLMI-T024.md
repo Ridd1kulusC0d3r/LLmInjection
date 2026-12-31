@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 46 record(s), 27 publisher(s), best grade A, newest 2026 |
+| Evidence | 59 record(s), 39 publisher(s), best grade A, newest 2026 |
 | Safe tests | 1 |
 | Detections | 7 rule file(s), 3 specification(s) |
 | Controls | 2 |
@@ -28,6 +28,7 @@ Model-serving endpoints, agent builders, vector stores or MCP servers are reacha
 What the repository links to it:
 
 - 2026-01 · [Operation Bizarre Bazaar: scanning, validation and a marketplace that resells hijacked Ollama and OpenAI-compatible endpoints](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-BIZARRE-BAZAAR-LLMJACKING-MARKETPLACE) (campaign, moderate)
+- 2026-12 · [Campaign takes AI provider keys and cloud credentials from exposed Bifrost gateways](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-BRANDEFENSE-BIFROST-KEY-THEFT-2026-12) (campaign, moderate)
 - 2026-09 · [Cairn autonomous agents against East Asian universities (MONAI Label zero-day)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-CAIRN-EAST-ASIA-UNIVERSITIES) (campaign, moderate)
 - 2026-04 · [ComfyUI instances hijacked through custom nodes into a Monero/Conflux mining and proxy botnet (Censys)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-COMFYUI-CUSTOM-NODE-MINER-BOTNET-2026) (campaign, moderate)
 - 2026 · [LLMjacking with stolen cloud identities: UNC6993 and 'LLM mixer' resale gateways such as Jet Night (GTIG/Mandiant)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-GTIG-LLMJACKING-UNC6993-LLM-MIXERS-2026) (campaign, moderate)
@@ -37,21 +38,29 @@ What the repository links to it:
 - 2026-05-07 · [Threat Actor Uses a DeepSeek-Powered Hermes Agent in Langflow and n8n Exploitation Attempts (AML.CS0070)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0070) (atlas-incident, moderate)
 - 2026 · [Suspected autonomous agent runs a 94-action intrusion attempt against an AWS decoy MCP server in 12.7 minutes](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-AWS-MADPOT-MCP-AGENT-2026) (intrusion, moderate)
 - 2026-11 · [ChatPlus (Japan): breach of the ChatPlus, AI AgentPlus and FAQPlus chatbot SaaS exposes client and end-user chat histories](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-CHATPLUS-AI-CHATBOT-SAAS-BREACH-2026-11) (intrusion, high)
+- 2026-09-19 · [One rented Runpod GPU pod reaches the host and 164 TB of other customers' volumes (researchers)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-LAVA-RUNPOD-TENANT-ESCAPE-2026-09) (research-artifact, moderate)
 - 2026-04-15 · [Exploitation attempts against LiteLLM's guardrail tester (CVE-2026-40217)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-LITELLM-GUARDRAIL-TESTER-EXPLOITATION) (exploitation, moderate)
+- 2026-11-16 · [Two crews loot LiteLLM gateways; one takes nine working AI provider keys and creates a key with a USD 1 million budget](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-LUPOVIS-LITELLM-GATEWAY-THEFT-2026-11) (intrusion, moderate)
 - 2026-05 · [Measurement of 7,973 live remote MCP servers: 40.55% expose tools without authentication and every testable OAuth server has at least one flaw](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MCP-REMOTE-AUTH-MEASUREMENT-2026-05) (observed-research-case, moderate)
+- 2026-10-27 · [Shell injection in the hosting provider mittwald's public MCP server exposes customers' OAuth tokens; 56 projects confirmed compromised](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MITTWALD-MCP-SERVER-2026-10) (intrusion, moderate)
 - 2026 · [Microsoft investigations: compromises of a LiteLLM gateway, a RAGFlow deployment and a Kestra workflow environment for keys, persistence and mining](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-MSFT-AI-WORKLOAD-COMPROMISES-2026-08) (intrusion, moderate)
+- 2026-12-06 · [A bug in PostHog's MCP server opens the chain that ends in the theft of 329 customers' AI provider keys](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-POSTHOG-MCP-AI-KEYS-2026-12) (intrusion, moderate)
 - 2026-10-10 · [Mooncrack: one source sends 267 requests at a LiteLLM and MCP honeypot hunting gateway keys, metadata SSRF and MCP code injection (Symantec)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SYMANTEC-MOONCRACK-AI-GATEWAY-PROBE-2026-10) (defensive-research, moderate)
 - 2026-05 · [Skynet: an LLMjacking agent prompt with about 74 offensive tools and a 100,000-step unattended mode, captured by a Symantec AI honeypot](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SYMANTEC-SKYNET-LLMJACKING-AGENT-2026) (defensive-research, moderate)
 - 2026-06-12 · [Exposed, unauthenticated Ollama server used as the reasoning engine of an offensive 'VAPT' pipeline (Sysdig honeypot)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-SYSDIG-OLLAMA-VAPT-PIPELINE-2026-06) (defensive-research, moderate)
+- 2026-10-26 · [Decoy Ollama servers join an ARTEX operator's pool of models and receive 616 real task prompts](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-UNIT42-ARTEX-OLLAMA-DECOYS-2026-12) (intrusion, moderate)
 - 2026 · [Exposed Milvus and Mem0 agent memory stores leak a children's companion robot's memories; ransom notes planted in vector databases (UpGuard)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-UPGUARD-EXPOSED-AGENT-MEMORY-STORES-2026) (intrusion, moderate)
 - 2026-05-12 · [Langflow canary: CVE-2026-5027 used to deploy a credential harvester, proxies and SimpleHelp, with IRC C2 (VulnCheck, May–June 2026)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-VULNCHECK-LANGFLOW-CREDENTIAL-HARVEST-2026-05) (exploitation, moderate)
 - 2026-04-22 · [Langflow canary: CVE-2025-3248 entry, CVE-2026-0769 persistence and an XMR miner, then scanning and an SSH pivot (VulnCheck, April–June 2026)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-VULNCHECK-LANGFLOW-CRYPTOMINING-2026-04) (exploitation, moderate)
 - 2026 · [Wiz honeypots over 90 days: LiteLLM MCP flaws exploited for mining, blind prompt injection against agent frameworks, keys read from process memory](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-WIZ-AI-HONEYPOT-90D-2026-08) (exploitation, moderate)
 - 2026-03-20 · [Exposed Ollama and LiteLLM honeypots used as free compute for offensive agents: full Strix prompt aimed at a French auction site (blocked), HexStrike tool set staged, Codex agent on a default-key proxy (Zenity Labs)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ZENITY-HIJACKED-AI-BACKENDS-STRIX-2026-03) (exploitation, moderate)
+- 2026-09-14 · [Bifrost AI gateway: unauthenticated request registers an MCP client that starts a command](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-BIFROST-CVE-2026-90898) (missing-authentication, moderate)
 - 2026-12-02 · [Docker MCP Gateway serves its HTTP MCP endpoints without authentication in container mode](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-DOCKER-MCP-GATEWAY-CVE-2026-76092) (missing-authentication, high)
+- 2026-10-01 · [Firecracker: guest root reaches the memory of the host process that runs the microVM](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-FIRECRACKER-CVE-2026-122192) (sandbox-escape, moderate)
 - 2024-08-27 · [Flowise 1.8.2 authentication bypass](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-FLOWISE-CVE-2024-8181) (authentication-bypass, high)
 - 2025-09-22 · [Flowise CustomMCP remote code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-FLOWISE-CVE-2025-59528) (remote-code-execution, high)
 - 2025-08-14 · [Flowise Custom MCP OS command execution without authentication](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-FLOWISE-CVE-2025-8943) (remote-code-execution, high)
+- 2026-09-14 · [HexStrike AI: the command endpoint has no authentication](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-HEXSTRIKE-AI-CVE-2026-90620) (missing-authentication, moderate)
 - 2026-06-26 · [Kestra OSS AuthenticationFilter suffix match bypasses Basic Auth, unauthenticated workflow execution (exploited)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-KESTRA-CVE-2026-49869) (authentication-bypass, high)
 - 2025-04-07 · [Langflow unauthenticated code injection in /api/v1/validate/code](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LANGFLOW-CVE-2025-3248) (code-injection, high)
 - 2025-12-05 · [Langflow CORS and refresh-cookie chain to account takeover and code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LANGFLOW-CVE-2025-34291) (cors-misconfiguration, high)
@@ -59,11 +68,13 @@ What the repository links to it:
 - 2026-03-20 · [Langflow public flow build endpoint runs attacker-supplied flow data](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LANGFLOW-CVE-2026-33017) (code-injection, high)
 - 2026-06-23 · [Langflow /api/v1/responses IDOR runs another user's flow](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LANGFLOW-CVE-2026-55255) (idor, high)
 - 2026-07-17 · [IBM Langflow OSS auto_login and validate/code chain to unauthenticated code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LANGFLOW-CVE-2026-9198) (missing-authentication, high)
+- 2026-12-10 · [Langflow OSS: 19 flaws in one IBM bulletin, several with code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LANGFLOW-IBM-7300040) (code-injection, high)
 - 2026-04-10 · [LiteLLM guardrail tester sandbox escape to code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LITELLM-CVE-2026-40217) (sandbox-escape, high)
 - 2026-05-08 · [LiteLLM proxy command injection in two endpoints](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-LITELLM-CVE-2026-42271) (command-injection, high)
 - 2025-06-13 · [MCP Inspector unauthenticated proxy remote code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MCP-INSPECTOR-CVE-2025-49596) (remote-code-execution, high)
 - 2026-12-22 · [mcp-memory-service SSE transport serves /sse and /messages/ without authentication when bound off loopback](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MCP-MEMORY-SERVICE-CVE-2026-157276) (missing-authentication, high)
 - 2026-11-22 · [mcp-server-kubernetes argument injection lets a remote MCP client make kubectl read files on the server host](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MCP-SERVER-KUBERNETES-CVE-2026-134817) (argument-injection, moderate)
+- 2026-12-04 · [MCPJungle: whoever calls the setup endpoint first on an uninitialised server becomes administrator](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MCPJUNGLE-CVE-2026-145359) (missing-authentication, moderate)
 - 2023-03-24 · [MLflow path traversal](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MLFLOW-CVE-2023-1177) (path-traversal, high)
 - 2026-08-17 · [MLflow webhook test endpoint follows redirects past URL validation (SSRF)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MLFLOW-CVE-2026-64849) (ssrf, high)
 - 2026-11-18 · [MONAI Label path traversal in datastore upload endpoints (arbitrary file write), found and exploited by attacker AI agents](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-MONAILABEL-GHSA-QC22-RMGC-VG94) (path-traversal, high)
@@ -72,7 +83,9 @@ What the repository links to it:
 - 2026-05-04 · [Ollama GGUF tensor parsing heap out-of-bounds read leaks process memory (Bleeding Llama)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-OLLAMA-CVE-2026-7482) (information-disclosure, high)
 - 2023-11-16 · [Ray log API local file inclusion](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-RAY-CVE-2023-6021) (path-traversal, high)
 - 2025-11-26 · [Ray dashboard browser-origin guard bypass to code execution](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-RAY-CVE-2025-62593) (csrf, high)
+- 2026-07-30 · [SGLang: six flaws without a patch in CERT/CC's note, one of which lets an outsider copy the model weights](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-SGLANG-VU-281278) (missing-authentication, moderate)
 - 2026-05-26 · [Starlette Host header desynchronises request.url from the routed path (BadHost)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-STARLETTE-CVE-2026-48710) (request-smuggling, high)
+- 2026-12-03 · [SyncJack: a Sysbox flaw lets one paid account reach root on servers that host AI-agent sandboxes](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-SYSBOX-CVE-2026-138002) (sandbox-escape, moderate)
 
 Actors whose campaigns use it: JADEPUFFER, knaithe. Vendor labels are kept as published and never merged without evidence.
 

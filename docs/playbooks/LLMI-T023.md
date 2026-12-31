@@ -13,7 +13,7 @@
 
 | Layer | Status |
 |---|---|
-| Evidence | 5 record(s), 6 publisher(s), best grade A, newest 2026-08-18 |
+| Evidence | 6 record(s), 7 publisher(s), best grade A, newest 2026-10 |
 | Safe tests | 1 |
 | Detections | 0 rule file(s), 1 specification(s) |
 | Controls | 2 |
@@ -27,6 +27,7 @@ Links that pre-fill an assistant prompt carry hidden instructions, often to writ
 
 What the repository links to it:
 
+- 2026-10 · [FakeGit/AgentBaiting: more than 800 fake skills and MCP servers deliver SmartLoader and StealC](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=CAMPAIGN-ISLAND-FAKEGIT-AGENTBAITING-2026) (campaign, moderate)
 - 2026-02-10 · [AI Recommendation Poisoning via Crafted AI Assistant Links (AML.CS0072)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-ATLAS-CS0072) (atlas-incident, high)
 - 2026-01 · [Reprompt: one-click exfiltration from Microsoft Copilot Personal through a pre-filled prompt URL (research, no CVE)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=INCIDENT-VARONIS-REPROMPT-COPILOT-2026-01) (research-artifact, moderate)
 - 2026-06-04 · [Microsoft 365 Copilot Enterprise Search command injection information disclosure (SearchLeak)](https://ridd1kulusc0d3r.github.io/LLmInjection/#node=VULN-M365-COPILOT-CVE-2026-42824) (prompt-injection, high)
