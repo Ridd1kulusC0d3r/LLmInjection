@@ -124,11 +124,11 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **100** | **193** | **251** | **322** | **28** | **1261** |
+| **100** | **193** | **251** | **322** | **28** | **1271** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **88** | **32** | **33** | **12** | **1315** | **182** |
+| **40** | **88** | **32** | **33** | **12** | **1315** | **185** |
 
 <!-- gen:stats:end -->
 
@@ -1893,7 +1893,7 @@ Legacy single-letter grade (kept for compatibility):
 | Grade | Class | Sources |
 |---|---|---|
 | **A** | Primary or authoritative | 855 |
-| **B** | Strong secondary | 336 |
+| **B** | Strong secondary | 346 |
 | **C** | Reputable press | 52 |
 | **D** | Community | 17 |
 | **E** | Unsupported | 1 |
@@ -1903,17 +1903,17 @@ Admiralty ratings derived by rule ([docs/TRADECRAFT.md](docs/TRADECRAFT.md)):
 | Reliability | Class | Sources |
 |---|---|---|
 | **A** | System of record or first-party disclosure | 429 |
-| **B** | Established primary research or government | 584 |
+| **B** | Established primary research or government | 588 |
 | **C** | Secondary or commercial-interest | 128 |
-| **D** | Self-published, community or aggregator | 114 |
+| **D** | Self-published, community or aggregator | 120 |
 | **E** | Unreliable | 1 |
 | **F** | Cannot be judged | 5 |
 
 | Credibility | Meaning | Sources |
 |---|---|---|
 | **1** | Confirmed by another publisher wherever cited | 184 |
-| **2** | Probably true (first-hand) | 867 |
-| **3** | Possibly true (relayed) | 175 |
+| **2** | Probably true (first-hand) | 871 |
+| **3** | Possibly true (relayed) | 181 |
 | **4** | Doubtful | 1 |
 | **5** | Improbable | 0 |
 | **6** | Cannot be judged | 34 |
@@ -1952,7 +1952,7 @@ The [ecosystem map](docs/ECOSYSTEM.md) classifies related repositories by **what
 | `incident-data` | Incident databases | Incident references, citing the primary report | Actor attribution or cyber campaigns (scope is broader than cybersecurity) | 7 |
 | `detection-content` | Community detection rules | Detection ideas and telemetry requirements | Proof of in-the-wild behavior | 6 |
 | `curated-list` | Curated lists | Discovering sources and tools | Any claim on their own | 25 |
-| `assessment-tool` | Scanners and red-team tools | Test design and control evaluation | Effectiveness against current models | 59 |
+| `assessment-tool` | Scanners and red-team tools | Test design and control evaluation | Effectiveness against current models | 62 |
 | `benchmark` | Benchmarks and environments | Reproducible tests and coverage measurement | Real-world prevalence | 20 |
 | `research-technique` | Attack research code | Techniques demonstrated in research | Use in the wild | 18 |
 | `defence-tool` | Defences and guardrails | Control design and comparison | Proven protection | 23 |

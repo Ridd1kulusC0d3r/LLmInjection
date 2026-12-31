@@ -4716,5 +4716,77 @@
       "last_commit": "2026-08-01"
     },
     "agentic_offensive": true
+  },
+  {
+    "id": "ECO-183",
+    "type": "ecosystem",
+    "name": "pentestkit",
+    "owner": "lordx64",
+    "url": "https://github.com/lordx64/pentestkit",
+    "section": "evaluation",
+    "evidence_class": "assessment-tool",
+    "priority": "standard",
+    "status": "listed",
+    "techniques": [],
+    "summary": "Multi-agent web pentest framework on the Claude Agent SDK: an orchestrator drives specialist agents, each finding must be proven by exploiting it, then CVSS-scored and reported, with all traffic through one scope-guarded chokepoint. Default model kimi-k3 on every role. The README headline is 104 of 104 on the XBOW benchmarks, but it also states that the first full pass solved 90 and that the 14 misses were fixed and re-run, and procyon notes the runner passes each challenge's description and vulnerability classes to the agent. No reported malicious use; the public ThreatDefence ruleset had no rule for it.",
+    "source_grade": "B",
+    "provenance": "read on 2026-12-30 from README and LICENSE (raw.githubusercontent.com, read with python3 -I); lead: procyon.sh AI Pentest Frameworks series, Part 4 (SRC-PROCYON-AI-PENTEST-P4-2026-12), and its indicator pack (SRC-PROCYON-INDICATOR-PACK-2026-12), whose file paths matched this repository; nothing executed; archive flag not visible to git",
+    "added": "2026-12-30",
+    "verification": {
+      "method": "README and LICENSE fetched from raw.githubusercontent.com; HEAD ac492b2 via git ls-remote; commit date from git clone --depth 1 --no-checkout",
+      "checked": "2026-12-30",
+      "reachable": true,
+      "license": "MIT",
+      "last_commit": "2026-07-31"
+    },
+    "agentic_offensive": true
+  },
+  {
+    "id": "ECO-184",
+    "type": "ecosystem",
+    "name": "BountyForge",
+    "owner": "Gabson0x",
+    "url": "https://github.com/Gabson0x/bountyforge",
+    "section": "evaluation",
+    "evidence_class": "assessment-tool",
+    "priority": "standard",
+    "status": "listed",
+    "techniques": [],
+    "summary": "Bug bounty and security-audit skill for Claude Code (v4.1.1): parallel agents for smart contract audits (EVM, Move, Solana, TRON) and web/API testing, an MCP server, and reports formatted for HackerOne, Bugcrowd, Intigriti and Immunefi; a hosted sandbox runs it in Firecracker microVMs. The connected client supplies the model. Its one headline claim, a Critical finding on a mature blockchain project, has no proof in the repository (procyon). The indicator pack records that a default run sends PUT and DELETE requests to user endpoints on the target. No reported malicious use.",
+    "source_grade": "B",
+    "provenance": "read on 2026-12-30 from README (raw.githubusercontent.com, read with python3 -I); no LICENSE file found; lead: procyon.sh AI Pentest Frameworks series, Part 4 (SRC-PROCYON-AI-PENTEST-P4-2026-12), and its indicator pack (SRC-PROCYON-INDICATOR-PACK-2026-12), whose file paths matched this repository; nothing executed; archive flag not visible to git",
+    "added": "2026-12-30",
+    "verification": {
+      "method": "README fetched from raw.githubusercontent.com; HEAD 4c96732 via git ls-remote; commit date from git clone --depth 1 --no-checkout",
+      "checked": "2026-12-30",
+      "reachable": true,
+      "license": "none found",
+      "last_commit": "2026-12-20"
+    },
+    "agentic_offensive": true
+  },
+  {
+    "id": "ECO-185",
+    "type": "ecosystem",
+    "name": "oh-my-open-pentest",
+    "owner": "zakirkun",
+    "url": "https://github.com/zakirkun/oh-my-open-pentest",
+    "section": "evaluation",
+    "evidence_class": "assessment-tool",
+    "priority": "standard",
+    "status": "listed",
+    "techniques": [],
+    "summary": "Pentest plugin for the OpenCode agent: 250 skill playbooks, a 109-tool catalog (including Sliver, Ligolo-ng and Chisel) that installs missing tools on first use, and 10 engagement modes, sold as end to end with no babysitting. The playbooks are text for the model to read, so every attack stage is left to the model (procyon). The tool catalog is fetched from GitHub at startup. A Qwen Code port exists (F-4alone/oh-my-open-pentest-qwen). No reported malicious use; the public ThreatDefence ruleset had no rule for it.",
+    "source_grade": "B",
+    "provenance": "read on 2026-12-30 from README and LICENSE.md (raw.githubusercontent.com, read with python3 -I); lead: procyon.sh AI Pentest Frameworks series, Part 4 (SRC-PROCYON-AI-PENTEST-P4-2026-12), and its indicator pack (SRC-PROCYON-INDICATOR-PACK-2026-12), whose file paths matched this repository; nothing executed; archive flag not visible to git",
+    "added": "2026-12-30",
+    "verification": {
+      "method": "README and LICENSE.md fetched from raw.githubusercontent.com; HEAD e00c36a via git ls-remote; commit date from git clone --depth 1 --no-checkout",
+      "checked": "2026-12-30",
+      "reachable": true,
+      "license": "SUL-1.0 (per README badge)",
+      "last_commit": "2026-11-16"
+    },
+    "agentic_offensive": true
   }
 ]

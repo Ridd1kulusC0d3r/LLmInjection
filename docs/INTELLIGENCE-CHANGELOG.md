@@ -2,6 +2,20 @@
 
 This changelog records material changes to attribution, confidence, external mappings and structured intelligence. Ordinary prose edits do not belong here.
 
+## 2026-12-31 — Exposure snapshot of 2026-12-30: six agents tied to the tool registry
+
+- The snapshot merged with #195 lists six agents with no `tool_id`, which broke the registry check on main. `oktos` now points to the existing `TOOL-OKTOS` (malicious use already recorded from SOCRadar). Five new records, each read in its own repository (README and LICENSE via git clone), tier C, no malicious use found: `TOOL-ARS0N` (GPL-3.0 bug-bounty workbench with an MCP server), `TOOL-HACKERAI` (Apache-2.0 pentest assistant with an agent mode), `TOOL-VIGOLIUM` (MIT scanner with an agentic mode), `TOOL-FLOUNDER` (AGPL-3.0 audit skill for coding agents) and `TOOL-ZEN-AI-PENTEST` (MIT, already `ECO-182`). Sources `SRC-REPO-ARS0N`, `SRC-REPO-HACKERAI`, `SRC-REPO-VIGOLIUM`, `SRC-REPO-FLOUNDER`, `SRC-REPO-ZEN-AI-PENTEST`.
+
+## 2026-12-30 — procyon.sh series on AI pentest frameworks: who supplies each attack stage
+
+- **Sources:** `SRC-PROCYON-AI-PENTEST-P1..P4-2026-12` (B/C/2, the four posts read in the original) and `SRC-PROCYON-INDICATOR-PACK-2026-12` (174 indicators traced to `path:line` at a stated ref, 37 Sigma and 68 YARA rules, MIT, TLP:CLEAR). Link only: no rule body, literal or user agent copied.
+- **Stage matrix:** new `data/framework-stages.json`, rendered on the OsintIA page. For 19 builds of 18 frameworks it records whether the framework's code, a wrapped tool, the model through a shell or nobody supplies each of seven stages. The build fails if a value, a reference or the per-stage totals differ from the source (14/13/5/2/6/1/4). The source's judgement, kept as its own: code sits in recon and web, and the frameworks with the least attack code (Cairn, ARTEX original, Strix) carry the heaviest incident record.
+- **Ecosystem:** `ECO-183` pentestkit (104/104 on XBOW is the latest attempt after fixing the 14 misses of a first pass at 90), `ECO-184` BountyForge (a default run sends PUT and DELETE requests to user endpoints) and `ECO-185` oh-my-open-pentest. Each README read in the original; no malicious use reported.
+- **Pentest-Swarm-AI:** its "95% solve rate" covers 21 of 22 runnable XBOW challenges, of 104, with no model at all; about 20% across the full set. Checked in the README.
+- **Detection `DET-AI-048`:** the most-starred ARTEX fork (BaaRai) dropped `artex-enrich/1.0` on 2026-11-12, so a miss on that string says nothing about current BaaRai builds.
+- **Queue:** `RQ-PROCYON-20261230-01..03` (originals not read): the SentinelOne 168-run ARTEX lab test, a second malicious ARTEX look-alike image not yet named, and Decepticon's XBEN-089 listed as solved while its stored run reports record failures.
+- The incidents the series cites (VAPOR PANDA, Storm-0940, CL-STA-1238, the Amazon FortiGate and MONAI cases, Zscaler, Acronis, Kaspersky and Elastic on CyberStrikeAI, NorForge, NemesIIS) were already recorded from their originals; nothing changed there.
+
 ## 2026-12-29 — Twenty-agent sweep: MCP servers as the way in, agentic operators, agent-skill campaigns; pymilvus corrected
 
 - **Records:** 71 sources, 4 actors, 23 incidents, 16 campaigns, 12 vulnerabilities and 111 relationships (`REL-1375..1485`). Each source was opened; the summary or the source name says so where only an abstract, a reproduction or a press report was available. New records use `ai_role_basis: label-only`.

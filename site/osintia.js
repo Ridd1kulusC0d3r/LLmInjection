@@ -8,6 +8,17 @@ const oiRec=r=>r.dossier?`<a href="#tab=dossiers&dossier=${encodeURIComponent(r.
 const oiAlt=r=>{const a=[];if(r.study_name)a.push(t("oi.study_as",{n:r.study_name}));if((r.aka||[]).length)a.push(t("oi.aka",{n:r.aka.slice(0,4).join(", ")}));return a.length?`<div class="note">${esc(a.join(" · "))}</div>`:""};
 const oiMatch=(r,q)=>(!OI.lens||r.lens===OI.lens)&&(!q||norm([r.name,r.study_name,...(r.aka||[]),r.ref,r.stack,r.note].join(" ")).includes(q));
 const oiYN=v=>v==="yes"||v==="no"?t("oi.att."+v):v;
+const oiDot=v=>`<span class="oi-dot oi-dot-${v}" aria-hidden="true"></span>`;
+function oiStages(S){
+  if(!S)return"";const cols=S.stages,groups=["built-for-intrusion","used-for-intrusion","harness-or-web-tool"];
+  const name=r=>r.dossier?`<a href="#tab=dossiers&dossier=${encodeURIComponent(r.dossier)}">${esc(r.name)}</a>`:r.repo?`<a href="${esc(r.repo)}" target="_blank" rel="noopener">${esc(r.name)}</a>`:esc(r.name);
+  const cell=(r,s)=>`<td class="oi-st oi-${r.stages[s]}" title="${esc(t("oi.stg.v."+r.stages[s]))}">${oiDot(r.stages[s])}<span class="vh">${esc(t("oi.stg.v."+r.stages[s]))}</span>${r.qualified.includes(s)?"*":""}</td>`;
+  return `<h3>${esc(t("oi.stg"))}</h3><p class="note">${esc(t("oi.stg.note"))}</p><p class="note oi-legend">${["code","wrapped","model","absent"].map(v=>`${oiDot(v)} ${esc(t("oi.stg.v."+v))}`).join(" &nbsp; ")} &nbsp; * ${esc(t("oi.stg.q"))}</p>
+    <div class="table-wrap"><table class="tbl"><thead><tr><th scope="col">Framework</th>${cols.map(s=>`<th scope="col">${esc(t("oi.stg.c."+s))}</th>`).join("")}<th scope="col">${esc(t("oi.stg.c.use"))}</th></tr></thead>
+    <tbody>${groups.map(g=>`<tr><th scope="rowgroup" colspan="${cols.length+2}">${esc(t("oi.stg.g."+g))}</th></tr>`+S.rows.filter(r=>r.group===g).map(r=>`<tr><td>${name(r)} <code>${esc(r.ref)}</code>${r.note?`<div class="note" lang="en">${esc(r.note)}</div>`:""}</td>${cols.map(s=>cell(r,s)).join("")}<td lang="en">${esc(r.reported_use)}</td></tr>`).join("")).join("")}
+    <tr><td><b>${esc(t("oi.stg.totals",{n:nf(S.rows.length)}))}</b></td>${cols.map(s=>`<td class="oi-st"><b>${nf(S.totals[s])}</b></td>`).join("")}<td></td></tr></tbody></table></div>
+    <p class="note">${esc(t("oi.stg.take"))}</p><p class="note">${esc(t("oi.stg.src",{date:S.read_on}))} <a class="out" href="https://procyon.sh/2026/where-the-capability-lives/" rel="noopener">procyon.sh</a> · <a class="out" href="https://github.com/RedTeamRaccoon/ai-pentest-framework-indicators" rel="noopener">ai-pentest-framework-indicators</a> · <code>${esc(S.indicator_pack)}</code></p>`;
+}
 const oiEv=e=>e==="confirmed"?`<span class="tcb ev-observed">${esc(t("oi.ev.confirmed"))}</span>`:esc(t("oi.ev."+(e||"none")));
 function oiCell(rows,lens,head){
   const on=OI.lens===lens;
@@ -32,6 +43,7 @@ function renderOsintia(){
     <h3>${esc(t("oi.beh"))}</h3><p class="note">${esc(t("oi.beh.note"))}</p>
     <div class="table-wrap"><table class="tbl"><thead><tr>${["oi.beh.c.what","oi.beh.c.agent","oi.beh.c.scanner","oi.beh.c.attacker"].map(k=>`<th scope="col">${esc(t(k))}</th>`).join("")}</tr></thead>
     <tbody>${D.behaviour.map(b=>`<tr><td>${esc(t("oi.beh."+b.key))}</td><td><b>${esc(oiYN(b.agent))}</b></td><td>${esc(oiYN(b.scanner))}</td><td>${esc(oiYN(b.attacker)||"–")}</td></tr>`).join("")}</tbody></table></div>
+    ${oiStages(D.stages)}
     <h3>${esc(t("oi.table"))} <span class="id">${nf(rows.length)}</span>${OI.lens?` <button type="button" class="chip on" data-oilens="">${esc(t("oi.lens."+OI.lens))} ×</button>`:""}</h3>
     <p class="note">${esc(t("oi.table.note",{audited:nf(c.audited),incat:nf(c.audited_in_catalogue),outcat:nf(c.audited_not_in_catalogue),extra:nf(c.not_audited)}))} ${esc(t("oi.names",{n:nf(c.audited_named_differently)}))}</p>
     ${rows.length?`<div class="table-wrap"><table class="tbl"><thead><tr>${["oi.c.name","oi.c.rec","oi.c.misuse","oi.c.hosts","oi.c.att","oi.c.val","oi.c.lens"].map(k=>`<th scope="col">${esc(t(k))}</th>`).join("")}</tr></thead>

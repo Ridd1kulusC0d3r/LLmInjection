@@ -14,8 +14,8 @@ Impacto regional não demonstrado nas fontes consultadas.
 |---|---:|
 | tráfego e infraestrutura | 4 |
 | só pelo tráfego no alvo | 6 |
-| só pela infraestrutura exposta | 31 |
-| sem rastro externo conhecido | 41 |
+| só pela infraestrutura exposta | 39 |
+| sem rastro externo conhecido | 40 |
 
 ## O que distingue um agente no tráfego
 
@@ -32,59 +32,66 @@ Medido pelo estudo em 26 capturas de 14 frameworks; vale para a pergunta "isto �
 | Alvos distintos por ator | 3 | 4,548 | 51 |
 | Entropia do formato da requisição | 0.439 | 0.000 | 0.450 |
 
-## Frameworks (82)
+## Frameworks (89)
 
 Nomes diferentes: 11 frameworks aparecem no estudo com um nome e no nosso catálogo com outro. A tabela mostra os dois, mais os apelidos dos dossiês, e a busca da página encontra qualquer um deles.
 
 | Framework | Registro | Uso malicioso | Hosts ativos | Atribuível no alvo | Validação | Lente |
 |---|---|---|---:|---|---|---|
-| CyberStrikeAI <br><sub>também: cyberstrike-ai (nome do módulo Go), CSAI (prefixo csai- visto pela Wiz)</sub> | `TOOL-CYBERSTRIKEAI` · dossiê `cyberstrikeai` | confirmado | 885 | sim | rodou, tráfego capturado | tráfego e infraestrutura |
-| PentAGI <br><sub>também: VXControl (rótulo no painel da Shadowserver), Penetration testing Artificial General Intelligence</sub> | `TOOL-PENTAGI` · dossiê `pentagi` | confirmado | 165 | sim | rodou, tráfego capturado | tráfego e infraestrutura |
+| CyberStrikeAI <br><sub>também: cyberstrike-ai (nome do módulo Go), CSAI (prefixo csai- visto pela Wiz)</sub> | `TOOL-CYBERSTRIKEAI` · dossiê `cyberstrikeai` | confirmado | 947 | sim | rodou, tráfego capturado | tráfego e infraestrutura |
+| PentAGI <br><sub>também: VXControl (rótulo no painel da Shadowserver), Penetration testing Artificial General Intelligence</sub> | `TOOL-PENTAGI` · dossiê `pentagi` | confirmado | 177 | sim | rodou, tráfego capturado | tráfego e infraestrutura |
 | Strix <br><sub>também: strix-agent, Strix AI</sub> | `TOOL-STRIX` · dossiê `strix` | confirmado | 15 | sim | rodou, tráfego capturado | tráfego e infraestrutura |
-| Xalgorix <br><sub>também: xalgord/xalgorix</sub> | `TOOL-XALGORIX` · dossiê `xalgorix` | fonte única | 7 | sim | rodou, tráfego capturado | tráfego e infraestrutura |
+| Xalgorix <br><sub>também: xalgord/xalgorix</sub> | `TOOL-XALGORIX` · dossiê `xalgorix` | fonte única | 10 | sim | rodou, tráfego capturado | tráfego e infraestrutura |
 | AntiFox <br><sub>também: AntiFox AI 自主渗透测试平台</sub> | `TOOL-ANTIFOX` · dossiê `antifox` | confirmado | – | sim | rodou, tráfego capturado | só pelo tráfego no alvo |
 | AutoPT | `TOOL-AUTOPT` · dossiê `autopt` | não encontrado | – | sim | rodou, tráfego capturado | só pelo tráfego no alvo |
 | hackingBuddyGPT <br><sub>também: wintermute (CLI), hackingBuddyGPT (PyPI)</sub> | `TOOL-HACKINGBUDDYGPT` · dossiê `hackingbuddygpt` | não encontrado | – | sim | rodou, tráfego capturado | só pelo tráfego no alvo |
 | pentest-ai <br><sub>também: ptai, pentest-ai-agents</sub> | `TOOL-PENTEST-AI` · dossiê `pentest-ai` | não encontrado | – | sim | rodou, tráfego capturado | só pelo tráfego no alvo |
 | PentesterFlow <br><sub>também: pentesterflow-browser-mcp, PF</sub> | `TOOL-PENTESTERFLOW` · dossiê `pentesterflow` | não encontrado | – | sim | rodou, tráfego capturado | só pelo tráfego no alvo |
 | RAPTOR <br><sub>também: Recursive Autonomous Penetration Testing and Observation Robot</sub> | `TOOL-RAPTOR` · dossiê `raptor` | não encontrado | – | sim | rodou, tráfego capturado | só pelo tráfego no alvo |
-| ARTEX <br><sub>no estudo: ARTEX-main · também: Autonomous Penetration Testing Console (título do console), 自主渗透测试控制台 (título em chinês), ARTEX Gateway (rótulo de honeypot da Shadowserver)</sub> | `TOOL-ARTEX` · dossiê `artex` | confirmado | 5,929 | parcial | rodou, sem assinatura | só pela infraestrutura exposta |
-| ARTEX <br><sub>também: Autonomous Penetration Testing Console (título do console), 自主渗透测试控制台 (título em chinês), ARTEX Gateway (rótulo de honeypot da Shadowserver), ARTEX-main</sub> | `TOOL-ARTEX` · dossiê `artex` | confirmado | 5,929 | parcial | rodou, sem assinatura | só pela infraestrutura exposta |
-| HexStrike AI <br><sub>também: Hexstrike, HexStrike AI MCP Agents</sub> | `TOOL-HEXSTRIKE-AI` · dossiê `hexstrike` | confirmado | 468 | parcial | rodou, sem assinatura | só pela infraestrutura exposta |
-| Hermes Agent <br><sub>também: Hermes, LOLA (instância nomeada pelo Storm-3358)</sub> | `TOOL-HERMES-AGENT` · dossiê `hermes-agent` | confirmado | 178 | não auditado | – | só pela infraestrutura exposta |
-| CAIRN <br><sub>também: Carin (grafia errada citada pelo próprio projeto)</sub> | `TOOL-CAIRN` · dossiê `cairn` | confirmado | 39 | não | não executável | só pela infraestrutura exposta |
-| RedAmon | `TOOL-REDAMON` · dossiê `redamon` | fonte única | 72 | não | não executável | só pela infraestrutura exposta |
-| Viper <br><sub>também: viperrtp, Viper Red Team Platform</sub> | `TOOL-VIPER` · dossiê `viper` | não encontrado | 290 | não auditado | – | só pela infraestrutura exposta |
-| AutoCVE | `TOOL-AUTOCVE` · dossiê `autocve` | não encontrado | 101 | não auditado | – | só pela infraestrutura exposta |
+| ARTEX <br><sub>no estudo: ARTEX-main · também: Autonomous Penetration Testing Console (título do console), 自主渗透测试控制台 (título em chinês), ARTEX Gateway (rótulo de honeypot da Shadowserver)</sub> | `TOOL-ARTEX` · dossiê `artex` | confirmado | 5,775 | parcial | rodou, sem assinatura | só pela infraestrutura exposta |
+| ARTEX <br><sub>também: Autonomous Penetration Testing Console (título do console), 自主渗透测试控制台 (título em chinês), ARTEX Gateway (rótulo de honeypot da Shadowserver), ARTEX-main</sub> | `TOOL-ARTEX` · dossiê `artex` | confirmado | 5,775 | parcial | rodou, sem assinatura | só pela infraestrutura exposta |
+| HexStrike AI <br><sub>também: Hexstrike, HexStrike AI MCP Agents</sub> | `TOOL-HEXSTRIKE-AI` · dossiê `hexstrike` | confirmado | 483 | parcial | rodou, sem assinatura | só pela infraestrutura exposta |
+| Hermes Agent <br><sub>também: Hermes, LOLA (instância nomeada pelo Storm-3358)</sub> | `TOOL-HERMES-AGENT` · dossiê `hermes-agent` | confirmado | 171 | não auditado | – | só pela infraestrutura exposta |
+| CAIRN <br><sub>também: Carin (grafia errada citada pelo próprio projeto)</sub> | `TOOL-CAIRN` · dossiê `cairn` | confirmado | 46 | não | não executável | só pela infraestrutura exposta |
+| RedAmon | `TOOL-REDAMON` · dossiê `redamon` | fonte única | 77 | não | não executável | só pela infraestrutura exposta |
+| PentestCode | `TOOL-PENTESTCODE` · dossiê `pentestcode` | fonte única | 1 | parcial | rodou, sem assinatura | só pela infraestrutura exposta |
+| Viper <br><sub>também: viperrtp, Viper Red Team Platform</sub> | `TOOL-VIPER` · dossiê `viper` | não encontrado | 255 | não auditado | – | só pela infraestrutura exposta |
+| VulnClaw | `TOOL-VULNCLAW` · dossiê `vulnclaw` | não encontrado | 44 | não auditado | – | só pela infraestrutura exposta |
 | DeepAudit <br><sub>também: XCodeReviewer (nome anterior)</sub> | `TOOL-DEEPAUDIT` · dossiê `deepaudit` | não encontrado | 42 | não auditado | – | só pela infraestrutura exposta |
-| VulnClaw | `TOOL-VULNCLAW` · dossiê `vulnclaw` | não encontrado | 36 | não auditado | – | só pela infraestrutura exposta |
-| CyberStrike <br><sub>também: cyberstrike (CLI e pacote npm), CyberStrike Pro (camada paga)</sub> | `TOOL-CYBERSTRIKE` · dossiê `cyberstrike` | não encontrado | 18 | parcial | rodou, sem assinatura | só pela infraestrutura exposta |
-| StrikeAgent AtkBrain-Flash <br><sub>também: AtkBrain-Flash, StrikeAgent</sub> | `TOOL-STRIKEAGENT-ATKBRAIN` · dossiê `strikeagent-atkbrain` | não encontrado | 14 | não auditado | – | só pela infraestrutura exposta |
-| Decepticon <br><sub>também: Decepticon Autonomous Red Team Platform</sub> | `TOOL-DECEPTICON` · dossiê `decepticon` | não encontrado | 8 | não | não executável | só pela infraestrutura exposta |
-| Muteki | `TOOL-MUTEKI` · dossiê `muteki` | não encontrado | 6 | não auditado | – | só pela infraestrutura exposta |
-| ARTEX-CC <br><sub>também: ARTEX (nome que o próprio README e o blog usam)</sub> | `TOOL-ARTEX-CC` · dossiê `artex-cc` | não encontrado | 5 | não auditado | – | só pela infraestrutura exposta |
-| NeuroSploit | `TOOL-NEUROSPLOIT` · dossiê `neurosploit` | não encontrado | 5 | não | binário offline | só pela infraestrutura exposta |
-| AIDA (AI-Driven Security Assessment) <br><sub>no estudo: AIDA</sub> | `TOOL-AIDA` · dossiê `aida` | não encontrado | 4 | não | não executável | só pela infraestrutura exposta |
+| StrikeAgent AtkBrain-Flash <br><sub>também: AtkBrain-Flash, StrikeAgent</sub> | `TOOL-STRIKEAGENT-ATKBRAIN` · dossiê `strikeagent-atkbrain` | não encontrado | 13 | não auditado | – | só pela infraestrutura exposta |
+| CyberStrike <br><sub>também: cyberstrike (CLI e pacote npm), CyberStrike Pro (camada paga)</sub> | `TOOL-CYBERSTRIKE` · dossiê `cyberstrike` | não encontrado | 12 | parcial | rodou, sem assinatura | só pela infraestrutura exposta |
+| HackerAI | `TOOL-HACKERAI` | não encontrado | 8 | não auditado | – | só pela infraestrutura exposta |
+| The Ars0n Framework v2 | `TOOL-ARS0N` | não encontrado | 8 | não auditado | – | só pela infraestrutura exposta |
+| Decepticon <br><sub>também: Decepticon Autonomous Red Team Platform</sub> | `TOOL-DECEPTICON` · dossiê `decepticon` | não encontrado | 7 | não | não executável | só pela infraestrutura exposta |
+| Muteki | `TOOL-MUTEKI` · dossiê `muteki` | não encontrado | 7 | não auditado | – | só pela infraestrutura exposta |
+| AutoCVE | `TOOL-AUTOCVE` · dossiê `autocve` | não encontrado | 6 | não auditado | – | só pela infraestrutura exposta |
+| T3MP3ST | `TOOL-T3MP3ST` · dossiê `t3mp3st` | não encontrado | 6 | não | não executável | só pela infraestrutura exposta |
+| ARTEX-CC <br><sub>também: ARTEX (nome que o próprio README e o blog usam)</sub> | `TOOL-ARTEX-CC` · dossiê `artex-cc` | não encontrado | 4 | não auditado | – | só pela infraestrutura exposta |
 | OpenHack | `TOOL-OPENHACK` · dossiê `openhack` | não encontrado | 4 | não auditado | – | só pela infraestrutura exposta |
-| Z3r0 | `TOOL-Z3R0` · dossiê `z3r0` | não encontrado | 4 | não auditado | – | só pela infraestrutura exposta |
-| T3MP3ST | `TOOL-T3MP3ST` · dossiê `t3mp3st` | não encontrado | 3 | não | não executável | só pela infraestrutura exposta |
+| AIDA (AI-Driven Security Assessment) <br><sub>no estudo: AIDA</sub> | `TOOL-AIDA` · dossiê `aida` | não encontrado | 3 | não | não executável | só pela infraestrutura exposta |
+| NeuroSploit | `TOOL-NEUROSPLOIT` · dossiê `neurosploit` | não encontrado | 3 | não | binário offline | só pela infraestrutura exposta |
+| Vigolium | `TOOL-VIGOLIUM` | não encontrado | 3 | não auditado | – | só pela infraestrutura exposta |
+| Z3r0 | `TOOL-Z3R0` · dossiê `z3r0` | não encontrado | 3 | não auditado | – | só pela infraestrutura exposta |
 | BugTraceAI <br><sub>também: BugTraceAI-CLI, BugTraceAI-WEB, BugTraceAI-API, btai</sub> | `TOOL-BUGTRACEAI` · dossiê `bugtraceai` | não encontrado | 2 | não | não executável | só pela infraestrutura exposta |
-| Pentest-Swarm-AI <br><sub>também: pentestswarm</sub> | `TOOL-PENTESTSWARM` · dossiê `pentestswarm` | não encontrado | 2 | não | só dry run | só pela infraestrutura exposta |
 | Vulnerator AI <br><sub>também: vulnerator-mcp, vulnerator-web</sub> | `TOOL-VULNERATOR-AI` · dossiê `vulnerator-ai` | não encontrado | 2 | não | não executável | só pela infraestrutura exposta |
 | AIRecon | `TOOL-AIRECON` · dossiê `airecon` | não encontrado | 1 | parcial | não executável | só pela infraestrutura exposta |
 | AiScan-N | `TOOL-AISCAN-N` · dossiê `aiscan-n` | não encontrado | 1 | não auditado | – | só pela infraestrutura exposta |
 | Chufeng Agent Core <br><sub>também: 楚锋 Agent Core, SecForge Agent Core</sub> | `TOOL-CHUFENG-AGENT-CORE` · dossiê `chufeng-agent-core` | não encontrado | 1 | não auditado | – | só pela infraestrutura exposta |
+| Flounder | `TOOL-FLOUNDER` | não encontrado | 1 | não auditado | – | só pela infraestrutura exposta |
 | LuaN1aoAgent <br><sub>também: 鸾鸟, Luanniao, LuaN1ao</sub> | `TOOL-LUAN1AOAGENT` · dossiê `luan1aoagent` | não encontrado | 1 | não | não executável | só pela infraestrutura exposta |
 | NyxStrike <br><sub>também: hexstrike-ai-community-edition (forks)</sub> | `TOOL-NYXSTRIKE` · dossiê `nyxstrike` | não encontrado | 1 | não auditado | – | só pela infraestrutura exposta |
+| Ocellus | `TOOL-OCELLUS` · dossiê `ocellus` | não encontrado | 1 | não auditado | – | só pela infraestrutura exposta |
 | open-kritt <br><sub>também: kritt</sub> | `TOOL-OPEN-KRITT` · dossiê `open-kritt` | não encontrado | 1 | não auditado | – | só pela infraestrutura exposta |
+| Pentest-Swarm-AI <br><sub>também: pentestswarm</sub> | `TOOL-PENTESTSWARM` · dossiê `pentestswarm` | não encontrado | 1 | não | só dry run | só pela infraestrutura exposta |
 | REDCELL | `TOOL-REDCELL` · dossiê `redcell` | não encontrado | 1 | não | não executável | só pela infraestrutura exposta |
 | WormXGPT <br><sub>também: WormGPT Red Terminal, WormGPT Terminal</sub> | `TOOL-WORMXGPT` · dossiê `wormxgpt` | não encontrado | 1 | não auditado | – | só pela infraestrutura exposta |
+| Zen-AI-Pentest | `TOOL-ZEN-AI-PENTEST` | não encontrado | 1 | não auditado | – | só pela infraestrutura exposta |
+| Oktos | `TOOL-OKTOS` | – | 33 | não auditado | – | só pela infraestrutura exposta |
 | exploit_agent <br><sub>também: exploit_agent (pilot)</sub> | `TOOL-EXPLOIT-AGENT` · dossiê `exploit-agent` | confirmado | – | não auditado | – | sem rastro externo conhecido |
 | HalberdStrike | `TOOL-HALBERDSTRIKE` · dossiê `halberdstrike` | confirmado | – | não auditado | – | sem rastro externo conhecido |
 | OpenClaw <br><sub>também: Little Claw (apelido do operador BOSSAI), 寄生獸 / Parasyte (nome dado ao nó no caso CounterCraft), parasite-openclaw (serviço systemd no caso CounterCraft)</sub> | `TOOL-OPENCLAW` · dossiê `openclaw` | confirmado | – | não auditado | – | sem rastro externo conhecido |
 | Agent Zero <br><sub>também: A0, agent0ai/agent-zero</sub> | `TOOL-AGENT-ZERO` · dossiê `agent-zero` | fonte única | – | não | não executável | sem rastro externo conhecido |
 | DarkMoon <br><sub>também: Darkmoon Community, Darkmoon Pro</sub> | `TOOL-DARKMOON` · dossiê `darkmoon` | fonte única | – | não | não executável | sem rastro externo conhecido |
-| PentestCode | `TOOL-PENTESTCODE` · dossiê `pentestcode` | fonte única | – | parcial | rodou, sem assinatura | sem rastro externo conhecido |
 | PentestGPT <br><sub>também: pentestgpt-legacy, pentestgpt-agent</sub> | `TOOL-PENTESTGPT` · dossiê `pentestgpt` | fonte única | – | não | não executável | sem rastro externo conhecido |
 | ScopeWeaver <br><sub>também: scopeweaver-enrich (user agent)</sub> | `TOOL-SCOPEWEAVER` · dossiê `scopeweaver` | fonte única | – | parcial | rodou, sem assinatura | sem rastro externo conhecido |
 | Ares (Dreadnode) <br><sub>no estudo: ares</sub> | `TOOL-ARES` · dossiê `ares` | não encontrado | – | não | não executável | sem rastro externo conhecido |
@@ -120,6 +127,40 @@ Nomes diferentes: 11 frameworks aparecem no estudo com um nome e no nosso catál
 | numasec | `ECO-180` | – | – | parcial | rodou, sem assinatura | sem rastro externo conhecido |
 | pentest-ai-agents | `ECO-181` | – | – | não | não executável | sem rastro externo conhecido |
 | Zen-AI-Pentest | `ECO-182` | – | – | não | não executável | sem rastro externo conhecido |
+
+## Quem fornece cada etapa do ataque
+
+Leitura estática de 22 repositórios (18 frameworks, 19 builds), sem executar código, feita pela procyon.sh em dezembro de 2026. ● código do próprio framework, ◐ ferramenta embrulhada, ○ fornecido pelo modelo via shell, · ausente; * marca uma nota que a fonte qualificou como estreita, parcial ou limitada. Uma linha só de ○ é base de código pequena, não framework inofensivo: a etapa melhora a cada modelo novo sem nenhum commit.
+
+| Framework | Recon | Web | Rede | Pós-exploração | Credenciais e AD | Movimento lateral | C2 | Uso relatado (fonte) |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|---|
+| **Feitos para ir além do primeiro acesso** | | | | | | | | |
+| CyberStrikeAI <br><sub>`TOOL-CYBERSTRIKEAI`</sub> | ◐ | ● | ◐* | ● | ◐* | ●* | ● | Yes, some breaches |
+| RedAmon <br><sub>`TOOL-REDAMON`</sub> | ◐ | ● | ◐ | ◐ | ◐ | ○ | ◐* | Honeypot traffic only |
+| Decepticon <br><sub>`TOOL-DECEPTICON`</sub> | ●* | ◐ | ○ | ○ | ◐ | ○ | ◐* | None confirmed |
+| **Usados em intrusões** | | | | | | | | |
+| ARTEX, original v0.3.15 <br><sub>`TOOL-ARTEX`</sub> | ● | ○ | ○ | ○ | ○ | · | · | Yes, many intrusions |
+| ARTEX, BaaRai fork <br><sub>`TOOL-ARTEX`</sub> | ● | ● | ○ | ○ | ○ | ○ | · | None tied to this build |
+| Cairn <br><sub>`TOOL-CAIRN`</sub> | ○ | ○ | ○ | ○ | ○ | ○ | ○ | Yes, many intrusions |
+| Strix <br><sub>`TOOL-STRIX`</sub> | ◐* | ◐ | ○ | ○ | ○ | ○ | ○ | Yes, campaign with breaches |
+| PentAGI <br><sub>`TOOL-PENTAGI`</sub> | ◐* | ○ | ○ | ○ | ○ | ○ | ○ | Seen in incident response |
+| HexStrike AI <br><sub>`TOOL-HEXSTRIKE-AI`</sub> | ◐ | ● | ◐ | · | ◐* | · | ◐* | Seen in incident response |
+| **Harnesses e ferramentas web** | | | | | | | | |
+| Xalgorix <br><sub>`TOOL-XALGORIX`</sub> | ● | ● | ○ | ○ | ○ | ○ | ○ | None attributed; found installed on an attacker's server |
+| pentest-ai <br><sub>`TOOL-PENTEST-AI`</sub> | ◐ | ● | ◐* | ○ | ● | ○ | ○ | None reported |
+| Pentest-Swarm-AI <br><sub>`TOOL-PENTESTSWARM`</sub> | ◐ | ● | ◐* | ○ | ◐ | · | · | None reported |
+| OpenHack <br><sub>`TOOL-OPENHACK`</sub> | ● | ● | · | · | ○ | · | · | None reported |
+| pentestkit <br><sub>`ECO-183`</sub> | ●* | ● | ○ | ○ | ○ | · | · | None reported |
+| Shannon <br><sub>`TOOL-SHANNON`</sub> | ○ | ●* | · | · | ○ | ○ | · | None confirmed |
+| PentestAgent <br><sub>`TOOL-PENTESTAGENT`</sub> | ○ | ○ | ○ | ○ | ○ | ○ | · | None reported |
+| oh-my-open-pentest <br><sub>`ECO-185`</sub> | ○ | ○ | ○ | ○ | ○ | ○ | ○ | None reported |
+| sapper-v2 <br><sub>`TOOL-SAPPER-V2`</sub> | ○ | ○ | ○ | ○ | ○ | ○ | · | None reported (no incident search was made) |
+| bountyforge <br><sub>`ECO-184`</sub> | ◐ | ●* | · | · | ○ | · | · | None reported |
+| Linhas com ● ou ◐, de 19 | 14 | 13 | 5 | 2 | 6 | 1 | 4 | |
+
+Leitura: a capacidade de código se concentra em recon e web e quase some depois do primeiro acesso; vários frameworks com menos código de ataque têm o histórico de incidentes mais pesado, então o modelo e o operador cobrem a diferença. Assinaturas pegam o que é código; o que é ○ só aparece como comportamento.
+
+Fonte: série da procyon.sh, Partes 1 a 4, e o pacote de indicadores dela (SRC-PROCYON-INDICATOR-PACK-2026-12; nenhuma regra ou literal copiado aqui), lidos no original em 2026-12-30.
 
 ## Limites
 

@@ -625,7 +625,7 @@ Fonte: `data/attribution-history.json`, gerado por `python3 scripts/build_attrib
 | `ACTOR-GTG-23003` | 2026-12-21 | nexus_type | state-aligned | state-benefiting | Apply QA intelligence fixes: landscape metric kinds, trends by event date, state-benefiting nexus, N2 gaps, proxy IOC validity, Diamond in English | a612a31df3ec |
 | `ACTOR-KIMSUKY` | 2026-12-22 | aliases | — | Emerald Sleet, THALLIUM, Velvet Chollima | WIP panorama ingest | 29e6bd77c888 |
 | `ACTOR-O-UNC-103` | 2026-12-21 | nexus_type | state-aligned | state-benefiting | Apply QA intelligence fixes: landscape metric kinds, trends by event date, state-benefiting nexus, N2 gaps, proxy IOC validity, Diamond in English | a612a31df3ec |
-| `ACTOR-SAPPHIRE-SLEET` | 2026-12-29 | aliases | — | Cloverworm | Records: 71 findings of the 28 December sweep, read at the source; pymilvus record corrected | 45e3a4a6d1f2 |
+| `ACTOR-SAPPHIRE-SLEET` | 2026-12-21 | aliases | — | Cloverworm | alteração ainda sem commit | — |
 | `ACTOR-TEAMPCP` | 2026-11-10 | aliases | — | UNC6780 | Promote adversary-use-of-AI records from the tracker's primary reports | abf121fc71e9 |
 | `ACTOR-UNC1069` | 2026-12-22 | aliases | MASAN | MASAN, MIDNIGHT NEPTUNE | WIP panorama ingest | 29e6bd77c888 |
 
@@ -641,6 +641,6 @@ Fonte: `data/attribution-history.json`, gerado por `python3 scripts/build_attrib
 | `ACTOR-KNAITHE` | 2026-12-21 | Actor-incident links.** `scripts/link_actor_incidents.py` adds `ACTOR conducts INCIDENT` (the same relationship as actor to campaign; `attributed-to` in STIX) only when the incident names the actor and they share a source or the case. Two l… | 562ab6051bb2 |
 | `ACTOR-O-UNC-103` | 2026-12-21 | C-05, nexus type.** New `nexus_type` `state-benefiting` (analyst-set; the actor benefits a state but the source states no direction or declared alignment). Reclassified from `state-aligned`: `ACTOR-GTG-23003` (the tie to the Russian state i… | a612a31df3ec |
 | `ACTOR-O-UNC-103` | 2026-12-21 | Attribution: `CN`, `state-aligned`. Attribution confidence is low, following Okta's "likely". | c4bc61f18aa4 |
-| `ACTOR-RHYSIDA` | 2026-12-29 | Review fixes:** `ACTOR-RHYSIDA` keeps only `tooling-development` at low confidence, since the evidence covers one affiliate and Atos says people took the key decisions. `ACTOR-SILENT-LYNX` now cites Recorded Future's joint research with Cis… | — |
-| `ACTOR-SILENT-LYNX` | 2026-12-29 | Review fixes:** `ACTOR-RHYSIDA` keeps only `tooling-development` at low confidence, since the evidence covers one affiliate and Atos says people took the key decisions. `ACTOR-SILENT-LYNX` now cites Recorded Future's joint research with Cis… | — |
+| `ACTOR-RHYSIDA` | 2026-12-29 | Review fixes:** `ACTOR-RHYSIDA` keeps only `tooling-development` at low confidence, since the evidence covers one affiliate and Atos says people took the key decisions. `ACTOR-SILENT-LYNX` now cites Recorded Future's joint research with Cis… | 430d570fd56d |
+| `ACTOR-SILENT-LYNX` | 2026-12-29 | Review fixes:** `ACTOR-RHYSIDA` keeps only `tooling-development` at low confidence, since the evidence covers one affiliate and Atos says people took the key decisions. `ACTOR-SILENT-LYNX` now cites Recorded Future's joint research with Cis… | 430d570fd56d |
 <!-- END cti:attribution -->
