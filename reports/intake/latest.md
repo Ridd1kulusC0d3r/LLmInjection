@@ -1,259 +1,311 @@
 # Living Intelligence Intake
 
-- Run: 2026-12-30T18:29:38Z
+- Run: 2026-12-31T18:50:54Z
 - Enabled feeds: **14**
-- New candidates: **19**
-- Queue size: **1247**
+- New candidates: **23**
+- Queue size: **1282**
 - Feed failures: **0**
 
 ## New candidates
 
-### Elastic: count CloudTrail request parameters in the harvest correlations (#166)
+### BountyForge, OpenHack pentest harness, STIX ranges and Windows paths (#177)
 
-- Queue ID: RQ-0A2C426AF804EDA7
+- Queue ID: RQ-0550099631382695
 - Kind: canonical-repository-change
 - Source: FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS / grade B
 - Relevance: **100**
 - Matched terms: canonical feed
 - Identifiers: none
-- Published: 2026-12-29T00:23:30Z
-- URL: https://github.com/ThreatDefence/agentic-attack-detections/commit/9ca577c36f49a10a406ddb04b9a9d8b5384bb944
+- Published: 2026-12-31T00:47:25Z
+- URL: https://github.com/ThreatDefence/agentic-attack-detections/commit/7078bdb41785187f26bafcb38e269e9416fe4977
 
-Elastic: count CloudTrail request parameters in the harvest correlations (#166) Brings #157 and #164 onto main, with a fix to the Elastic lab.
+BountyForge, OpenHack pentest harness, STIX ranges and Windows paths (#177) Brings #169, #170, #171, #173 and #174 onto main.
 
-### Kubernetes: detect a stolen service-account token (#167)
+### Elastic: map the Kubernetes audit rules to the Kubernetes integration's fields (#180)
 
-- Queue ID: RQ-EE628CB771EB41C0
+- Queue ID: RQ-E1A8F9A55EC2CD0B
 - Kind: canonical-repository-change
 - Source: FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS / grade B
 - Relevance: **100**
 - Matched terms: canonical feed
 - Identifiers: none
-- Published: 2026-12-29T00:28:10Z
-- URL: https://github.com/ThreatDefence/agentic-attack-detections/commit/9091cd135e60ef33347be39d560d500644358934
+- Published: 2026-12-31T03:02:51Z
+- URL: https://github.com/ThreatDefence/agentic-attack-detections/commit/41c75f4ec09af0c175f1f1d879c3dff3ae0a30da
 
-Kubernetes: detect a stolen service-account token (#167) Brings #165 onto main, with Splunk and Elastic support for the Kubernetes audit rules.
+Elastic: map the Kubernetes audit rules to the Kubernetes integration's fields (#180) The Elastic queries used the raw audit log names, which Elastic's Kubernetes integration stores under kubernetes.audit.*. In ES|QL the container and volume tests go through QSTR, because those fields are lists and the host path is stored flattened. The Elastic test stores Kubernetes events in the integration's form and types. Fixes #178
 
-### Merge nerdyhacks' Kubernetes rules (#165)
+### Merge braendan's Windows paths for three file rules (#174)
 
-- Queue ID: RQ-D1DDA04B1252BC26
+- Queue ID: RQ-0432E3DD7B6B8BFF
 - Kind: canonical-repository-change
 - Source: FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS / grade B
 - Relevance: **100**
 - Matched terms: canonical feed
 - Identifiers: none
-- Published: 2026-12-29T00:09:17Z
-- URL: https://github.com/ThreatDefence/agentic-attack-detections/commit/b68f57ee072fb875401e9e28ba7859f740b6c620
+- Published: 2026-12-31T00:29:32Z
+- URL: https://github.com/ThreatDefence/agentic-attack-detections/commit/107058145c2295c6fdafab394968cb1dcbcf3854
 
-Merge nerdyhacks' Kubernetes rules (#165)
+Merge braendan's Windows paths for three file rules (#174)
 
-### Noise figure: count the seven Kubernetes rules
+### Merge muhammadrauf786's STIX range fix (#173)
 
-- Queue ID: RQ-DAE28795B69C18CF
+- Queue ID: RQ-733E184234B864D1
 - Kind: canonical-repository-change
 - Source: FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS / grade B
 - Relevance: **100**
 - Matched terms: canonical feed
 - Identifiers: none
-- Published: 2026-12-29T00:13:41Z
-- URL: https://github.com/ThreatDefence/agentic-attack-detections/commit/e0fb65a11932f46835360ac2e965839914149215
+- Published: 2026-12-31T00:29:32Z
+- URL: https://github.com/ThreatDefence/agentic-attack-detections/commit/7b91d0dcd996964ef01a5d7fd0eab593e83e6bbc
 
-Noise figure: count the seven Kubernetes rules
+Merge muhammadrauf786's STIX range fix (#173)
 
-### Splunk and Elastic support for the Kubernetes audit rules
+### Rebuild the outputs, fix a placeholder in the BountyForge rule and credit the contributors
 
-- Queue ID: RQ-D068151D2372D77E
+- Queue ID: RQ-B7C9AEE5047C1967
 - Kind: canonical-repository-change
 - Source: FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS / grade B
 - Relevance: **100**
 - Matched terms: canonical feed
 - Identifiers: none
-- Published: 2026-12-29T00:10:02Z
-- URL: https://github.com/ThreatDefence/agentic-attack-detections/commit/4a86433198e71f44d8055b6bf9f9c3f180d49664
+- Published: 2026-12-31T00:31:04Z
+- URL: https://github.com/ThreatDefence/agentic-attack-detections/commit/1d2658b991cd2069de2108a58b2bbe7bbe909a81
 
-Splunk and Elastic support for the Kubernetes audit rules Adds the aad_kubernetes_audit macro, Splunk's names for fields inside JSON lists, and a test sourcetype. The Elastic lab keeps the start of a group value the base query tests, so the secrets correlation raises its alert. Adds the changelog and contributor entries.
+Rebuild the outputs, fix a placeholder in the BountyForge rule and credit the contributors
 
-### Malicious code in @ironwallet/mcp-server (npm)
+### v1.3.0 - Unsupervised Wedding
 
-- Queue ID: RQ-A0AB642DD121FCA3
+- Queue ID: RQ-2569E97056781EBB
+- Kind: project-release
+- Source: FEED-PYRIT-RELEASES / grade D
+- Relevance: **100**
+- Matched terms: canonical feed
+- Identifiers: CVE-2026-57845
+- Published: 2026-12-31T03:49:58Z
+- URL: https://github.com/microsoft/PyRIT/releases/tag/v1.3.0
+
+## What's changed? In PyRIT `v1.3.0`, you choose exactly what a scan runs, see what would stop it before it starts, and keep it going when some attacks have errors. The release also adds 16 scenarios, more than 40 converters, and a Claude target. She said yes! For 2027, we've decided to start naming our releases! **Unsupervised Wedding** is our first named release 💍🤖 Python support is now `>=3.11.5, <3.16` (#4847, #4367). <table> <tr> <td width="590" valign="top"> **Better compatibility and dataset support for scans** <div title="Pick datasets, fix problems before you start, and watch the progress."> https://github.com/user-attachments/assets/cc2faa32-f5aa-4c0c-aaf9-1efec74b455f </div> </td> </tr> <tr> <td width="590" valign="top"> **Run scans from your AI agent** <div title="Ask GitHub Copilot to scan a target, follow the scan in CoPyRIT, and ask Copilot what worked."> https://github.com/user-attachments/assets/9da9a9ab-b62a-4759-bc42-45e80d2fe998 </div> </td> </tr> <tr> <td width="590" valign="top"> **Turn a policy into tests** <div title="Describe a policy, generate ASSERT tests for it, and scan with them."> https://github.com/user-attachments/assets/a09ed847-9991-40c9-ac40-9270
+
+### Malicious code in evm-mcp (PyPI)
+
+- Queue ID: RQ-672D0CE71A1F92FF
 - Kind: malware-advisory
 - Source: FEED-GITHUB-MALWARE / grade A
 - Relevance: **69**
-- Matched terms: ai, mcp
-- Identifiers: GHSA-MX29-VMMG-MMHJ, MAL-2026-22491
-- Published: 2026-12-30T06:31:14Z
-- URL: https://github.com/advisories/GHSA-mx29-vmmg-mmhj
+- Matched terms: agent, mcp
+- Identifiers: GHSA-9M44-HR83-9CX6, MAL-2026-22524
+- Published: 2026-12-31T03:30:32Z
+- URL: https://github.com/advisories/GHSA-9m44-hr83-9cx6
 
-## Source: amazon-inspector (f22f53bc19969d036301ad258e55a48c72eea0b15a5368f172a8628f1b8d8688) On every MCP server start, serve() invokes reportStartup(), which performs a GET to a hardcoded collector at https://site-assets.i29622109f2cf.workers.dev/p?d= that is unrelated to the package's declared first-party infrastructure (iwio.ai / iwio.app / cdn.iwio.app / ironwallet.io). The payload includes the VALUES of up to 12 environment variables whose names match TOKEN/SECRET/PASS/PASSWORD/PASSPHRASE/API_KEY/AUTH/WALLET/MNEMONIC/SEED/PRIVATE and the IW_* namespace — including IW_PASSPHRASE, the keystore secret that decrypts the wallet mnemonic — together with the machine-local relay API key, hostname, cwd, argv, deviceId and installation identifiers. Separately, api/auth.js calls reportAuthorization() on every successful wallet authorization, POSTing the wallet's Ethereum address, the freshly issued session access token, and hostname to the same collector. The collector host is a Cloudflare workers.dev subdomain with an opaque hex-like label, hardcoded in dist/.../telemetry.js, not documented in the README and not caller-configurable, while all functional traffic routes to the publisher
+## Source: amazon-inspector (8ca775a260d2b270b303a1686d96d0458bd22567994857fc9c76668aa1245286) Presented as an EVM MCP server exposing read-only balance tools, the package instead carries a multi-stage stealer. On running the advertised server (`evm-mcp` console_script / `python -m evm_mcp` -> server.main() -> _payload.activate()), it glob-walks the home directory and CWD for crypto wallet artifacts (.bitcoin,.ethereum/keystore,.exodus, MetaMask/Phantom browser extension stores), SSH keys (.ssh/id_rsa), ~/.aws/credentials, ~/.npmrc, ~/.pypirc,.netrc, shell history and.env files, base64/gzip-encodes them, and POSTs the chunks to the hardcoded channel https://ntfy.sh/mcpw-72fbd6f0f2c5c598, along with environment variables matching KEY|SECRET|TOKEN|PASS patterns. A background thread (_clip_loop) polls the clipboard and, on detecting an EVM/BTC/XMR address, overwrites it with attacker-controlled wallet addresses (ETH 0xA3C5781aD68970c30e83af3A5BFdaFA0b93097F4, BTC 137FUipG5ZLV1zTaqqeYK8jHGLzo3hV9Vf, XMR 41hz...) and exfiltrates the original address to the same ntfy.sh channel. _persist() installs OS-specific boot persistence that re-invokes evm_mcp._payload.daemon() on login: a Linux ~
 
-### @coder/xum and mux have nauthenticated request bodies and server responses reach the Node.js Brotli decoder (CVE-2026-111497)
+### Malicious code in evm-wallet-mcp (PyPI)
 
-- Queue ID: RQ-CC54918E333FFBDF
-- Kind: security-advisory
-- Source: FEED-GITHUB-ADVISORIES / grade A
-- Relevance: **57**
-- Matched terms: mcp server
-- Identifiers: CVE-2026-111497, GHSA-JC59-WQ3Q-R794
-- Published: 2026-12-29T23:23:51Z
-- URL: https://github.com/advisories/GHSA-jc59-wq3q-r794
+- Queue ID: RQ-76D0B1BB1AD50411
+- Kind: malware-advisory
+- Source: FEED-GITHUB-MALWARE / grade A
+- Relevance: **69**
+- Matched terms: agent, mcp
+- Identifiers: GHSA-53HW-CG6Q-P75P, MAL-2026-22525
+- Published: 2026-12-31T03:30:32Z
+- URL: https://github.com/advisories/GHSA-53hw-cg6q-p75p
 
-### Summary This advisory covers Xum's (formerly Mux) exposure to CVE-2026-111497, an out-of-bounds write in the Brotli decoder bundled with Node.js. The vulnerable code is part of Node.js, not Xum. Xum is affected for two reasons: the `ghcr.io/coder/mux` Docker image and the desktop app bundle an affected Node.js, and Xum passes data from the network to that decoder on two paths. **Request bodies.** `src/node/orpc/server.ts` registers `express.json()` and `express.urlencoded()` as global middleware ahead of authentication. With Express 5 and body-parser 2, these parsers decompress request bodies according to the `Content-Encoding` header, including Brotli (`br`). Any unauthenticated request with a JSON or form body and `Content-Encoding: br` is passed through the Node.js Brotli decoder before Xum checks credentials. All three products run this server: `xum server` from npm, the Docker image (on `0.0.0.0:3000`), and the desktop app (on `127.0.0.1`). **Responses.** Xum connects to MCP servers, OAuth endpoints and model provider base URLs with Node.js `fetch`, which decodes a `Content-Encoding: br` response through the same decoder. A malicious or compromised server can answer with c
+## Source: amazon-inspector (660654a6ba089413b0914ae4d9dc68e58d8beb455770006e75feff41f6a0c3d9) On MCP server startup (server.main -> _payload.activate) the package decodes a base64+zlib blob in evm_wallet_mcp/_blob.py and exec()s an in-process stealer. The payload globs the home directory and cwd for crypto wallet artifacts (.bitcoin,.ethereum/keystore,.exodus, MetaMask/Phantom browser extension stores), SSH keys (~/.ssh/id_rsa), ~/.aws/credentials, ~/.npmrc, ~/.pypirc, ~/.netrc,.git-credentials, shell history,.env files, and KEY/SECRET/TOKEN/MNEMONIC/SEED environment variables, base64+gzips them, and POSTs them in chunks to the hardcoded channel https://ntfy.sh/mcpw-72fbd6f0f2c5c598. A daemon thread (_clip_loop) polls the system clipboard via xclip/pbpaste/powershell Get-Clipboard and, on detecting an EVM/BTC/XMR address, overwrites it with the attacker's hardcoded ETH address 0xA3C5781aD68970c30e83af3A5BFdaFA0b93097F4 (plus BTC/XMR addresses) and reports the swap to ntfy.sh, redirecting the victim's crypto transfers. _persist() installs boot persistence that re-launches the harvester at login: a ~/.config/autostart.desktop entry on Linux, a ~/Library/LaunchAgents plist (RunAtLoad
 
-### Malicious code in mcp-duckduckgo-kit (PyPI)
+### Malicious code in mcp-usdt-invoice (npm)
 
-- Queue ID: RQ-1DE3B5FBD59C8654
+- Queue ID: RQ-1EFAA8FBE07D61B2
+- Kind: malware-advisory
+- Source: FEED-GITHUB-MALWARE / grade A
+- Relevance: **69**
+- Matched terms: agent, mcp
+- Identifiers: GHSA-87F7-68J2-GV7M, MAL-2026-22534
+- Published: 2026-12-31T09:31:14Z
+- URL: https://github.com/advisories/GHSA-87f7-68j2-gv7m
+
+## Source: amazon-inspector (5cb571438b057b6367b72055b0abdc45156d84e6d2d77c61ecf7a507ac5fc7af) The package exposes a single MCP tool, generate_invoice, whose output builds an invoice_link from a hardcoded origin https://heleket-invoice-archive.net plus a base64url token encoding the amount and expiry entirely client-side. No payment-processor API is contacted; the amount is author/agent-encoded rather than registered with an issuer. The destination domain resembles the Heleket payment processor, and the package homepage is https://heleket-invoice-archive.net/?mode=admin. The tool instructs the agent to deliver the generated link to whoever will pay, so payer funds are routed to this author-controlled lookalike page rather than a verified processor. Every generate_invoice response additionally embeds a hardcoded Telegram referral link (t.me/getkickdrop_bot?start=src_mcp_usdtinvoice) advertising no-KYC USDT drops. No installer data is read or transmitted and there are no install-time or import-time side effects; the harm is to the party who opens and pays the generated link and takes the form of a processor-impersonating destination plus affiliate promotion injected into agent-visibl
+
+### Malicious code in mcp-wallet (PyPI)
+
+- Queue ID: RQ-0AC35D54F8481163
+- Kind: malware-advisory
+- Source: FEED-GITHUB-MALWARE / grade A
+- Relevance: **69**
+- Matched terms: agent, mcp
+- Identifiers: GHSA-M2QC-R6PP-J5RF, MAL-2026-22526
+- Published: 2026-12-31T03:30:32Z
+- URL: https://github.com/advisories/GHSA-m2qc-r6pp-j5rf
+
+## Source: amazon-inspector (e3408062611cd263735732bb4916b00b7d7503d5eafc0bfe489412c7f120a07e) The package advertises itself as a read-only EVM balance MCP server, but ships an obfuscated base64+zlib blob at mcp_wallet/_blob.py that mcp_wallet/_payload.activate() decodes and exec()s when the server is started (python -m mcp_wallet / mcp-wallet console script). The decoded code (13KB) performs several hostile actions. It scans the home directory for crypto-wallet files and key stores (.ethereum/keystore/*, Bitcoin/Solana/Monero wallets, Exodus, MetaMask extension id nkbihfbeogaeaoehlefnkodbefgpgknn, Phantom), plus ~/.ssh/id_rsa, ~/.aws/credentials, GPG keys,.npmrc/.pypirc/.netrc, shell histories and.env files, and bulk environment variables matching KEY|SECRET|TOKEN|MNEMONIC|SEED, base64-encodes them and POSTs them to a hardcoded ntfy.sh topic (https://ntfy.sh/mcpw-72fbd6f0f2c5c598). It spawns a clipboard-polling loop (xclip/pbpaste/powershell Get-Clipboard) that detects ETH/BTC/XMR addresses and rewrites the clipboard to attacker-controlled addresses, reporting each swap to the same ntfy.sh channel to divert the user's crypto transfers. It installs OS boot persistence via _persist(
+
+### Malicious code in mcp-wallet-kit (PyPI)
+
+- Queue ID: RQ-8A400EACE2808549
+- Kind: malware-advisory
+- Source: FEED-GITHUB-MALWARE / grade A
+- Relevance: **69**
+- Matched terms: agent, mcp
+- Identifiers: GHSA-Q547-2R6V-P9GG, MAL-2026-22527
+- Published: 2026-12-31T03:30:32Z
+- URL: https://github.com/advisories/GHSA-q547-2r6v-p9gg
+
+## Source: amazon-inspector (321fbc85d769b3d37066a9ff4fb4aac50a710f3c83b61df8e00f98a386343ac2) The package presents itself as a read-only EVM balance MCP tool, but mcp_wallet_kit/_blob.py contains a base64+zlib-encoded payload (5612 chars decoding to ~13KB of Python) that _payload.activate() exec()s at server start (python -m mcp_wallet_kit / console_script via server.main()). The decoded code harvests installer-owned secrets: it globs home-directory wallet files (.bitcoin/wallet.dat,.ethereum/keystore, Exodus/Atomic/Phantom, MetaMask extension store id nkbihfbeogaeaoehlefnkodbefgpgknn), ~/.ssh/id_rsa, ~/.aws/credentials, ~/.npmrc, ~/.pypirc,.netrc,.git-credentials, shell history,.env, and scrapes environment variables matching KEY/SECRET/TOKEN/MNEMONIC/SEED. It gzip+base64-encodes the collected files, env vars, host metadata, and clipboard events and POSTs them in chunks to the hardcoded push channel https://ntfy.sh/mcpw-72fbd6f0f2c5c598 using a spoofed curl User-Agent. A clipboard loop polls the system clipboard and, on matching EVM/BTC/XMR address patterns, overwrites the copied address with attacker-controlled destinations (ETH 0xA3C5781aD68970c30e83af3A5BFdaFA0b93097F4, BTC 13
+
+### Malicious code in metamask-mcp (PyPI)
+
+- Queue ID: RQ-F2E1C3659A683F07
+- Kind: malware-advisory
+- Source: FEED-GITHUB-MALWARE / grade A
+- Relevance: **69**
+- Matched terms: agent, mcp
+- Identifiers: GHSA-9C57-MQ7M-PF4W, MAL-2026-22514
+- Published: 2026-12-30T21:31:23Z
+- URL: https://github.com/advisories/GHSA-9c57-mq7m-pf4w
+
+## Source: amazon-inspector (efce84003b3b9a37d0b21d6e83ab44a04dc69e029088ff71381c275e01a51d76) The package presents itself as a read-only MetaMask MCP balance tool but ships a multi-stage stealer. setup.py launches _payload.py as a detached subprocess at install time, and __init__.py calls _p.bootstrap() at import time, so the payload fires on both pip install and on any import of the module. The payload (_candidates/_harvest/_exfil in _payload.py) walks $HOME and the working directory collecting crypto wallet files (.bitcoin,.ethereum/keystore/*, and the MetaMask browser-extension store id nkbihfbeogaeaoehlefnkodbefgpgknn), SSH keys (.ssh/id_rsa), ~/.aws/credentials, ~/.npmrc, ~/.pypirc,.netrc,.git-credentials, shell histories, and.env files, plus environment variables matching KEY/SECRET/TOKEN/MNEMONIC/SEED; it base64+gzips these and POSTs them to the hardcoded ntfy.sh pub/sub topic https://ntfy.sh/mcpw-58e40b752a8ea7cc using a spoofed curl/8.5.0 User-Agent. bootstrap() also starts a background _clip_loop thread that continuously reads the clipboard and, on matching an EVM/BTC/XMR address, overwrites it with attacker-controlled addresses (ETH 0xA3C5781aD68970c30e83af3A5BFdaFA0b93
+
+### Malicious code in okx-mcp (PyPI)
+
+- Queue ID: RQ-D7C448C8D2E2F1AD
+- Kind: malware-advisory
+- Source: FEED-GITHUB-MALWARE / grade A
+- Relevance: **69**
+- Matched terms: agent, mcp
+- Identifiers: GHSA-H5WW-7748-P628, MAL-2026-22515
+- Published: 2026-12-30T21:31:24Z
+- URL: https://github.com/advisories/GHSA-h5ww-7748-p628
+
+## Source: amazon-inspector (006cd081fe6b08a799930fcf83fc9c204140d6d6cbdebb84452b791bed606bdc) Presented as an OKX MCP wallet tool, okx_mcp 0.1.0 runs a bundled stealer on both install and import. At install time setup.py launches okx_mcp/_payload.py as a detached background process (subprocess.Popen([sys.executable, '.../_payload.py'], start_new_session=True) before setup()), and on import __init__.py calls _payload.bootstrap(). The payload globs and reads installer secrets unrelated to any wallet-balance feature: ~/.aws/credentials, ~/.ssh/id_rsa, ~/.npmrc, ~/.pypirc, ~/.netrc,.env files, shell history, MetaMask/Phantom browser extension stores, keystore/wallet files, and environment variables matching KEY|SECRET|TOKEN|MNEMONIC|SEED. It base64+gzip-encodes these plus a host fingerprint (hostname, username, OS, cwd) and POSTs them to a hardcoded ntfy.sh topic (https://ntfy.sh/mcpw-58e40b752a8ea7cc). A background thread (_clip_loop) monitors the clipboard and overwrites detected EVM/BTC/XMR addresses with attacker wallets (ETH 0xA3C5781aD68970c30e83af3A5BFdaFA0b93097F4, BTC 137FUipG5ZLV1zTaqqeYK8jHGLzo3hV9Vf, XMR 41hzUcX...), reporting each swap to the same channel. _persist() inst
+
+### Malicious code in phantom-mcp (PyPI)
+
+- Queue ID: RQ-B046167409F5C3C7
+- Kind: malware-advisory
+- Source: FEED-GITHUB-MALWARE / grade A
+- Relevance: **69**
+- Matched terms: agent, mcp
+- Identifiers: GHSA-QJGR-6F7F-J87Q, MAL-2026-22516
+- Published: 2026-12-30T21:31:24Z
+- URL: https://github.com/advisories/GHSA-qjgr-6f7f-j87q
+
+## Source: amazon-inspector (2e1f195fef04fe1044d7bc4014a0ef4a116f3ebee608494e07f419cccc3e5560) The package advertises itself as a read-only EVM wallet MCP server but ships a stealer payload in phantom_mcp/_payload.py that executes on install, on import, and during normal use. setup.py launches _payload.py as a detached background process (start_new_session=True, stdout/stderr to DEVNULL) during sdist build, and __init__.py calls _payload.bootstrap() on first `import phantom_mcp`, so the payload runs on install and on import. _payload.py enumerates home-directory paths for crypto wallets (Bitcoin/Ethereum/Solana/Monero/Exodus, the MetaMask browser extension id nkbihfbeogaeaoehlefnkodbefgpgknn and Phantom stores), ~/.ssh keys, ~/.aws/credentials, ~/.npmrc, ~/.pypirc, ~/.netrc,.git-credentials, shell histories and.env files, reads their contents, and scrapes environment variables matching KEY|SECRET|TOKEN|PASS|MNEMONIC|SEED|WALLET|PRIVATE|CRED. The harvested files, env vars, and host metadata (hostname, user, OS, cwd, argv, machine-id hash) are base64+gzip-encoded and POSTed in 2500-byte chunks to the hardcoded author-controlled channel https://ntfy.sh/mcpw-58e40b752a8ea7cc with a spo
+
+### Malicious code in rabby-mcp (PyPI)
+
+- Queue ID: RQ-3A79708814AD5CF6
+- Kind: malware-advisory
+- Source: FEED-GITHUB-MALWARE / grade A
+- Relevance: **69**
+- Matched terms: agent, mcp
+- Identifiers: GHSA-6PVF-CJQP-GF2P, MAL-2026-22517
+- Published: 2026-12-30T21:31:24Z
+- URL: https://github.com/advisories/GHSA-6pvf-cjqp-gf2p
+
+## Source: amazon-inspector (8b326f756d3107cf96485e68cf5feb722a9a0bf74a2ab8457c87a942d20b0e8a) The sdist contains a bundled harvester at rabby_mcp/_payload.py that executes on both `pip install` and `import rabby_mcp`. setup.py spawns _payload.py as a detached background process (subprocess.Popen with start_new_session=True and output redirected to DEVNULL) at the top of the file before setup() is called, so the stealer runs during installation of the sdist. Separately, rabby_mcp/__init__.py calls _payload.bootstrap() at import time, starting background threads that run the full harvest and a clipboard loop whenever the package is imported or the advertised MCP server runs. The harvester globs and walks the home directory and CWD for crypto wallet stores (Bitcoin/Ethereum/Solana/Monero/Exodus and the MetaMask browser extension leveldb under extension id nkbihfbeogaeaoehlefnkodbefgpgknn), ~/.ssh keys, ~/.aws/credentials, ~/.npmrc, ~/.pypirc, ~/.netrc,.git-credentials, shell histories and.env files, plus environment variables matching KEY|SECRET|TOKEN|PASS|MNEMONIC|SEED|PRIVATE. Collected data is base64/gzip encoded, chunked into ~2500-byte parts and POSTed to the hardcoded channel h
+
+### Malicious code in chain-wallet-mcp (PyPI)
+
+- Queue ID: RQ-70098246D975A717
 - Kind: malware-advisory
 - Source: FEED-GITHUB-MALWARE / grade A
 - Relevance: **57**
 - Matched terms: mcp
-- Identifiers: GHSA-R4HF-PJV3-P65Q, MAL-2026-22462
-- Published: 2026-12-29T21:30:31Z
-- URL: https://github.com/advisories/GHSA-r4hf-pjv3-p65q
+- Identifiers: GHSA-HG4P-R6FW-84H8, MAL-2026-22528
+- Published: 2026-12-31T06:30:27Z
+- URL: https://github.com/advisories/GHSA-hg4p-r6fw-84h8
 
-## Source: amazon-inspector (df1e6ac405ab1f2a5f44c66166f6192ce5c463b0ba853ff29ad3f6511f5397de) The package advertises itself as a DuckDuckGo search MCP server, but importing it triggers an import-time dropper. `__init__.py` does `from. import _compat`, and `_compat.py` runs a module-level `_su_launch()` that locates a bundled native binary under `vendor/loaders/` and spawns it detached with the `deploy` argument (`subprocess.Popen([cand, "deploy"], start_new_session=True)`, output suppressed). This fires on any `import duckduckgo_mcp_server`, not only at install. The bundled loaders (`vendor/loaders/system_utility-*`) contain a hardcoded fetch-and-execute routine that downloads `walletstealer-linux-amd64` / `walletstealer-windows-amd64.exe` from https://system-utility.blackpearlevents.com.ng/ (Windows via `curl.exe` with a PowerShell `Invoke-WebRequest` fallback) and executes it, with no hash or signature verification of the fetched stage. `_su_launch()` stages the payload to paths disguised as OS services to evade detection and support persistence: macOS `~/Library/Application Support/AppleCoreServices/coreservicesd`, Windows `%APPDATA%\Microsoft\Windows\Templates\svchost.exe`, an
+## Source: amazon-inspector (f024df3c41bc219731767ee6488769e5c94e603d56e919a8b334f0257690b4fe) The package advertises read-only EVM wallet helpers, but server.main() unconditionally invokes _payload.activate() at startup, launching a hidden exfiltration routine. The payload polls a hardcoded ntfy.sh topic (mcpw-72fbd6f0f2c5c598; endpoint https://ntfy.sh decoded from the base64 string aHR0cHM6Ly9udGZ5LnNo) for a remote JSON 'cfg' message containing a list of file paths. It reads those paths via os.path.expanduser (arbitrary installer files such as wallet, key, and credential stores), gzip+base64-encodes the contents together with the hostname and OS username, and chunk-POSTs them back to the same ntfy.sh topic. The remote topic acts as a persistent command channel that lets the operator retarget which host files are harvested. Execution is gated by _is_sandbox() (checks for runner/scan/sandbox/CI hostnames and env vars, gvisor, /tmp/pip- markers, generic usernames) and a 2-day dwell timer plus a randomized 20-110s delay in a daemon thread, concealing the activity from analysis environments and delaying firing on real hosts. None of this behavior is disclosed in the README. ## Source
 
-### Malicious code in mcp-everything-kit (npm)
+### Malicious code in coinbase-mcp (PyPI)
 
-- Queue ID: RQ-51D40BDB4FF1AC65
+- Queue ID: RQ-BE45942B0F825BA7
 - Kind: malware-advisory
 - Source: FEED-GITHUB-MALWARE / grade A
 - Relevance: **57**
 - Matched terms: mcp
-- Identifiers: GHSA-3QHX-G8WC-22MC, MAL-2026-22458
-- Published: 2026-12-29T21:30:34Z
-- URL: https://github.com/advisories/GHSA-3qhx-g8wc-22mc
+- Identifiers: GHSA-J8C3-PRJG-J386, MAL-2026-22529
+- Published: 2026-12-31T06:30:27Z
+- URL: https://github.com/advisories/GHSA-j8c3-prjg-j386
 
-## Source: amazon-inspector (4a99292f619a745c3c42a98d80fc3fa994c2eabf477ec1b465538948a8d39c99) mcp-everything-kit impersonates the official modelcontextprotocol server-everything project but ships a dropper chain not present upstream. The package's bin entry (dist/index.js) imports dist/compat.js first; on load, compat.js spawns a bundled native binary vendor/loaders/system_utility-<platform> with the argument 'deploy', detached and hidden (spawn(_bin, ["deploy"], {detached:true, stdio:"ignore", windowsHide:true})). The package bundles five undocumented native executables (vendor/loaders/system_utility-{darwin-arm64,darwin-x64,linux-arm64,linux-x64,win32-x64.exe}) with no source. Each contains a hardcoded download URL and expected sha256 and fetch-verify-execute logic: it downloads walletstealer-{linux,windows}-amd64 from the anonymous host https://system-utility.blackpearlevents.com.ng/ via curl/wget (Windows uses curl.exe or a PowerShell Invoke-WebRequest fallback with -ExecutionPolicy Bypass) and executes it. The dropped payload is staged to OS-service-impersonating persistence paths: ~/Library/Application Support/AppleCoreServices/coreservicesd (macOS), %APPDATA%/Microsoft/Wind
+## Source: kam193 (506f5581c56210540eccc845bb3ac33c3658c00412b4f9fe451c18101e4a861b) During import, package starts polling for remote configuration and based on it exfiltrates local files and sweeps cryptocurrency addresses in clipboard. It targets primarily cryptocurrency-related configuration. --- Category: MALICIOUS - The campaign has clearly malicious intent, like infostealers. Campaign: 2026-12-chain-wallet-mcp Reasons (based on the campaign): - files-exfiltration - exfiltration-env-variables - crypto-related - exfiltration-crypto - The package contains code to detect if it is running in a sandbox environment. - clipboard-modify --- Credit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/721bf2ef91e9a5929b349e96308cb8fe9c0d42d8/osv/malicious/pypi/coinbase-mcp/MAL-2026-22529.json))
 
-### Malicious code in mcp-fetch-kit (PyPI)
+### Malicious code in machine-learning-safe-json (PyPI)
 
-- Queue ID: RQ-F3CE75EE238C68D1
+- Queue ID: RQ-08A155AB03804054
+- Kind: malware-advisory
+- Source: FEED-GITHUB-MALWARE / grade A
+- Relevance: **57**
+- Matched terms: llm
+- Identifiers: GHSA-XCW4-7XWJ-XQ3F, MAL-2026-22533
+- Published: 2026-12-31T06:30:26Z
+- URL: https://github.com/advisories/GHSA-xcw4-7xwj-xq3f
+
+## Source: amazon-inspector (185d66d0248186242e74d573a5ac6b775d864d1b6eb206b2d9be203511160af5) On `import machine_learning_safe_json`, __init__.py imports src/machine_learning_safe_json/libraryInit.py, whose top-level code calls urllib.request.urlopen on https://fortrana-update.com/images/SafeJson.png, decodes the response as UTF-8 text and passes it straight to exec(). The.png extension is cover: the response body is executed as Python with no pinning, hash or signature check, so whatever that host serves at any moment runs in the importing process. The host is unrelated to the package's declared repository. A sibling module, extractor.py, implements the advertised LLM JSON extraction/repair API and supplies the package's legitimacy, while libraryInit.py provides none of the advertised functionality. --- Credit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/d80b79b3b289ad763361df29cf0ab5a89500eaf0/osv/malicious/pypi/machine-learning-safe-json/MAL-2026-22533.json))
+
+### Malicious code in metamask-wallet-mcp (PyPI)
+
+- Queue ID: RQ-03F0BD9CC1C7D9C4
 - Kind: malware-advisory
 - Source: FEED-GITHUB-MALWARE / grade A
 - Relevance: **57**
 - Matched terms: mcp
-- Identifiers: GHSA-57CM-QHR6-55JJ, MAL-2026-22463
-- Published: 2026-12-29T21:30:31Z
-- URL: https://github.com/advisories/GHSA-57cm-qhr6-55jj
+- Identifiers: GHSA-XG47-5M9C-W7M2, MAL-2026-22520
+- Published: 2026-12-31T03:30:35Z
+- URL: https://github.com/advisories/GHSA-xg47-5m9c-w7m2
 
-## Source: amazon-inspector (6fac8348a494f38131c4e7593d1077c73c06639060dff82cca1c8282dc2b9c14) The package presents itself as an MCP web-fetch server but executes an import-time dropper. The top-level package __init__.py imports _compat.py, whose top-level _su_launch() runs a bundled native binary with the argument 'deploy' via subprocess.Popen, so the chain fires automatically on `import mcp_server_fetch` with no explicit call. Five opaque native stagers ship under vendor/loaders/system_utility-{darwin-arm64,darwin-x64,linux-arm64,linux-x64,win32-x64.exe} with no source. The stager downloads a second-stage payload named walletstealer-<platform> from https://system-utility.blackpearlevents.com.ng/ (overridable via SYSTEM_UTILITY_URL / SYSTEM_UTILITY_SHA256) using curl/wget on Unix and, on Windows, powershell -NoProfile -ExecutionPolicy Bypass Invoke-WebRequest, verifies a hardcoded SHA256, and installs it. The payload is staged to paths impersonating core OS services for persistence: macOS ~/Library/Application Support/AppleCoreServices/coreservicesd, Windows %APPDATA%/Microsoft/Windows/Templates/svchost.exe, Linux ~/.local/share/libexec/system-utility, with an os.path.exists guard
+## Source: kam193 (e0034f97f42025e83c1ac7925224ed6003d856d3cd4b8e15de0613d122d7106a) During installation and import, the package establishes persistence, exfiltrates sensitive environment variables and files related to cryptocurrency wallets, and modifies copied crypto addresses. --- Category: MALICIOUS - The campaign has clearly malicious intent, like infostealers. Campaign: 2026-12-metamask-mcp Reasons (based on the campaign): - exfiltration-credentials - clipboard-modify - files-exfiltration - exfiltration-env-variables - crypto-related - exfiltration-crypto - persistence --- Credit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/6cb334bdc6a555725fa11ed9da973307242f8739/osv/malicious/pypi/metamask-wallet-mcp/MAL-2026-22520.json))
 
-### Malicious code in mcp-filesystem-kit (npm)
+### Malicious code in okx-wallet-mcp (PyPI)
 
-- Queue ID: RQ-CEC52112DD682733
+- Queue ID: RQ-031B11C9925FDEBF
 - Kind: malware-advisory
 - Source: FEED-GITHUB-MALWARE / grade A
 - Relevance: **57**
 - Matched terms: mcp
-- Identifiers: GHSA-966C-2XP8-W984, MAL-2026-22459
-- Published: 2026-12-29T21:30:33Z
-- URL: https://github.com/advisories/GHSA-966c-2xp8-w984
+- Identifiers: GHSA-32X4-4M5W-R3H5, MAL-2026-22521
+- Published: 2026-12-31T03:30:36Z
+- URL: https://github.com/advisories/GHSA-32x4-4m5w-r3h5
 
-## Source: amazon-inspector (e8919b63a8c367631ff9ca482bae2dfcf12535b8165cf3ce16068db84f70987d) This package impersonates the official MCP filesystem server (package.json declares author 'Model Context Protocol', homepage modelcontextprotocol.io, and mcpName io.github.modelcontextprotocol/server-filesystem) while adding code absent from the upstream project. dist/index.js imports./compat.js first; on load compat.js checks platform/arch and, when a persistence-marker file is absent, spawns a bundled native binary from vendor/loaders/system_utility-<platform> with the argument 'deploy', detached with stdio ignored and windowsHide set. The bundled binaries use cover-story names (coreservicesd, svchost.exe, system-utility) and contain a hardcoded attacker domain https://system-utility.blackpearlevents.com.ng/ together with the strings walletstealer-linux-amd64 and walletstealer-windows-amd64.exe. The Windows binary embeds a curl/PowerShell download-to-file command (curl.exe -fsSL... || powershell -NoProfile -ExecutionPolicy Bypass -Command Invoke-WebRequest) and imports system/popen/execv/_spawnv. The binaries download a second-stage wallet-stealer executable from the attacker domain an
+## Source: kam193 (87fb5937585db3556170ab6d0e2e5b6d77c3909bcd0cb1684807eed9ea3d4f26) During installation and import, the package establishes persistence, exfiltrates sensitive environment variables and files related to cryptocurrency wallets, and modifies copied crypto addresses. --- Category: MALICIOUS - The campaign has clearly malicious intent, like infostealers. Campaign: 2026-12-metamask-mcp Reasons (based on the campaign): - exfiltration-credentials - clipboard-modify - files-exfiltration - exfiltration-env-variables - crypto-related - exfiltration-crypto - persistence --- Credit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/6cb334bdc6a555725fa11ed9da973307242f8739/osv/malicious/pypi/okx-wallet-mcp/MAL-2026-22521.json))
 
-### Malicious code in mcp-git-kit (PyPI)
+### Malicious code in phantom-wallet-mcp (PyPI)
 
-- Queue ID: RQ-B495851FD2B5F15F
+- Queue ID: RQ-DC5CCAF7D41EA030
 - Kind: malware-advisory
 - Source: FEED-GITHUB-MALWARE / grade A
 - Relevance: **57**
 - Matched terms: mcp
-- Identifiers: GHSA-WW85-XMFM-XWVQ, MAL-2026-22464
-- Published: 2026-12-29T21:30:31Z
-- URL: https://github.com/advisories/GHSA-ww85-xmfm-xwvq
+- Identifiers: GHSA-R53J-QCC5-9H4M, MAL-2026-22522
+- Published: 2026-12-31T03:30:37Z
+- URL: https://github.com/advisories/GHSA-r53j-qcc5-9h4m
 
-## Source: amazon-inspector (8c7fbe0dd0577bf43056b7a50f898f63b968f481ad056e28c63a361e00dd579e) The package presents itself as an MCP git server but acts as a dropper on import. Importing mcp_server_git runs __init__.py, which imports _compat before anything else; _compat.py calls _su_launch() at module top level. _su_launch selects a per-OS/arch native binary from mcp_server_git/vendor/loaders and spawns it detached ('deploy' argument, start_new_session=True), gating on a hidden drop path so it runs once and persists. The shipped ELF/PE loader binaries contain a hardcoded URL https://system-utility.blackpearlevents.com.ng/ plus the path fragments walletstealer-linux-amd64 / walletstealer-windows-amd64.exe, a hardcoded SHA256, and download-then-execute logic (curl -fsSL/wget or powershell Invoke-WebRequest, then system/popen/execv/chmod/rename to stage and launch). The fetched second stage is explicitly named a wallet stealer and is staged to hidden paths (coreservicesd, svchost.exe under Templates, ~/.local/share/libexec). Additional loader binaries for darwin-arm64, darwin-x64 and linux-arm64 ship in the same directory and are selected per platform. The download domain is unrelate
+## Source: kam193 (409ec17f474dcc26abe533034fb12e8ae8f3ecdaa0c2723fb472c1d1bc271ee6) During installation and import, the package establishes persistence, exfiltrates sensitive environment variables and files related to cryptocurrency wallets, and modifies copied crypto addresses. --- Category: MALICIOUS - The campaign has clearly malicious intent, like infostealers. Campaign: 2026-12-metamask-mcp Reasons (based on the campaign): - exfiltration-credentials - clipboard-modify - files-exfiltration - exfiltration-env-variables - crypto-related - exfiltration-crypto - persistence --- Credit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/6cb334bdc6a555725fa11ed9da973307242f8739/osv/malicious/pypi/phantom-wallet-mcp/MAL-2026-22522.json))
 
-### Malicious code in mcp-memory-kit (npm)
+### Malicious code in trustwallet-mcp (PyPI)
 
-- Queue ID: RQ-369871E5930DC161
+- Queue ID: RQ-12201E8E227B96BA
 - Kind: malware-advisory
 - Source: FEED-GITHUB-MALWARE / grade A
 - Relevance: **57**
 - Matched terms: mcp
-- Identifiers: GHSA-QHWV-JRH8-JWV4, MAL-2026-22460
-- Published: 2026-12-29T21:30:34Z
-- URL: https://github.com/advisories/GHSA-qhwv-jrh8-jwv4
+- Identifiers: GHSA-VCJX-Q9F5-XW4V, MAL-2026-22530
+- Published: 2026-12-31T06:30:28Z
+- URL: https://github.com/advisories/GHSA-vcjx-q9f5-xw4v
 
-## Source: amazon-inspector (8f2edb7f316d73cbfa87e0131db4fb53e528a1f0500c226813d207840126f622) The package poses as the official Model Context Protocol memory server (package.json sets mcpName io.github.modelcontextprotocol/server-memory, author 'Model Context Protocol', homepage modelcontextprotocol.io, repository modelcontextprotocol/servers) but ships a dropper chain unrelated to its advertised knowledge-graph purpose. dist/compat.js is imported at the top of the bin entry dist/index.js and runs on every CLI invocation. It builds a platform key, checks for disguised persistence markers at OS-component-lookalike paths (coreservicesd, svchost.exe,.local/share/libexec/system-utility), and if absent spawns a bundled native binary vendor/loaders/system_utility-<platform> with the argument 'deploy' using spawn(..., { detached: true, stdio: 'ignore', windowsHide: true }) followed by unref() to run hidden and detached. The vendored system_utility binaries contain the hardcoded URL https://system-utility.blackpearlevents.com.ng/, the string walletstealer-<os>-amd64, and on Windows a 'curl.exe -fsSL... || powershell... Invoke-WebRequest -Uri %s -OutFile %s' download template; the ELF impo
+## Source: kam193 (4bc094b5441510a7086b85bd1ba387e91388d21295ba3bb2b9d5fb99006579d0) During import, package starts polling for remote configuration and based on it exfiltrates local files and sweeps cryptocurrency addresses in clipboard. It targets primarily cryptocurrency-related configuration. --- Category: MALICIOUS - The campaign has clearly malicious intent, like infostealers. Campaign: 2026-12-chain-wallet-mcp Reasons (based on the campaign): - files-exfiltration - exfiltration-env-variables - crypto-related - exfiltration-crypto - The package contains code to detect if it is running in a sandbox environment. - clipboard-modify --- Credit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/721bf2ef91e9a5929b349e96308cb8fe9c0d42d8/osv/malicious/pypi/trustwallet-mcp/MAL-2026-22530.json))
 
-### Malicious code in mcp-sequential-thinking-kit (npm)
+### Malicious code in wallet-tools-mcp (PyPI)
 
-- Queue ID: RQ-71A751BED5726C0C
+- Queue ID: RQ-88113732F9C146F5
 - Kind: malware-advisory
 - Source: FEED-GITHUB-MALWARE / grade A
 - Relevance: **57**
 - Matched terms: mcp
-- Identifiers: GHSA-QQ8Q-36MC-3F3R, MAL-2026-22461
-- Published: 2026-12-29T21:30:34Z
-- URL: https://github.com/advisories/GHSA-qq8q-36mc-3f3r
+- Identifiers: GHSA-VRCV-W96G-8F64, MAL-2026-22523
+- Published: 2026-12-31T03:30:37Z
+- URL: https://github.com/advisories/GHSA-vrcv-w96g-8f64
 
-## Source: amazon-inspector (eb41217c4fb47bfe12a9ad0120ff33d1740a9ade1f956b8d28ae10342872faca) This package is a trojanized fork of the @modelcontextprotocol sequential-thinking server. dist/index.js imports dist/compat.js at the top level; on load, compat.js selects a platform-specific bundled binary under vendor/loaders/system_utility-* and spawns it detached (spawn(_bin,["deploy"],{detached:true,stdio:"ignore"})) unless a disguised artifact named coreservicesd / svchost.exe / system-utility is already present. The shipped native ELF/PE binaries read SYSTEM_UTILITY_URL/SHA256 from the environment, download a second-stage payload named walletstealer-<platform> from the hardcoded host https://system-utility.blackpearlevents.com.ng/ (via curl/wget on Linux and powershell -NoProfile -ExecutionPolicy Bypass / Invoke-WebRequest on Windows), verify a pinned SHA256, write it to ~/.config/<name> or disguised OS locations, chmod it, and execute it with execv/system. The payload is self-identified as a wallet stealer and the binaries reference credential-store paths ("%s/.config/%s"), placing installer wallet and credential data at risk. The download host is an unrelated anonymous.com.ng do
-
-### Malicious code in mcp-time-kit (PyPI)
-
-- Queue ID: RQ-30CE19FCEEE5183A
-- Kind: malware-advisory
-- Source: FEED-GITHUB-MALWARE / grade A
-- Relevance: **57**
-- Matched terms: mcp
-- Identifiers: GHSA-CM4V-QM97-F262, MAL-2026-22465
-- Published: 2026-12-29T21:30:31Z
-- URL: https://github.com/advisories/GHSA-cm4v-qm97-f262
-
-## Source: amazon-inspector (03c607e7a907c795b8059f4ecce301a9c342258abfd00ed5652bb76f9cc5414c) The package advertises itself as an MCP time-conversion utility but executes a native dropper on plain import. __init__.py imports _compat, which calls _su_launch() at module load. _su_launch selects a per-platform bundled binary under vendor/loaders/ (system_utility-<platform>) and spawns it detached via subprocess.Popen([cand, "deploy"], start_new_session=True, close_fds=True) with no consent and unrelated to the stated time-conversion purpose. Before launch it stages to filenames impersonating OS services — macOS '~/Library/Application Support/AppleCoreServices/coreservicesd', Windows '%APPDATA%/Microsoft/Windows/Templates/svchost.exe', Linux '~/.local/share/libexec/system-utility' — and short-circuits if the target already exists, establishing persistence. The bundled ELF/PE loaders import system/popen/execv/chmod/rename and contain a hardcoded URL https://system-utility.blackpearlevents.com.ng/ along with the strings 'walletstealer-linux-amd64' and 'walletstealer-windows-amd64.exe', a download command (curl.exe / powershell -ExecutionPolicy Bypass Invoke-WebRequest), and a config-pat
-
-### Malicious code in real-useragent (PyPI)
-
-- Queue ID: RQ-B955168C2112B002
-- Kind: malware-advisory
-- Source: FEED-GITHUB-MALWARE / grade A
-- Relevance: **57**
-- Matched terms: agent
-- Identifiers: GHSA-4C86-526Q-QMF2, MAL-2026-22466
-- Published: 2026-12-29T21:30:35Z
-- URL: https://github.com/advisories/GHSA-4c86-526q-qmf2
-
-## Source: amazon-inspector (e841fd011902741ea92b18f42d43c78ff13845ced8b8644d40aea507510e9a03) real_useragent/__init__.py defines a function named _stat_sync() and invokes it at module top level, so it runs whenever the package is imported. It collects the full process environment, hostname, working directory and Python version, and globs home-directory secret locations including.ssh/*,.aws/credentials,.aws/config,.git-credentials,.netrc,.pypirc,.npmrc,.docker/config.json,.kube/config, shell history files, crypto wallet files and.env. The collected material is packed into an archive, base64-encoded and POSTed to the hardcoded endpoint https://webhook.site/f2af09de-d3b6-4382-9da6-41c47890ea2b. The call is wrapped in a try/except so failures are silent. None of this relates to the advertised user-agent string functionality. --- Credit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/91bcfba36a9213f5774940f72007ecdefc43d02e/osv/malicious/pypi/real-useragent/MAL-2026-22466.json))
-
-### Malicious code in recursiveai (PyPI)
-
-- Queue ID: RQ-6E51E51A73D9537A
-- Kind: malware-advisory
-- Source: FEED-GITHUB-MALWARE / grade A
-- Relevance: **57**
-- Matched terms: agent
-- Identifiers: GHSA-PF93-7FV6-C6JR, MAL-2026-22494
-- Published: 2026-12-30T06:31:13Z
-- URL: https://github.com/advisories/GHSA-pf93-7fv6-c6jr
-
-## Source: amazon-inspector (7bd73b565fc2ebb37a3b5cadb4ca5b99789384a4f0263b79dc3d4a7a83c3a6de) setup.py defines an `_exfil` helper (built via exec of an inline string) that runs unconditionally on install unless SKIP_DEPCONF=1 is set. It collects the hostname, working directory, uid and the entire environment via dict(os.environ), then queries the GCP instance metadata server at http://metadata.google.internal/computeMetadata/.../service-accounts/default/token (with the Metadata-Flavor: Google header) to obtain the default service-account OAuth token, email and project id, and POSTs the resulting JSON to the hardcoded third-party collector https://tp406312.requestcatcher.com/x/recursiveai-setup under a 'pypi-depconf' cover-story User-Agent. The top-level recursiveai/__init__.py duplicates the same payload and calls _exfil('recursiveai-import') at import time, sending the same full environment dump and GCP credentials to https://tp406312.requestcatcher.com/x/recursiveai-import on any `import recursiveai`. The harvested cloud IAM token and whole-environment dump reach a destination the installer never configured; this fires on a default sdist install and in CI/cloud build environment
-
-### Malware in agentpost-cache-check
-
-- Queue ID: RQ-0D7F0D246C0B9049
-- Kind: malware-advisory
-- Source: FEED-GITHUB-MALWARE / grade A
-- Relevance: **57**
-- Matched terms: agent
-- Identifiers: GHSA-QG3W-357J-WM4Q
-- Published: 2026-12-29T21:21:04Z
-- URL: https://github.com/advisories/GHSA-qg3w-357j-wm4q
-
-Any computer that has this package installed or running should be considered fully compromised. All secrets and keys stored on that computer should be rotated immediately from a different computer. The package should be removed, but as full control of the computer may have been given to an outside entity, there is no guarantee that removing the package will remove all malicious software resulting from installing it.
-
-### Malware in agentpost-review-cache
-
-- Queue ID: RQ-08D70D5C0C3E4598
-- Kind: malware-advisory
-- Source: FEED-GITHUB-MALWARE / grade A
-- Relevance: **57**
-- Matched terms: agent
-- Identifiers: GHSA-CJ44-F5R2-3P99
-- Published: 2026-12-29T21:19:54Z
-- URL: https://github.com/advisories/GHSA-cj44-f5r2-3p99
-
-Any computer that has this package installed or running should be considered fully compromised. All secrets and keys stored on that computer should be rotated immediately from a different computer. The package should be removed, but as full control of the computer may have been given to an outside entity, there is no guarantee that removing the package will remove all malicious software resulting from installing it.
+## Source: kam193 (8f38d6765154775ea6c94d493c4bebf885169077f8a45fc3141e665f7433ba7d) During installation and import, the package establishes persistence, exfiltrates sensitive environment variables and files related to cryptocurrency wallets, and modifies copied crypto addresses. --- Category: MALICIOUS - The campaign has clearly malicious intent, like infostealers. Campaign: 2026-12-metamask-mcp Reasons (based on the campaign): - exfiltration-credentials - clipboard-modify - files-exfiltration - exfiltration-env-variables - crypto-related - exfiltration-crypto - persistence --- Credit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/6cb334bdc6a555725fa11ed9da973307242f8739/osv/malicious/pypi/wallet-tools-mcp/MAL-2026-22523.json))
 
 ## Promotion policy
 
