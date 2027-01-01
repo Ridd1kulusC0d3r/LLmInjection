@@ -1,6 +1,6 @@
 # Fontes candidatas: agentes ofensivos
 
-Gerado por `scripts/source_discovery.py` em 2026-12-31 21:10 UTC; 25 sites conferidos.
+Gerado por `scripts/source_discovery.py` em 2027-01-01 21:33 UTC; 25 sites conferidos.
 
 > Descoberta automática de fontes sobre agentes ofensivos. Uma fonte proposta não entra no radar sozinha: um analista lê, dá o grau (docs/SOURCE-GRADING.md) e liga o feed em data/radar-feeds.json numa mudança separada. Marque status rejected ou added para a fonte não voltar.
 
@@ -8,17 +8,17 @@ Gerado por `scripts/source_discovery.py` em 2026-12-31 21:10 UTC; 25 sites confe
 
 | Fonte | Feed | Itens | Mais novo | Frameworks | Por onde |
 |---|---|---|---|---|---|
-| [aof.s4.nz](https://aof.s4.nz/) | https://aof.s4.nz/feed.xml | 16 | 2026-12-31 | artex | radar-watch |
-| [cybersixt.com](https://cybersixt.com/originals/vimms-lair-hacked-malware) | https://cybersixt.com/rss.xml | 98 | 2026-12-31 | pentestcode | manual-sweep |
+| [aof.s4.nz](https://aof.s4.nz/) | https://aof.s4.nz/feed.xml | 17 | 2027-01-01 | artex | radar-watch |
+| [cybersixt.com](https://cybersixt.com/originals/vimms-lair-hacked-malware) | https://cybersixt.com/rss.xml | 73 | 2027-01-01 | pentestcode | manual-sweep |
 | [cynet.com](https://openattacks.ai/attacks/bitdefender-cynet-nemesiis-artex-fleet-2026-12/) | https://cynet.com/blog/feed/ | 10 | 2026-12-28 | artex | radar-watch |
-| [forethreat.com](https://forethreat.com/news/censys-pentestcode-ai-agent-download-hijacks-dec-2026/) | https://forethreat.com/rss.xml | 30 | 2026-12-31 | pentestcode | manual-sweep |
-| [hermesradar.io](https://hermesradar.io/) | https://hermesradar.io/rss.xml | 60 | 2026-12-31 | hermes-agent | hacker-news |
-| [hol.org](https://hol.org/blog/ai-agent-pentestcode-download-malware) | https://hol.org/rss.xml | 50 | 2026-12-31 | pentestcode | manual-sweep |
-| [ibtimes.sg](https://www.ibtimes.sg/26-year-old-hacker-uses-claude-code-artex-breach-9-south-korean-banks-exposing-68000-peoples-98076) | https://ibtimes.sg/rss.xml | 25 | 2026-12-31 | artex | hacker-news |
-| [intel.threadlinqs.com](https://intel.threadlinqs.com/threat/TL-2026-8964) | https://intel.threadlinqs.com/feed.xml | 50 | 2026-12-31 | pentestcode | manual-sweep |
-| [isc.sans.edu](https://openattacks.ai/attacks/bitdefender-cynet-nemesiis-artex-fleet-2026-12/) | https://isc.sans.edu/rssfeed.xml | 10 | 2026-12-31 | artex | radar-watch |
+| [forethreat.com](https://forethreat.com/news/censys-pentestcode-ai-agent-download-hijacks-dec-2026/) | https://forethreat.com/rss.xml | 30 | 2027-01-01 | pentestcode | manual-sweep |
+| [hermesradar.io](https://hermesradar.io/) | https://hermesradar.io/rss.xml | 60 | 2027-01-01 | hermes-agent | hacker-news |
+| [hol.org](https://hol.org/blog/ai-agent-pentestcode-download-malware) | https://hol.org/rss.xml | 50 | 2027-01-01 | pentestcode | manual-sweep |
+| [ibtimes.sg](https://www.ibtimes.sg/26-year-old-hacker-uses-claude-code-artex-breach-9-south-korean-banks-exposing-68000-peoples-98076) | https://ibtimes.sg/rss.xml | 25 | 2027-01-01 | artex | hacker-news |
+| [intel.threadlinqs.com](https://intel.threadlinqs.com/threat/TL-2026-8964) | https://intel.threadlinqs.com/feed.xml | 50 | 2027-01-01 | pentestcode | manual-sweep |
+| [isc.sans.edu](https://openattacks.ai/attacks/bitdefender-cynet-nemesiis-artex-fleet-2026-12/) | https://isc.sans.edu/rssfeed.xml | 10 | 2027-01-01 | artex | radar-watch |
 | [norforge.com](https://openattacks.ai/attacks/norforge-camouflaged-artex-fake-webshop-2026-12/) | https://norforge.com/blog/feed.xml | 11 | 2026-12-16 | artex | radar-watch |
-| [offensive.agency](https://www.offensive.agency/agents) | https://offensive.agency/api/v1/feeds/new.atom | 500 | 2026-12-31 | artex, artex-cc, bugtraceai, deepaudit | radar-watch |
+| [offensive.agency](https://www.offensive.agency/agents) | https://offensive.agency/api/v1/feeds/new.atom | 500 | 2027-01-01 | artex, artex-cc, bugtraceai, deepaudit | radar-watch |
 | [redtigersecurity.com](https://www.redtigersecurity.com/advisory/italy-switzerland-ai-agent-attacks) | https://redtigersecurity.com/feed/ | 100 | 2026-12-30 | artex, cyberstrikeai, pentagi | manual-sweep |
 | [sdarchitect.blog](https://sdarchitect.blog/2026/12/18/your-tech-debt-just-got-sold-by-artex-to-a-collections-agency/) | https://sdarchitect.blog/feed/ | 10 | 2026-12-24 | artex | hacker-news |
 | [strix.ai](https://www.strix.ai/blog/transitive-supply-chain-vulnerabilities) | https://strix.ai/feed.xml | 25 | 2026-12-23 | strix | hacker-news |
@@ -54,9 +54,10 @@ Gerado por `scripts/source_discovery.py` em 2026-12-31 21:10 UTC; 25 sites confe
 
 | Repositório | ★ | Criado | Descrição |
 |---|---|---|---|
-| [Limbo0x01/osm](https://github.com/Limbo0x01/osm) | 187 | 2026-12-21 | AI bug bounty agent for your terminal (bugbounty, pentesting, CTF). Does recon, hunts for bugs and proves IDOR, XSS and SSRF with real evidence. Sandboxed, stays in scope, any model: Claude, GPT, Gem… |
+| [Limbo0x01/osm](https://github.com/Limbo0x01/osm) | 189 | 2026-12-21 | AI bug bounty agent for your terminal (bugbounty, pentesting, CTF). Does recon, hunts for bugs and proves IDOR, XSS and SSRF with real evidence. Sandboxed, stays in scope, any model: Claude, GPT, Gem… |
 | [Escape-Technologies/clewless](https://github.com/Escape-Technologies/clewless) | 48 | 2026-12-20 | An open-source deception layer that sends autonomous pentest agents chasing a version of your app that does not exist. |
-| [ohackercego/blacktex](https://github.com/ohackercego/blacktex) | 34 | 2026-12-26 | Blacktex, an autonomous penetration testing agent based on Artex and Decepticom, designed for red teamers. |
+| [ohackercego/blacktex](https://github.com/ohackercego/blacktex) | 38 | 2026-12-26 | Blacktex, an autonomous penetration testing agent based on Artex and Decepticom, designed for red teamers. |
+| [soufianetahiri/ai-pentest-agent-defense](https://github.com/soufianetahiri/ai-pentest-agent-defense) | 15 | 2026-12-23 | Detection rules against LLM-driven pentest agents, (ARTEX) with lab, scripts and raw captures |
 | [Levi-crown/hack-anything](https://github.com/Levi-crown/hack-anything) | 6 | 2026-12-30 | 298 AI agents, MCP servers and tools for ethical hacking: pentesting, web, apps, networks, OSINT, reverse engineering and defense |
 | [willygailo/artex-0.7.2-linux-arm64](https://github.com/willygailo/artex-0.7.2-linux-arm64) | 6 | 2026-12-19 | Autonomous penetration testing that keeps its receipts. Self-hosted multi-agent offensive security. A planner explores, workers run real tools, and every finding stays bound to the assets and HTTP tr… |
 | [CodesbyFebin/Agent-Network-Live](https://github.com/CodesbyFebin/Agent-Network-Live) | 4 | 2026-12-29 | AgentNetwork.live : an offline-first, proof-carrying workspace where autonomous agents are registered, routed work, verified, sealed into a hash-chained receipt ledger, and constrained by a fail-clos… |
