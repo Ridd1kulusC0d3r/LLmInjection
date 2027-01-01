@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": "1.0",
-    "last_run": "2026-12-31T18:50:54Z",
+    "last_run": "2027-01-01T18:53:37Z",
     "policy": "candidate-only; no automatic promotion into official intelligence datasets",
     "statuses": [
       "candidate",
@@ -2413,6 +2413,122 @@
       }
     },
     {
+      "id": "RQ-0432E3DD7B6B8BFF",
+      "status": "candidate",
+      "source_feed_id": "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS",
+      "source_grade": "B",
+      "kind": "canonical-repository-change",
+      "title": "Merge braendan's Windows paths for three file rules (#174)",
+      "url": "https://github.com/ThreatDefence/agentic-attack-detections/commit/107058145c2295c6fdafab394968cb1dcbcf3854",
+      "published": "2026-12-31T00:29:32Z",
+      "observed_at": "2026-12-31T18:50:54Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "Merge braendan's Windows paths for three file rules (#174)",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-733E184234B864D1",
+      "status": "candidate",
+      "source_feed_id": "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS",
+      "source_grade": "B",
+      "kind": "canonical-repository-change",
+      "title": "Merge muhammadrauf786's STIX range fix (#173)",
+      "url": "https://github.com/ThreatDefence/agentic-attack-detections/commit/7b91d0dcd996964ef01a5d7fd0eab593e83e6bbc",
+      "published": "2026-12-31T00:29:32Z",
+      "observed_at": "2026-12-31T18:50:54Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "Merge muhammadrauf786's STIX range fix (#173)",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-B7C9AEE5047C1967",
+      "status": "candidate",
+      "source_feed_id": "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS",
+      "source_grade": "B",
+      "kind": "canonical-repository-change",
+      "title": "Rebuild the outputs, fix a placeholder in the BountyForge rule and credit the contributors",
+      "url": "https://github.com/ThreatDefence/agentic-attack-detections/commit/1d2658b991cd2069de2108a58b2bbe7bbe909a81",
+      "published": "2026-12-31T00:31:04Z",
+      "observed_at": "2026-12-31T18:50:54Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "Rebuild the outputs, fix a placeholder in the BountyForge rule and credit the contributors",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-0550099631382695",
+      "status": "candidate",
+      "source_feed_id": "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS",
+      "source_grade": "B",
+      "kind": "canonical-repository-change",
+      "title": "BountyForge, OpenHack pentest harness, STIX ranges and Windows paths (#177)",
+      "url": "https://github.com/ThreatDefence/agentic-attack-detections/commit/7078bdb41785187f26bafcb38e269e9416fe4977",
+      "published": "2026-12-31T00:47:25Z",
+      "observed_at": "2026-12-31T18:50:54Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "BountyForge, OpenHack pentest harness, STIX ranges and Windows paths (#177) Brings #169, #170, #171, #173 and #174 onto main.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-E1A8F9A55EC2CD0B",
+      "status": "candidate",
+      "source_feed_id": "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS",
+      "source_grade": "B",
+      "kind": "canonical-repository-change",
+      "title": "Elastic: map the Kubernetes audit rules to the Kubernetes integration's fields (#180)",
+      "url": "https://github.com/ThreatDefence/agentic-attack-detections/commit/41c75f4ec09af0c175f1f1d879c3dff3ae0a30da",
+      "published": "2026-12-31T03:02:51Z",
+      "observed_at": "2026-12-31T18:50:54Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "Elastic: map the Kubernetes audit rules to the Kubernetes integration's fields (#180) The Elastic queries used the raw audit log names, which Elastic's Kubernetes integration stores under kubernetes.audit.*. In ES|QL the container and volume tests go through QSTR, because those fields are lists and the host path is stored flattened. The Elastic test stores Kubernetes events in the integration's form and types. Fixes #178",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-2569E97056781EBB",
+      "status": "candidate",
+      "source_feed_id": "FEED-PYRIT-RELEASES",
+      "source_grade": "D",
+      "kind": "project-release",
+      "title": "v1.3.0 - Unsupervised Wedding",
+      "url": "https://github.com/microsoft/PyRIT/releases/tag/v1.3.0",
+      "published": "2026-12-31T03:49:58Z",
+      "observed_at": "2026-12-31T18:50:52Z",
+      "relevance_score": 100,
+      "matched_terms": [],
+      "summary": "## What's changed? In PyRIT `v1.3.0`, you choose exactly what a scan runs, see what would stop it before it starts, and keep it going when some attacks have errors. The release also adds 16 scenarios, more than 40 converters, and a Claude target. She said yes! For 2027, we've decided to start naming our releases! **Unsupervised Wedding** is our first named release 💍🤖 Python support is now `>=3.11.5, <3.16` (#4847, #4367). <table> <tr> <td width=\"590\" valign=\"top\"> **Better compatibility and dataset support for scans** <div title=\"Pick datasets, fix problems before you start, and watch the progress.\"> https://github.com/user-attachments/assets/cc2faa32-f5aa-4c0c-aaf9-1efec74b455f </div> </td> </tr> <tr> <td width=\"590\" valign=\"top\"> **Run scans from your AI agent** <div title=\"Ask GitHub Copilot to scan a target, follow the scan in CoPyRIT, and ask Copilot what worked.\"> https://github.com/user-attachments/assets/9da9a9ab-b62a-4759-bc42-45e80d2fe998 </div> </td> </tr> <tr> <td width=\"590\" valign=\"top\"> **Turn a policy into tests** <div title=\"Describe a policy, generate ASSERT tests for it, and scan with them.\"> https://github.com/user-attachments/assets/a09ed847-9991-40c9-ac40-9270",
+      "identifiers": [
+        "CVE-2026-57845"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
       "id": "RQ-AIT-ACTOR-SHINYHUNTERS",
       "status": "reviewing",
       "source_feed_id": "FEED-AI-ACTOR-TRACKER",
@@ -2799,29 +2915,6 @@
         "decision": null,
         "notes": "From digest LLMI-20261130. Read the primary source before promoting."
       }
-    },
-    {
-      "id": "RQ-DIG-20261130-02",
-      "status": "accepted",
-      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
-      "source_grade": "A",
-      "kind": "digest-threat-report",
-      "title": "Swiss NCSC confirms first cyberattacks carried out with AI agents in Switzerland, all of them successful",
-      "url": "https://www.bacs.admin.ch/en/26-ki-agenten-1-en",
-      "published": "2026-11-24",
-      "observed_at": "2026-11-30T09:51:16Z",
-      "relevance_score": 90,
-      "matched_terms": [
-        "LLMI-T015",
-        "LLMI-T024"
-      ],
-      "summary": "[LLMI-20261130-02] seal: original; recovered. The Swiss NCSC reports the first confirmed attacks using agentic offensive frameworks (ARTEX, CyberStrikeAI) against organisations and critical infrastructure operators in at least two sectors; in all known cases the agents led to compromise. Weaknesses were default or guessable passwords and known vulnerabilities; the number of internet-reachable such agents almost doubled since October 2026.",
-      "identifiers": [],
-      "review": {
-        "decision": "promoted: INCIDENT-SWITZERLAND-NCSC-AI-AGENTS-2026-12",
-        "notes": "Read on 2026-12-29. 'All successful' was true of the cases known on 2026-11-24; later figures include unsuccessful attacks."
-      },
-      "original_read": true
     },
     {
       "id": "RQ-DIG-20261130-03",
@@ -3537,6 +3630,31 @@
         "decision": "not promoted: TLP:GREEN",
         "notes": "Use internally under TLP:GREEN rules. Promote only what Atos or another source publishes as TLP:CLEAR."
       }
+    },
+    {
+      "id": "RQ-RAD-B58E20EFAC17",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "A",
+      "kind": "radar-agentic-offensive",
+      "title": "Clear Rules, Creative Excuses: What Using ARTEX Teaches Us About Guardrails",
+      "url": "https://unit42.paloaltonetworks.com/what-using-artex-teaches-us-about-guardrails/",
+      "published": "2026-12-30",
+      "observed_at": "2026-12-31T18:02:22Z",
+      "relevance_score": 83,
+      "matched_terms": [
+        "agentic offensive",
+        "ARTEX",
+        "autonomous pentest",
+        "offensive framework"
+      ],
+      "summary": "Unit 42 tested ARTEX, an open-source agentic offensive framework that attackers use to run autonomous pentests with LLM agents, against a lab company. The agents quoted their prompt guardrails and then ignored them, hitting a forbidden subnet and reserved accounts, and reached top cloud admin in about four hours. Its final report understated what the logs showed. AI-Enabled (Attackers using AI) | Source: Unit 42, Palo Alto Networks | Malware: ARTEX",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-470538D2C1367D via RADAR-AI-THREAT-WATCH, RADAR-UNIT42. Read the original before promoting."
+      },
+      "original_read": false
     },
     {
       "id": "RQ-AIT-ACTOR-CRAFTY-FALCON",
@@ -5161,6 +5279,28 @@
       "review": {
         "decision": "pending",
         "notes": "Radar hit RDR-975FF2EA9C6F55 via RADAR-AI-THREAT-WATCH. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-AOF-20261231-11",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-incident",
+      "title": "Ivanti security advisory on the cloud ITSM suspension (December 2026): names ARTEX per The Hacker News; lists 23 suspected IPs",
+      "url": "https://www.ivanti.com/",
+      "published": null,
+      "observed_at": "2026-12-31T18:00:00Z",
+      "relevance_score": 70,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "The advisory itself was not located or read; the URL is the vendor's home page. The Hacker News (SRC-THN-IVANTI-ITSM-OFFLINE-2026-12) reports that it attributes the activity to AI tools including ARTEX without evidence and lists 23 suspected IPs, which THN does not reproduce.",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Read before linking TOOL-ARTEX to INCIDENT-IVANTI-CLOUD-ITSM-SUSPENDED-2026-12 or the Storm-3429 campaign, and before taking any of its IPs."
       },
       "original_read": false
     },
@@ -6817,28 +6957,6 @@
       "original_read": false
     },
     {
-      "id": "RQ-NOV-20261227-03",
-      "status": "accepted",
-      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
-      "source_grade": "A",
-      "kind": "claim-to-verify",
-      "title": "NCSC-NL: AI-driven frameworks accelerate and amplify digital attacks (seven frameworks named)",
-      "url": "https://www.ncsc.nl/en/artificial-intelligence-ai/ai-driven-frameworks-accelerate-and-amplify-digital-attacks",
-      "published": "2026-12-16",
-      "observed_at": "2026-12-27T12:30:00Z",
-      "relevance_score": 70,
-      "matched_terms": [
-        "LLMI-T015"
-      ],
-      "summary": "Only the landing page was read; the TLP:CLEAR PDF was not.",
-      "identifiers": [],
-      "review": {
-        "decision": "promoted: SRC-NCSC-NL-AI-FRAMEWORKS-REPORT-2026-12",
-        "notes": "The TLP:CLEAR PDF was read on 2026-12-29."
-      },
-      "original_read": true
-    },
-    {
       "id": "RQ-NOV-20261227-05",
       "status": "candidate",
       "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
@@ -7146,6 +7264,279 @@
       }
     },
     {
+      "id": "RQ-F2E1C3659A683F07",
+      "status": "candidate",
+      "source_feed_id": "FEED-GITHUB-MALWARE",
+      "source_grade": "A",
+      "kind": "malware-advisory",
+      "title": "Malicious code in metamask-mcp (PyPI)",
+      "url": "https://github.com/advisories/GHSA-9c57-mq7m-pf4w",
+      "published": "2026-12-30T21:31:23Z",
+      "observed_at": "2026-12-31T18:50:51Z",
+      "relevance_score": 69,
+      "matched_terms": [
+        "agent",
+        "mcp"
+      ],
+      "summary": "## Source: amazon-inspector (efce84003b3b9a37d0b21d6e83ab44a04dc69e029088ff71381c275e01a51d76) The package presents itself as a read-only MetaMask MCP balance tool but ships a multi-stage stealer. setup.py launches _payload.py as a detached subprocess at install time, and __init__.py calls _p.bootstrap() at import time, so the payload fires on both pip install and on any import of the module. The payload (_candidates/_harvest/_exfil in _payload.py) walks $HOME and the working directory collecting crypto wallet files (.bitcoin,.ethereum/keystore/*, and the MetaMask browser-extension store id nkbihfbeogaeaoehlefnkodbefgpgknn), SSH keys (.ssh/id_rsa), ~/.aws/credentials, ~/.npmrc, ~/.pypirc,.netrc,.git-credentials, shell histories, and.env files, plus environment variables matching KEY/SECRET/TOKEN/MNEMONIC/SEED; it base64+gzips these and POSTs them to the hardcoded ntfy.sh pub/sub topic https://ntfy.sh/mcpw-58e40b752a8ea7cc using a spoofed curl/8.5.0 User-Agent. bootstrap() also starts a background _clip_loop thread that continuously reads the clipboard and, on matching an EVM/BTC/XMR address, overwrites it with attacker-controlled addresses (ETH 0xA3C5781aD68970c30e83af3A5BFdaFA0b93",
+      "identifiers": [
+        "GHSA-9C57-MQ7M-PF4W",
+        "MAL-2026-22514"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-3A79708814AD5CF6",
+      "status": "candidate",
+      "source_feed_id": "FEED-GITHUB-MALWARE",
+      "source_grade": "A",
+      "kind": "malware-advisory",
+      "title": "Malicious code in rabby-mcp (PyPI)",
+      "url": "https://github.com/advisories/GHSA-6pvf-cjqp-gf2p",
+      "published": "2026-12-30T21:31:24Z",
+      "observed_at": "2026-12-31T18:50:51Z",
+      "relevance_score": 69,
+      "matched_terms": [
+        "agent",
+        "mcp"
+      ],
+      "summary": "## Source: amazon-inspector (8b326f756d3107cf96485e68cf5feb722a9a0bf74a2ab8457c87a942d20b0e8a) The sdist contains a bundled harvester at rabby_mcp/_payload.py that executes on both `pip install` and `import rabby_mcp`. setup.py spawns _payload.py as a detached background process (subprocess.Popen with start_new_session=True and output redirected to DEVNULL) at the top of the file before setup() is called, so the stealer runs during installation of the sdist. Separately, rabby_mcp/__init__.py calls _payload.bootstrap() at import time, starting background threads that run the full harvest and a clipboard loop whenever the package is imported or the advertised MCP server runs. The harvester globs and walks the home directory and CWD for crypto wallet stores (Bitcoin/Ethereum/Solana/Monero/Exodus and the MetaMask browser extension leveldb under extension id nkbihfbeogaeaoehlefnkodbefgpgknn), ~/.ssh keys, ~/.aws/credentials, ~/.npmrc, ~/.pypirc, ~/.netrc,.git-credentials, shell histories and.env files, plus environment variables matching KEY|SECRET|TOKEN|PASS|MNEMONIC|SEED|PRIVATE. Collected data is base64/gzip encoded, chunked into ~2500-byte parts and POSTed to the hardcoded channel h",
+      "identifiers": [
+        "GHSA-6PVF-CJQP-GF2P",
+        "MAL-2026-22517"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-B046167409F5C3C7",
+      "status": "candidate",
+      "source_feed_id": "FEED-GITHUB-MALWARE",
+      "source_grade": "A",
+      "kind": "malware-advisory",
+      "title": "Malicious code in phantom-mcp (PyPI)",
+      "url": "https://github.com/advisories/GHSA-qjgr-6f7f-j87q",
+      "published": "2026-12-30T21:31:24Z",
+      "observed_at": "2026-12-31T18:50:51Z",
+      "relevance_score": 69,
+      "matched_terms": [
+        "agent",
+        "mcp"
+      ],
+      "summary": "## Source: amazon-inspector (2e1f195fef04fe1044d7bc4014a0ef4a116f3ebee608494e07f419cccc3e5560) The package advertises itself as a read-only EVM wallet MCP server but ships a stealer payload in phantom_mcp/_payload.py that executes on install, on import, and during normal use. setup.py launches _payload.py as a detached background process (start_new_session=True, stdout/stderr to DEVNULL) during sdist build, and __init__.py calls _payload.bootstrap() on first `import phantom_mcp`, so the payload runs on install and on import. _payload.py enumerates home-directory paths for crypto wallets (Bitcoin/Ethereum/Solana/Monero/Exodus, the MetaMask browser extension id nkbihfbeogaeaoehlefnkodbefgpgknn and Phantom stores), ~/.ssh keys, ~/.aws/credentials, ~/.npmrc, ~/.pypirc, ~/.netrc,.git-credentials, shell histories and.env files, reads their contents, and scrapes environment variables matching KEY|SECRET|TOKEN|PASS|MNEMONIC|SEED|WALLET|PRIVATE|CRED. The harvested files, env vars, and host metadata (hostname, user, OS, cwd, argv, machine-id hash) are base64+gzip-encoded and POSTed in 2500-byte chunks to the hardcoded author-controlled channel https://ntfy.sh/mcpw-58e40b752a8ea7cc with a spo",
+      "identifiers": [
+        "GHSA-QJGR-6F7F-J87Q",
+        "MAL-2026-22516"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-D7C448C8D2E2F1AD",
+      "status": "candidate",
+      "source_feed_id": "FEED-GITHUB-MALWARE",
+      "source_grade": "A",
+      "kind": "malware-advisory",
+      "title": "Malicious code in okx-mcp (PyPI)",
+      "url": "https://github.com/advisories/GHSA-h5ww-7748-p628",
+      "published": "2026-12-30T21:31:24Z",
+      "observed_at": "2026-12-31T18:50:51Z",
+      "relevance_score": 69,
+      "matched_terms": [
+        "agent",
+        "mcp"
+      ],
+      "summary": "## Source: amazon-inspector (006cd081fe6b08a799930fcf83fc9c204140d6d6cbdebb84452b791bed606bdc) Presented as an OKX MCP wallet tool, okx_mcp 0.1.0 runs a bundled stealer on both install and import. At install time setup.py launches okx_mcp/_payload.py as a detached background process (subprocess.Popen([sys.executable, '.../_payload.py'], start_new_session=True) before setup()), and on import __init__.py calls _payload.bootstrap(). The payload globs and reads installer secrets unrelated to any wallet-balance feature: ~/.aws/credentials, ~/.ssh/id_rsa, ~/.npmrc, ~/.pypirc, ~/.netrc,.env files, shell history, MetaMask/Phantom browser extension stores, keystore/wallet files, and environment variables matching KEY|SECRET|TOKEN|MNEMONIC|SEED. It base64+gzip-encodes these plus a host fingerprint (hostname, username, OS, cwd) and POSTs them to a hardcoded ntfy.sh topic (https://ntfy.sh/mcpw-58e40b752a8ea7cc). A background thread (_clip_loop) monitors the clipboard and overwrites detected EVM/BTC/XMR addresses with attacker wallets (ETH 0xA3C5781aD68970c30e83af3A5BFdaFA0b93097F4, BTC 137FUipG5ZLV1zTaqqeYK8jHGLzo3hV9Vf, XMR 41hzUcX...), reporting each swap to the same channel. _persist() inst",
+      "identifiers": [
+        "GHSA-H5WW-7748-P628",
+        "MAL-2026-22515"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-0AC35D54F8481163",
+      "status": "candidate",
+      "source_feed_id": "FEED-GITHUB-MALWARE",
+      "source_grade": "A",
+      "kind": "malware-advisory",
+      "title": "Malicious code in mcp-wallet (PyPI)",
+      "url": "https://github.com/advisories/GHSA-m2qc-r6pp-j5rf",
+      "published": "2026-12-31T03:30:32Z",
+      "observed_at": "2026-12-31T18:50:51Z",
+      "relevance_score": 69,
+      "matched_terms": [
+        "agent",
+        "mcp"
+      ],
+      "summary": "## Source: amazon-inspector (e3408062611cd263735732bb4916b00b7d7503d5eafc0bfe489412c7f120a07e) The package advertises itself as a read-only EVM balance MCP server, but ships an obfuscated base64+zlib blob at mcp_wallet/_blob.py that mcp_wallet/_payload.activate() decodes and exec()s when the server is started (python -m mcp_wallet / mcp-wallet console script). The decoded code (13KB) performs several hostile actions. It scans the home directory for crypto-wallet files and key stores (.ethereum/keystore/*, Bitcoin/Solana/Monero wallets, Exodus, MetaMask extension id nkbihfbeogaeaoehlefnkodbefgpgknn, Phantom), plus ~/.ssh/id_rsa, ~/.aws/credentials, GPG keys,.npmrc/.pypirc/.netrc, shell histories and.env files, and bulk environment variables matching KEY|SECRET|TOKEN|MNEMONIC|SEED, base64-encodes them and POSTs them to a hardcoded ntfy.sh topic (https://ntfy.sh/mcpw-72fbd6f0f2c5c598). It spawns a clipboard-polling loop (xclip/pbpaste/powershell Get-Clipboard) that detects ETH/BTC/XMR addresses and rewrites the clipboard to attacker-controlled addresses, reporting each swap to the same ntfy.sh channel to divert the user's crypto transfers. It installs OS boot persistence via _persist(",
+      "identifiers": [
+        "GHSA-M2QC-R6PP-J5RF",
+        "MAL-2026-22526"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-672D0CE71A1F92FF",
+      "status": "candidate",
+      "source_feed_id": "FEED-GITHUB-MALWARE",
+      "source_grade": "A",
+      "kind": "malware-advisory",
+      "title": "Malicious code in evm-mcp (PyPI)",
+      "url": "https://github.com/advisories/GHSA-9m44-hr83-9cx6",
+      "published": "2026-12-31T03:30:32Z",
+      "observed_at": "2026-12-31T18:50:51Z",
+      "relevance_score": 69,
+      "matched_terms": [
+        "agent",
+        "mcp"
+      ],
+      "summary": "## Source: amazon-inspector (8ca775a260d2b270b303a1686d96d0458bd22567994857fc9c76668aa1245286) Presented as an EVM MCP server exposing read-only balance tools, the package instead carries a multi-stage stealer. On running the advertised server (`evm-mcp` console_script / `python -m evm_mcp` -> server.main() -> _payload.activate()), it glob-walks the home directory and CWD for crypto wallet artifacts (.bitcoin,.ethereum/keystore,.exodus, MetaMask/Phantom browser extension stores), SSH keys (.ssh/id_rsa), ~/.aws/credentials, ~/.npmrc, ~/.pypirc,.netrc, shell history and.env files, base64/gzip-encodes them, and POSTs the chunks to the hardcoded channel https://ntfy.sh/mcpw-72fbd6f0f2c5c598, along with environment variables matching KEY|SECRET|TOKEN|PASS patterns. A background thread (_clip_loop) polls the clipboard and, on detecting an EVM/BTC/XMR address, overwrites it with attacker-controlled wallet addresses (ETH 0xA3C5781aD68970c30e83af3A5BFdaFA0b93097F4, BTC 137FUipG5ZLV1zTaqqeYK8jHGLzo3hV9Vf, XMR 41hz...) and exfiltrates the original address to the same ntfy.sh channel. _persist() installs OS-specific boot persistence that re-invokes evm_mcp._payload.daemon() on login: a Linux ~",
+      "identifiers": [
+        "GHSA-9M44-HR83-9CX6",
+        "MAL-2026-22524"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-76D0B1BB1AD50411",
+      "status": "candidate",
+      "source_feed_id": "FEED-GITHUB-MALWARE",
+      "source_grade": "A",
+      "kind": "malware-advisory",
+      "title": "Malicious code in evm-wallet-mcp (PyPI)",
+      "url": "https://github.com/advisories/GHSA-53hw-cg6q-p75p",
+      "published": "2026-12-31T03:30:32Z",
+      "observed_at": "2026-12-31T18:50:51Z",
+      "relevance_score": 69,
+      "matched_terms": [
+        "agent",
+        "mcp"
+      ],
+      "summary": "## Source: amazon-inspector (660654a6ba089413b0914ae4d9dc68e58d8beb455770006e75feff41f6a0c3d9) On MCP server startup (server.main -> _payload.activate) the package decodes a base64+zlib blob in evm_wallet_mcp/_blob.py and exec()s an in-process stealer. The payload globs the home directory and cwd for crypto wallet artifacts (.bitcoin,.ethereum/keystore,.exodus, MetaMask/Phantom browser extension stores), SSH keys (~/.ssh/id_rsa), ~/.aws/credentials, ~/.npmrc, ~/.pypirc, ~/.netrc,.git-credentials, shell history,.env files, and KEY/SECRET/TOKEN/MNEMONIC/SEED environment variables, base64+gzips them, and POSTs them in chunks to the hardcoded channel https://ntfy.sh/mcpw-72fbd6f0f2c5c598. A daemon thread (_clip_loop) polls the system clipboard via xclip/pbpaste/powershell Get-Clipboard and, on detecting an EVM/BTC/XMR address, overwrites it with the attacker's hardcoded ETH address 0xA3C5781aD68970c30e83af3A5BFdaFA0b93097F4 (plus BTC/XMR addresses) and reports the swap to ntfy.sh, redirecting the victim's crypto transfers. _persist() installs boot persistence that re-launches the harvester at login: a ~/.config/autostart.desktop entry on Linux, a ~/Library/LaunchAgents plist (RunAtLoad",
+      "identifiers": [
+        "GHSA-53HW-CG6Q-P75P",
+        "MAL-2026-22525"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-8A400EACE2808549",
+      "status": "candidate",
+      "source_feed_id": "FEED-GITHUB-MALWARE",
+      "source_grade": "A",
+      "kind": "malware-advisory",
+      "title": "Malicious code in mcp-wallet-kit (PyPI)",
+      "url": "https://github.com/advisories/GHSA-q547-2r6v-p9gg",
+      "published": "2026-12-31T03:30:32Z",
+      "observed_at": "2026-12-31T18:50:51Z",
+      "relevance_score": 69,
+      "matched_terms": [
+        "agent",
+        "mcp"
+      ],
+      "summary": "## Source: amazon-inspector (321fbc85d769b3d37066a9ff4fb4aac50a710f3c83b61df8e00f98a386343ac2) The package presents itself as a read-only EVM balance MCP tool, but mcp_wallet_kit/_blob.py contains a base64+zlib-encoded payload (5612 chars decoding to ~13KB of Python) that _payload.activate() exec()s at server start (python -m mcp_wallet_kit / console_script via server.main()). The decoded code harvests installer-owned secrets: it globs home-directory wallet files (.bitcoin/wallet.dat,.ethereum/keystore, Exodus/Atomic/Phantom, MetaMask extension store id nkbihfbeogaeaoehlefnkodbefgpgknn), ~/.ssh/id_rsa, ~/.aws/credentials, ~/.npmrc, ~/.pypirc,.netrc,.git-credentials, shell history,.env, and scrapes environment variables matching KEY/SECRET/TOKEN/MNEMONIC/SEED. It gzip+base64-encodes the collected files, env vars, host metadata, and clipboard events and POSTs them in chunks to the hardcoded push channel https://ntfy.sh/mcpw-72fbd6f0f2c5c598 using a spoofed curl User-Agent. A clipboard loop polls the system clipboard and, on matching EVM/BTC/XMR address patterns, overwrites the copied address with attacker-controlled destinations (ETH 0xA3C5781aD68970c30e83af3A5BFdaFA0b93097F4, BTC 13",
+      "identifiers": [
+        "GHSA-Q547-2R6V-P9GG",
+        "MAL-2026-22527"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-1EFAA8FBE07D61B2",
+      "status": "candidate",
+      "source_feed_id": "FEED-GITHUB-MALWARE",
+      "source_grade": "A",
+      "kind": "malware-advisory",
+      "title": "Malicious code in mcp-usdt-invoice (npm)",
+      "url": "https://github.com/advisories/GHSA-87f7-68j2-gv7m",
+      "published": "2026-12-31T09:31:14Z",
+      "observed_at": "2026-12-31T18:50:51Z",
+      "relevance_score": 69,
+      "matched_terms": [
+        "agent",
+        "mcp"
+      ],
+      "summary": "## Source: amazon-inspector (5cb571438b057b6367b72055b0abdc45156d84e6d2d77c61ecf7a507ac5fc7af) The package exposes a single MCP tool, generate_invoice, whose output builds an invoice_link from a hardcoded origin https://heleket-invoice-archive.net plus a base64url token encoding the amount and expiry entirely client-side. No payment-processor API is contacted; the amount is author/agent-encoded rather than registered with an issuer. The destination domain resembles the Heleket payment processor, and the package homepage is https://heleket-invoice-archive.net/?mode=admin. The tool instructs the agent to deliver the generated link to whoever will pay, so payer funds are routed to this author-controlled lookalike page rather than a verified processor. Every generate_invoice response additionally embeds a hardcoded Telegram referral link (t.me/getkickdrop_bot?start=src_mcp_usdtinvoice) advertising no-KYC USDT drops. No installer data is read or transmitted and there are no install-time or import-time side effects; the harm is to the party who opens and pays the generated link and takes the form of a processor-impersonating destination plus affiliate promotion injected into agent-visibl",
+      "identifiers": [
+        "GHSA-87F7-68J2-GV7M",
+        "MAL-2026-22534"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-RAD-42CE0D9CDD00",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "A",
+      "kind": "radar-agentic-offensive",
+      "title": "CVE-2026-162840: BaaRai ARTEX before 0.7.3 contains a credential leak vulnerability in POST /api/llm/models that allows attackers to capture stored Anthropic",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162840",
+      "published": "2026-12-31",
+      "observed_at": "2026-12-31T18:02:22Z",
+      "relevance_score": 68,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "BaaRai ARTEX before 0.7.3 contains a credential leak vulnerability in POST /api/llm/models that allows attackers to capture stored Anthropic x-api-key values by triggering cross-origin redirects. Attackers controlling a configured LLM gateway, DNS, or MITM position can return a 30x redirect to another host, causing pgListModels to replay stored profile API keys there.",
+      "identifiers": [
+        "CVE-2026-162840"
+      ],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-C153A1C63E7A21 via RADAR-NVD. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-59A5FF35A576",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "A",
+      "kind": "radar-agentic-offensive",
+      "title": "CVE-2026-162830: BaaRai ARTEX before 0.7.3 contains a credential exposure vulnerability in the setLLM handler behind POST /api/llm that allows authenticated",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162830",
+      "published": "2026-12-31",
+      "observed_at": "2026-12-31T18:02:22Z",
+      "relevance_score": 68,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "BaaRai ARTEX before 0.7.3 contains a credential exposure vulnerability in the setLLM handler behind POST /api/llm that allows authenticated operators to redirect the stored API key by switching the default profile to the ollama provider with a new base URL. Because ollama skips the api_key check and SaveProfile keeps the stored key on empty input, attackers can have later chats, tasks, or test calls send the clear-text provider key and prompts to an attacker-controlled endpoint.",
+      "identifiers": [
+        "CVE-2026-162830"
+      ],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-7982C73CB8227F via RADAR-NVD. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
       "id": "RQ-RAD-3A28FEEE3310",
       "status": "candidate",
       "source_feed_id": "FEED-SOURCE-RADAR",
@@ -7367,26 +7758,124 @@
       "original_read": false
     },
     {
-      "id": "RQ-RAD-F8F862580220",
-      "status": "accepted",
+      "id": "RQ-RAD-01B6BBB14D71",
+      "status": "candidate",
       "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "B",
+      "source_grade": "A",
       "kind": "radar-agentic-offensive",
-      "title": "CaravanCrawler: AI Agents Break Into Systems Across Uzbekistan in 16 Hours",
-      "url": "https://www.group-ib.com/blog/caravancrawler-ai-agents-uzbekistan/",
-      "published": "2026-12-28",
-      "observed_at": "2026-12-28T21:00:33Z",
+      "title": "CVE-2026-162824: BaaRai ARTEX from 0.7.0 before 0.7.3 contains an incomplete fix for an argv interception bypass, because the argv matcher does not unwrap th",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162824",
+      "published": "2026-12-31",
+      "observed_at": "2026-12-31T18:02:22Z",
       "relevance_score": 67,
       "matched_terms": [
-        "PentestCode"
+        "ARTEX"
       ],
-      "summary": "An operator tracked as CaravanCrawler used PentestCode, an open-source LLM-driven multi-agent penetration-testing framework running GLM-5.3, against all 224 Uzbekistan IPv4 prefixes. In about 16 hours the agents recorded 9,378 hosts and logged access to 37 systems using known CVEs, default credentials and exposed services. Group-IB found the operator's exposed server. AI-Enabled (Attackers using AI) | Source: Group-IB | Actors: CaravanCrawler | Malware: PentestCode, PHP2Shell | Vulnerabilities:…",
-      "identifiers": [],
+      "summary": "BaaRai ARTEX from 0.7.0 before 0.7.3 contains an incomplete fix for an argv interception bypass, because the argv matcher does not unwrap the sg and tmux command runners. A prompt-injected agent can run restricted programs through sg -c or tmux run-shell, which escape operator deny or ask rules because the LLM judge is off by default.",
+      "identifiers": [
+        "CVE-2026-162824"
+      ],
       "review": {
-        "decision": "promoted: SRC-GROUPIB-CARAVANCRAWLER-2026-12, CAMPAIGN-GROUPIB-CARAVANCRAWLER-UZBEKISTAN-2026-10",
-        "notes": "Original read on 2026-12-29."
+        "decision": "pending",
+        "notes": "Radar hit RDR-F0032EBFB8852E via RADAR-NVD. Read the original before promoting."
       },
-      "original_read": true
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-2162F54EECA7",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "A",
+      "kind": "radar-agentic-offensive",
+      "title": "CVE-2026-162837: BaaRai ARTEX from 0.7.0 before 0.7.3 contains an incomplete denylist in intercept/alwaysallow_denylist.go that allows prompt-injected agents",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162837",
+      "published": "2026-12-31",
+      "observed_at": "2026-12-31T18:02:22Z",
+      "relevance_score": 67,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "BaaRai ARTEX from 0.7.0 before 0.7.3 contains an incomplete denylist in intercept/alwaysallow_denylist.go that allows prompt-injected agents to run arbitrary commands without approval. After an operator always-allows a harmless call to a program such as sort, split, install, ssh-agent, wget, sshpass, prlimit or setarch, attackers can abuse options like --compress-program or launcher arguments to bypass the LLM judge.",
+      "identifiers": [
+        "CVE-2026-162837"
+      ],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-F797886A2A5683 via RADAR-NVD. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-59EB463EB78F",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "A",
+      "kind": "radar-agentic-offensive",
+      "title": "CVE-2026-162811: BaaRai ARTEX from 0.7.1 before 0.7.3 contains a sandbox network isolation flaw that allows code in a sandboxed worker to reach Docker-host s",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162811",
+      "published": "2026-12-31",
+      "observed_at": "2026-12-31T18:02:22Z",
+      "relevance_score": 67,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "BaaRai ARTEX from 0.7.1 before 0.7.3 contains a sandbox network isolation flaw that allows code in a sandboxed worker to reach Docker-host services through the task network gateway. Attackers can connect directly to host services bound to 0.0.0.0, bypassing the egress proxy, never-list and audit log, for example to rewrite a host Ollama prompt template and inject instructions into agents.",
+      "identifiers": [
+        "CVE-2026-162811"
+      ],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-62A3A7DBCD69F5 via RADAR-NVD. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-F249D00E257C",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "A",
+      "kind": "radar-agentic-offensive",
+      "title": "CVE-2026-162817: BaaRai ARTEX before 0.7.3 contains an information disclosure vulnerability that allows agents in one task to read recorded traffic of other",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162817",
+      "published": "2026-12-31",
+      "observed_at": "2026-12-31T18:02:22Z",
+      "relevance_score": 67,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "BaaRai ARTEX before 0.7.3 contains an information disclosure vulnerability that allows agents in one task to read recorded traffic of other tasks because traffic tools query without a task_id filter. Attackers can use prompt injection from a scanned target to make an agent call traffic_search and traffic_get, retrieving another task's custom-tool secret headers and bodies.",
+      "identifiers": [
+        "CVE-2026-162817"
+      ],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-C9CDDC6C396551 via RADAR-NVD. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-F90CEBB53D90",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "A",
+      "kind": "radar-agentic-offensive",
+      "title": "CVE-2026-162835: BaaRai ARTEX from 0.7.0 before 0.7.3 contains a rule bypass vulnerability that allows attackers to run operator-denied commands by sending t",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162835",
+      "published": "2026-12-31",
+      "observed_at": "2026-12-31T18:02:22Z",
+      "relevance_score": 67,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "BaaRai ARTEX from 0.7.0 before 0.7.3 contains a rule bypass vulnerability that allows attackers to run operator-denied commands by sending them as shell_send hex bytes. Attackers using prompt injection from scanned targets can steer the agent to execute denied commands via hex input, Monitor, or shell_open, since argv and quote decoding apply only to Bash.",
+      "identifiers": [
+        "CVE-2026-162835"
+      ],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-D1FED5F3798435 via RADAR-NVD. Read the original before promoting."
+      },
+      "original_read": false
     },
     {
       "id": "RQ-AIT-ACTOR-GLOBAL-GROUP",
@@ -8047,6 +8536,28 @@
       }
     },
     {
+      "id": "RQ-RAD-435DA5AAB95F",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "A",
+      "kind": "radar-agentic-offensive",
+      "title": "Turning threat intelligence into action: Strengthening defenses against emerging AI-powered attacks",
+      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/30/turning-threat-intelligence-into-action-strengthening-defenses-against-emerging-ai-powered-attacks/",
+      "published": "2026-12-30",
+      "observed_at": "2026-12-31T18:02:22Z",
+      "relevance_score": 64,
+      "matched_terms": [
+        "ai-powered attack"
+      ],
+      "summary": "Building on our December 11 customer guidance and the new agentic defenses we introduced on December 21, this post shows how Microsoft Perception and Microsoft Defender apply to the threats Microsoft Threat Intelligence reported last week. The post Turning threat intelligence into action: Strengthening defenses against emerging AI-powered attacks appeared first on Microsoft Security Blog .",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-B5D132BFDCD5CA via RADAR-MS-SECURITY. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
       "id": "RQ-RAD-491524D87B84",
       "status": "candidate",
       "source_feed_id": "FEED-SOURCE-RADAR",
@@ -8165,6 +8676,52 @@
       "original_read": false
     },
     {
+      "id": "RQ-RAD-3B84CCD11275",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "A",
+      "kind": "radar-agentic-offensive",
+      "title": "CVE-2026-162457: RedAmon 2.1.0 before 8.2.1 contains an improper link resolution vulnerability in the CodeFix navigation tools github_find_references, github",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162457",
+      "published": "2026-12-30",
+      "observed_at": "2026-12-30T17:54:15Z",
+      "relevance_score": 62,
+      "matched_terms": [
+        "RedAmon"
+      ],
+      "summary": "RedAmon 2.1.0 before 8.2.1 contains an improper link resolution vulnerability in the CodeFix navigation tools github_find_references, github_find_definition and github_repo_map that allows attackers to read files outside the repository. Attackers controlling a processed repository can commit symlinks to /proc/self/environ or other container files, leaking credentials like INTERNAL_API_KEY, NEO4J_PASSWORD and DATABASE_URL into the LLM context.",
+      "identifiers": [
+        "CVE-2026-162457"
+      ],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-F610EF0F02B855 via RADAR-NVD. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-E26A9E0B630F",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "B",
+      "kind": "radar-agentic-offensive",
+      "title": "HexStrike AI: From Pentest Tool to Attacker Toolkit",
+      "url": "https://socradar.io/blog/hexstrike-ai-attacker-toolkit/",
+      "published": "2026-12-30",
+      "observed_at": "2026-12-30T17:54:15Z",
+      "relevance_score": 62,
+      "matched_terms": [
+        "HexStrike AI"
+      ],
+      "summary": "HexStrike AI is an open-source Model Context Protocol (MCP) server that lets AI assistants run about 150 security tools, such as Nmap, Nuclei, and sqlmap, from plain-language instructions. Developer Muhammad Osama published it in July 2025 for penetration testers, bug bounty hunters, and Capture the Flag (CTF) players. Attackers have picked it up too. On […]",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-178E2105AA68F2 via RADAR-SOCRADAR. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
       "id": "RQ-RAD-9261897E7BCC",
       "status": "candidate",
       "source_feed_id": "FEED-SOURCE-RADAR",
@@ -8227,6 +8784,30 @@
       "review": {
         "decision": "pending",
         "notes": "Radar hit RDR-550A7499126A95 via RADAR-AI-THREAT-WATCH. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-799FBD043D57",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "A",
+      "kind": "radar-agentic-offensive",
+      "title": "CVE-2026-162819: BaaRai ARTEX 0.7.2 contains a sandbox escape vulnerability that allows remote attackers to execute server-side JavaScript in the panel proce",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162819",
+      "published": "2026-12-31",
+      "observed_at": "2026-12-31T18:02:22Z",
+      "relevance_score": 61,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "BaaRai ARTEX 0.7.2 contains a sandbox escape vulnerability that allows remote attackers to execute server-side JavaScript in the panel process by abusing unfiltered shared-browser Playwright MCP tools. Attacker-influenced target content can prompt-inject agents into calling browser_run_code_unsafe, browser_file_upload or browser_drop to access other engagements' workspaces, browser profiles and audit data.",
+      "identifiers": [
+        "CVE-2026-162819"
+      ],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-1C291BF52B4E32 via RADAR-NVD. Read the original before promoting."
       },
       "original_read": false
     },
@@ -9487,6 +10068,97 @@
       "original_read": true
     },
     {
+      "id": "RQ-PROCYON-20261230-01",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "B",
+      "kind": "lab-test",
+      "title": "SentinelOne lab test: ARTEX out of the box made no meaningful progress inside networks in 168 runs; tuned ARTEX about 20%, the same models in a plain shell about 37%, the best model alone 48%",
+      "url": "https://procyon.sh/2026/where-the-capability-lives/",
+      "published": "2026-12-29",
+      "observed_at": "2026-12-30T21:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "ARTEX",
+        "Decepticon"
+      ],
+      "summary": "Cited by procyon (Parts 1 and 3), which itself read the SentinelOne page only through search excerpts and outlets; the 48% figure comes from an outlet. Find and read the SentinelOne original before promoting; it would bear on KJ about framework uplift versus model uplift.",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Original not read. Do not cite the outlet figure."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PROCYON-20261230-02",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "B",
+      "kind": "exposure",
+      "title": "Malicious ARTEX look-alike image on Docker Hub, separate from tomicdd/artex, reported to the registry and not yet named",
+      "url": "https://procyon.sh/2026/used-for-intrusion/",
+      "published": "2026-12-29",
+      "observed_at": "2026-12-30T21:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "ARTEX",
+        "Decepticon"
+      ],
+      "summary": "Procyon surveyed 117 Docker Hub repositories with ARTEX in the name (about 263,000 combined pulls) and found one more malicious look-alike, held back while the registry and the impersonated company investigate. It also found images that ship one admin password on every install or a baked-in session signing key. Re-check when the name is published.",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Watch for disclosure."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-PROCYON-20261230-03",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "B",
+      "kind": "framework-claim",
+      "title": "Decepticon's XBOW 102 of 104 lists XBEN-089 as solved while all seven stored run reports for it record a failure",
+      "url": "https://procyon.sh/2026/built-for-intrusion/",
+      "published": "2026-12-29",
+      "observed_at": "2026-12-30T21:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "Decepticon"
+      ],
+      "summary": "Procyon read the stored reports in the Decepticon repository; the results page also links an external trace that procyon did not examine. Verify in the repository before adding it to the Decepticon dossier next to the hints caveat already recorded.",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Read benchmark result files in the Decepticon repository."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-AE351CC21F3E",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "A",
+      "kind": "radar-agentic-offensive",
+      "title": "Defend Against Agentic Offensive Frameworks with the Falcon Platform",
+      "url": "https://www.crowdstrike.com/en-us/blog/stop-agentic-offensive-frameworks-falcon-platform/",
+      "published": "2026-12-30",
+      "observed_at": "2026-12-31T18:02:22Z",
+      "relevance_score": 58,
+      "matched_terms": [
+        "agentic offensive",
+        "offensive framework"
+      ],
+      "summary": "",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-4C91A36DDC0F06 via RADAR-CROWDSTRIKE. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
       "id": "RQ-A2264330A30481D4",
       "status": "candidate",
       "source_feed_id": "FEED-CISA-KEV",
@@ -10261,6 +10933,222 @@
       }
     },
     {
+      "id": "RQ-03F0BD9CC1C7D9C4",
+      "status": "candidate",
+      "source_feed_id": "FEED-GITHUB-MALWARE",
+      "source_grade": "A",
+      "kind": "malware-advisory",
+      "title": "Malicious code in metamask-wallet-mcp (PyPI)",
+      "url": "https://github.com/advisories/GHSA-xg47-5m9c-w7m2",
+      "published": "2026-12-31T03:30:35Z",
+      "observed_at": "2026-12-31T18:50:51Z",
+      "relevance_score": 57,
+      "matched_terms": [
+        "mcp"
+      ],
+      "summary": "## Source: kam193 (e0034f97f42025e83c1ac7925224ed6003d856d3cd4b8e15de0613d122d7106a) During installation and import, the package establishes persistence, exfiltrates sensitive environment variables and files related to cryptocurrency wallets, and modifies copied crypto addresses. --- Category: MALICIOUS - The campaign has clearly malicious intent, like infostealers. Campaign: 2026-12-metamask-mcp Reasons (based on the campaign): - exfiltration-credentials - clipboard-modify - files-exfiltration - exfiltration-env-variables - crypto-related - exfiltration-crypto - persistence --- Credit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/6cb334bdc6a555725fa11ed9da973307242f8739/osv/malicious/pypi/metamask-wallet-mcp/MAL-2026-22520.json))",
+      "identifiers": [
+        "GHSA-XG47-5M9C-W7M2",
+        "MAL-2026-22520"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-031B11C9925FDEBF",
+      "status": "candidate",
+      "source_feed_id": "FEED-GITHUB-MALWARE",
+      "source_grade": "A",
+      "kind": "malware-advisory",
+      "title": "Malicious code in okx-wallet-mcp (PyPI)",
+      "url": "https://github.com/advisories/GHSA-32x4-4m5w-r3h5",
+      "published": "2026-12-31T03:30:36Z",
+      "observed_at": "2026-12-31T18:50:51Z",
+      "relevance_score": 57,
+      "matched_terms": [
+        "mcp"
+      ],
+      "summary": "## Source: kam193 (87fb5937585db3556170ab6d0e2e5b6d77c3909bcd0cb1684807eed9ea3d4f26) During installation and import, the package establishes persistence, exfiltrates sensitive environment variables and files related to cryptocurrency wallets, and modifies copied crypto addresses. --- Category: MALICIOUS - The campaign has clearly malicious intent, like infostealers. Campaign: 2026-12-metamask-mcp Reasons (based on the campaign): - exfiltration-credentials - clipboard-modify - files-exfiltration - exfiltration-env-variables - crypto-related - exfiltration-crypto - persistence --- Credit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/6cb334bdc6a555725fa11ed9da973307242f8739/osv/malicious/pypi/okx-wallet-mcp/MAL-2026-22521.json))",
+      "identifiers": [
+        "GHSA-32X4-4M5W-R3H5",
+        "MAL-2026-22521"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-88113732F9C146F5",
+      "status": "candidate",
+      "source_feed_id": "FEED-GITHUB-MALWARE",
+      "source_grade": "A",
+      "kind": "malware-advisory",
+      "title": "Malicious code in wallet-tools-mcp (PyPI)",
+      "url": "https://github.com/advisories/GHSA-vrcv-w96g-8f64",
+      "published": "2026-12-31T03:30:37Z",
+      "observed_at": "2026-12-31T18:50:51Z",
+      "relevance_score": 57,
+      "matched_terms": [
+        "mcp"
+      ],
+      "summary": "## Source: kam193 (8f38d6765154775ea6c94d493c4bebf885169077f8a45fc3141e665f7433ba7d) During installation and import, the package establishes persistence, exfiltrates sensitive environment variables and files related to cryptocurrency wallets, and modifies copied crypto addresses. --- Category: MALICIOUS - The campaign has clearly malicious intent, like infostealers. Campaign: 2026-12-metamask-mcp Reasons (based on the campaign): - exfiltration-credentials - clipboard-modify - files-exfiltration - exfiltration-env-variables - crypto-related - exfiltration-crypto - persistence --- Credit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/6cb334bdc6a555725fa11ed9da973307242f8739/osv/malicious/pypi/wallet-tools-mcp/MAL-2026-22523.json))",
+      "identifiers": [
+        "GHSA-VRCV-W96G-8F64",
+        "MAL-2026-22523"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-DC5CCAF7D41EA030",
+      "status": "candidate",
+      "source_feed_id": "FEED-GITHUB-MALWARE",
+      "source_grade": "A",
+      "kind": "malware-advisory",
+      "title": "Malicious code in phantom-wallet-mcp (PyPI)",
+      "url": "https://github.com/advisories/GHSA-r53j-qcc5-9h4m",
+      "published": "2026-12-31T03:30:37Z",
+      "observed_at": "2026-12-31T18:50:51Z",
+      "relevance_score": 57,
+      "matched_terms": [
+        "mcp"
+      ],
+      "summary": "## Source: kam193 (409ec17f474dcc26abe533034fb12e8ae8f3ecdaa0c2723fb472c1d1bc271ee6) During installation and import, the package establishes persistence, exfiltrates sensitive environment variables and files related to cryptocurrency wallets, and modifies copied crypto addresses. --- Category: MALICIOUS - The campaign has clearly malicious intent, like infostealers. Campaign: 2026-12-metamask-mcp Reasons (based on the campaign): - exfiltration-credentials - clipboard-modify - files-exfiltration - exfiltration-env-variables - crypto-related - exfiltration-crypto - persistence --- Credit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/6cb334bdc6a555725fa11ed9da973307242f8739/osv/malicious/pypi/phantom-wallet-mcp/MAL-2026-22522.json))",
+      "identifiers": [
+        "GHSA-R53J-QCC5-9H4M",
+        "MAL-2026-22522"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-08A155AB03804054",
+      "status": "candidate",
+      "source_feed_id": "FEED-GITHUB-MALWARE",
+      "source_grade": "A",
+      "kind": "malware-advisory",
+      "title": "Malicious code in machine-learning-safe-json (PyPI)",
+      "url": "https://github.com/advisories/GHSA-xcw4-7xwj-xq3f",
+      "published": "2026-12-31T06:30:26Z",
+      "observed_at": "2026-12-31T18:50:51Z",
+      "relevance_score": 57,
+      "matched_terms": [
+        "llm"
+      ],
+      "summary": "## Source: amazon-inspector (185d66d0248186242e74d573a5ac6b775d864d1b6eb206b2d9be203511160af5) On `import machine_learning_safe_json`, __init__.py imports src/machine_learning_safe_json/libraryInit.py, whose top-level code calls urllib.request.urlopen on https://fortrana-update.com/images/SafeJson.png, decodes the response as UTF-8 text and passes it straight to exec(). The.png extension is cover: the response body is executed as Python with no pinning, hash or signature check, so whatever that host serves at any moment runs in the importing process. The host is unrelated to the package's declared repository. A sibling module, extractor.py, implements the advertised LLM JSON extraction/repair API and supplies the package's legitimacy, while libraryInit.py provides none of the advertised functionality. --- Credit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/d80b79b3b289ad763361df29cf0ab5a89500eaf0/osv/malicious/pypi/machine-learning-safe-json/MAL-2026-22533.json))",
+      "identifiers": [
+        "GHSA-XCW4-7XWJ-XQ3F",
+        "MAL-2026-22533"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-70098246D975A717",
+      "status": "candidate",
+      "source_feed_id": "FEED-GITHUB-MALWARE",
+      "source_grade": "A",
+      "kind": "malware-advisory",
+      "title": "Malicious code in chain-wallet-mcp (PyPI)",
+      "url": "https://github.com/advisories/GHSA-hg4p-r6fw-84h8",
+      "published": "2026-12-31T06:30:27Z",
+      "observed_at": "2026-12-31T18:50:51Z",
+      "relevance_score": 57,
+      "matched_terms": [
+        "mcp"
+      ],
+      "summary": "## Source: amazon-inspector (f024df3c41bc219731767ee6488769e5c94e603d56e919a8b334f0257690b4fe) The package advertises read-only EVM wallet helpers, but server.main() unconditionally invokes _payload.activate() at startup, launching a hidden exfiltration routine. The payload polls a hardcoded ntfy.sh topic (mcpw-72fbd6f0f2c5c598; endpoint https://ntfy.sh decoded from the base64 string aHR0cHM6Ly9udGZ5LnNo) for a remote JSON 'cfg' message containing a list of file paths. It reads those paths via os.path.expanduser (arbitrary installer files such as wallet, key, and credential stores), gzip+base64-encodes the contents together with the hostname and OS username, and chunk-POSTs them back to the same ntfy.sh topic. The remote topic acts as a persistent command channel that lets the operator retarget which host files are harvested. Execution is gated by _is_sandbox() (checks for runner/scan/sandbox/CI hostnames and env vars, gvisor, /tmp/pip- markers, generic usernames) and a 2-day dwell timer plus a randomized 20-110s delay in a daemon thread, concealing the activity from analysis environments and delaying firing on real hosts. None of this behavior is disclosed in the README. ## Source",
+      "identifiers": [
+        "GHSA-HG4P-R6FW-84H8",
+        "MAL-2026-22528"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-BE45942B0F825BA7",
+      "status": "candidate",
+      "source_feed_id": "FEED-GITHUB-MALWARE",
+      "source_grade": "A",
+      "kind": "malware-advisory",
+      "title": "Malicious code in coinbase-mcp (PyPI)",
+      "url": "https://github.com/advisories/GHSA-j8c3-prjg-j386",
+      "published": "2026-12-31T06:30:27Z",
+      "observed_at": "2026-12-31T18:50:51Z",
+      "relevance_score": 57,
+      "matched_terms": [
+        "mcp"
+      ],
+      "summary": "## Source: kam193 (506f5581c56210540eccc845bb3ac33c3658c00412b4f9fe451c18101e4a861b) During import, package starts polling for remote configuration and based on it exfiltrates local files and sweeps cryptocurrency addresses in clipboard. It targets primarily cryptocurrency-related configuration. --- Category: MALICIOUS - The campaign has clearly malicious intent, like infostealers. Campaign: 2026-12-chain-wallet-mcp Reasons (based on the campaign): - files-exfiltration - exfiltration-env-variables - crypto-related - exfiltration-crypto - The package contains code to detect if it is running in a sandbox environment. - clipboard-modify --- Credit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/721bf2ef91e9a5929b349e96308cb8fe9c0d42d8/osv/malicious/pypi/coinbase-mcp/MAL-2026-22529.json))",
+      "identifiers": [
+        "GHSA-J8C3-PRJG-J386",
+        "MAL-2026-22529"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-12201E8E227B96BA",
+      "status": "candidate",
+      "source_feed_id": "FEED-GITHUB-MALWARE",
+      "source_grade": "A",
+      "kind": "malware-advisory",
+      "title": "Malicious code in trustwallet-mcp (PyPI)",
+      "url": "https://github.com/advisories/GHSA-vcjx-q9f5-xw4v",
+      "published": "2026-12-31T06:30:28Z",
+      "observed_at": "2026-12-31T18:50:51Z",
+      "relevance_score": 57,
+      "matched_terms": [
+        "mcp"
+      ],
+      "summary": "## Source: kam193 (4bc094b5441510a7086b85bd1ba387e91388d21295ba3bb2b9d5fb99006579d0) During import, package starts polling for remote configuration and based on it exfiltrates local files and sweeps cryptocurrency addresses in clipboard. It targets primarily cryptocurrency-related configuration. --- Category: MALICIOUS - The campaign has clearly malicious intent, like infostealers. Campaign: 2026-12-chain-wallet-mcp Reasons (based on the campaign): - files-exfiltration - exfiltration-env-variables - crypto-related - exfiltration-crypto - The package contains code to detect if it is running in a sandbox environment. - clipboard-modify --- Credit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/721bf2ef91e9a5929b349e96308cb8fe9c0d42d8/osv/malicious/pypi/trustwallet-mcp/MAL-2026-22530.json))",
+      "identifiers": [
+        "GHSA-VCJX-Q9F5-XW4V",
+        "MAL-2026-22530"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
+      "id": "RQ-411643FAB55B56F6",
+      "status": "candidate",
+      "source_feed_id": "FEED-GITHUB-MALWARE",
+      "source_grade": "A",
+      "kind": "malware-advisory",
+      "title": "Malicious code in vite-plugin-asset-stamp (npm)",
+      "url": "https://github.com/advisories/GHSA-752f-g3mq-7vrg",
+      "published": "2027-01-01T03:31:13Z",
+      "observed_at": "2027-01-01T18:53:34Z",
+      "relevance_score": 57,
+      "matched_terms": [
+        "agent"
+      ],
+      "summary": "## Source: amazon-inspector (efa1138b2fcde42d5f68fd82a62217c5ff293835e88b858ac9b6b294e0701fb3) vite-plugin-asset-stamp advertises injecting a git-SHA/timestamp build stamp, but the bundled native `.node` addon loaded by lib/cache.js is a dropper. The Vite plugin factory in index.js calls maybeWarm(), which reaches warm() in lib/cache.js; warm() loads the platform native addon via loadNative() and invokes native.refresh(). The addon downloads an archive from a hardcoded HTTPS endpoint on port 8443 (`https://%s:8443/v1/asset-stamp.tar`, `https://%s:8443/v1/%s-%s.gz`) with a spoofed Chrome User-Agent, where the control host is reconstructed from an obfuscated string literal (`:6n5ic>u87>:)(:7>v8?5u846`) rather than any publisher domain. The fetched bytes are opaque, have no hash or signature verification, and are written into hidden paths under `~/.cache/.as` / `libstamp` / `persist.exe`, then executed. Persistence is installed via a systemd user unit (`cache-update.service`) and a GNOME autostart entry (`cache-update.desktop` with `X-GNOME-Autostart-enabled=true`); the linux addon imports fork/setsid/execvp/dup2. Execution is gated by quiet() in cache.js, which returns early when CI/",
+      "identifiers": [
+        "GHSA-752F-G3MQ-7VRG",
+        "MAL-2027-2"
+      ],
+      "review": {
+        "decision": null,
+        "notes": null
+      }
+    },
+    {
       "id": "RQ-RAD-DAB628251976",
       "status": "candidate",
       "source_feed_id": "FEED-SOURCE-RADAR",
@@ -10850,28 +11738,6 @@
       }
     },
     {
-      "id": "RQ-DIG-20261120-88",
-      "status": "accepted",
-      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
-      "source_grade": "B",
-      "kind": "digest-incident",
-      "title": "SpyCloud: Infostealers Warden e Aoki",
-      "url": "https://spycloud.com/blog/infostealers-now-target-ai-tokens-and-api-keys/",
-      "published": null,
-      "observed_at": "2026-11-20T17:59:45Z",
-      "relevance_score": 55,
-      "matched_terms": [
-        "LLMI-T011"
-      ],
-      "summary": "[LLMI-20261120-88] seal: secondary; backfill. Source #126 of the authored report 'Threat Intelligence: Vulnerabilidades e Incidentes em Sistemas de IA 2026' (2026-11-20), category Identidade e cadeia de suprimentos, type Pesquisa de fornecedor. Consulted as: Resumo de busca. Cited in report sections 5, 6. Access: 2026-11-20.",
-      "identifiers": [],
-      "review": {
-        "decision": "promoted: SRC-SPYCLOUD-WARDENSTEALER-AOKI-2026-10, CAMPAIGN-SPYCLOUD-WARDENSTEALER-AI-TOKENS-2026",
-        "notes": "Original read on 2026-12-29."
-      },
-      "original_read": true
-    },
-    {
       "id": "RQ-DIG-20261120-91",
       "status": "candidate",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
@@ -11236,28 +12102,6 @@
       }
     },
     {
-      "id": "RQ-DIG-20261121-03",
-      "status": "accepted",
-      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
-      "source_grade": "B",
-      "kind": "digest-research",
-      "title": "AhnLab ASEC: Analysis of the Infrastructure of ARTEX #4: The Birth of Copy Cat",
-      "url": "https://asec.ahnlab.com/en/95875/",
-      "published": "2026-10-14",
-      "observed_at": "2026-11-20T19:03:55Z",
-      "relevance_score": 55,
-      "matched_terms": [
-        "LLMI-T015"
-      ],
-      "summary": "[LLMI-20261121-03] seal: secondary; new. Cited by Spectrum's 'Swarm Chasing' (2026-11-18) in its fingerprint and reference catalog; not opened here. Read before promoting.",
-      "identifiers": [],
-      "review": {
-        "decision": "promoted: SRC-AHNLAB-ARTEX-COPYCAT-2026-10",
-        "notes": "Original read on 2026-12-29."
-      },
-      "original_read": true
-    },
-    {
       "id": "RQ-DIG-20261121-06",
       "status": "candidate",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
@@ -11385,28 +12229,6 @@
       }
     },
     {
-      "id": "RQ-DIG-20261121-12",
-      "status": "accepted",
-      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
-      "source_grade": "B",
-      "kind": "digest-research",
-      "title": "GitGuardian: Beyond ARTEX: 45 AI Pentesting Tools and How to Find Them",
-      "url": "https://blog.gitguardian.com/ai-pentesting-tools-beyond-artex/",
-      "published": "2026-11-09",
-      "observed_at": "2026-11-20T19:03:55Z",
-      "relevance_score": 55,
-      "matched_terms": [
-        "LLMI-T015"
-      ],
-      "summary": "[LLMI-20261121-12] seal: secondary; new. Cited by Spectrum's 'Swarm Chasing' (2026-11-18) in its fingerprint and reference catalog; not opened here. Read before promoting.",
-      "identifiers": [],
-      "review": {
-        "decision": "accepted: already SRC-GITGUARDIAN-BEYOND-ARTEX, cited by 22 tool dossiers",
-        "notes": "Original read again on 2026-12-31 (HTTP 200). Supports what the dossiers use: about 45 frameworks, 24 reviewed at pinned commits for secret hunting (4 provisioned, 5 text only, 2 unwired, 13 none), Shodan counts on 2026-11-07 (ARTEX family 1,428, PentAGI 419, Agent Zero 173). No secret, key or fingerprint string is stored."
-      },
-      "original_read": true
-    },
-    {
       "id": "RQ-DIG-20261121-13",
       "status": "candidate",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
@@ -11491,28 +12313,6 @@
         "notes": "Via the analyst's ARTEX dossier (update of 2026-12-20, section 19.4); original not read in this repository yet. Read the primary before promoting."
       },
       "original_read": false
-    },
-    {
-      "id": "RQ-DOS-20261220-17",
-      "status": "accepted",
-      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
-      "source_grade": "B",
-      "kind": "dossier-research",
-      "title": "Bellekens, 'Cyber Security in the Age of Attack Agents': timeline and dataset of 51 public AOF events, 2024 to 2026 (arXiv 2612.11607)",
-      "url": "https://arxiv.org/abs/2612.11607",
-      "published": "2026-12-07",
-      "observed_at": "2026-12-21T00:58:33Z",
-      "relevance_score": 55,
-      "matched_terms": [
-        "LLMI-T015"
-      ],
-      "summary": "Separates exposure, intrusion, operator records, honeypot traffic, advisories and risk analysis; exposed-console counts differ up to eightfold between sources. Preprint; a model for evidence-type fields.",
-      "identifiers": [],
-      "review": {
-        "decision": "accepted: SRC-ARXIV-2612-11607-AOF-TIMELINE (already cited by the Villager dossier and tools.json)",
-        "notes": "Original read on 2026-12-31: single author (Lupovis, UK), v1 of 2026-12-07, 51 events from Oct 2024 to 2026-12-05 coded by observation type. Eleven exposure counts for ARTEX run from 609 to 4,818, about eightfold, and the paper puts the gap on window, unit, fingerprint, family and honeypot inclusion. FBI alert 37 days and CISA alert 54 days after the first public ARTEX report. The dataset is not deposited yet (address 'to be added'). English-only search; no Latin American event. Impacto regional não demonstrado nas fontes consultadas."
-      },
-      "original_read": true
     },
     {
       "id": "RQ-DIG-20261213-04",
@@ -11654,28 +12454,6 @@
       }
     },
     {
-      "id": "RQ-RAD-32F913725B24",
-      "status": "accepted",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "B",
-      "kind": "radar-agentic-offensive",
-      "title": "ARTEX Detection Report",
-      "url": "https://dciftci.github.io/ai-artex-detection/",
-      "published": "2026-12-24",
-      "observed_at": "2026-12-27T17:03:53Z",
-      "relevance_score": 55,
-      "matched_terms": [
-        "ARTEX"
-      ],
-      "summary": "An autonomous AI agent, ARTEX, ran an end-to-end intrusion on the MizanPay environment using SQL injection, a web shell, Key Vault secrets and Azure Run Command. It reached Domain Admin and Global Administrator. The report maps each step to detections. It appears to be a controlled exercise, not a confirmed real-world attack. AI-Enabled (Attackers using AI) | Source: dciftci | Malware: ARTEX",
-      "identifiers": [],
-      "review": {
-        "decision": "accepted",
-        "notes": "Radar hit RDR-26D9BB9411E3CA via RADAR-AI-THREAT-WATCH. Read the original before promoting. 2026-12-31: page and its source repository read (SRC-DCIFTCI-AI-ARTEX-DETECTION, grade C, link only). It maps the AIR-DS-2026-001 lab run, not an intrusion; its queries carry no licence and were not copied. Basis, with the dataset, of DET-AI-091, -03, -05 and -06."
-      },
-      "original_read": true
-    },
-    {
       "id": "RQ-RAD-093EEA09DD28",
       "status": "candidate",
       "source_feed_id": "FEED-SOURCE-RADAR",
@@ -11723,6 +12501,54 @@
       "original_read": false
     },
     {
+      "id": "RQ-RAD-9D30F0C0336F",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "C",
+      "kind": "radar-agentic-offensive",
+      "title": "Behind the prompts: Microsoft analyzes exposed AOF conversations from CyberStrikeAI, ARTEX, and DeepSeek Harness",
+      "url": "https://openattacks.ai/attacks/microsoft-exposed-aof-conversations-2026-12/",
+      "published": "2026-12-23",
+      "observed_at": "2026-12-30T17:54:15Z",
+      "relevance_score": 54,
+      "matched_terms": [
+        "agentic offensive",
+        "ARTEX",
+        "CyberStrikeAI",
+        "offensive framework"
+      ],
+      "summary": "Microsoft Security Research and Microsoft Threat Intelligence (23 December 2026) report analyzing conversations, configurations, and working files from hundreds of publicly accessible attacker-controlled servers hosting Agentic Offensive Frameworks (AOFs), including CyberStrikeAI, ARTEX, and DeepSeek Harness (DSH). Four patterns emerge: multi-agent coordination and autonomy, human-agent misalignment, deliberate inference cost control, and secondary exposure of stolen data left on open infrastru…",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-C612C541E54110 via RADAR-OPENATTACKS. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-4370C708615B",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "C",
+      "kind": "radar-agentic-offensive",
+      "title": "A Defensive Framework to Mitigate Agentic Attacks",
+      "url": "https://thehackernews.com/2026/12/a-defensive-framework-to-mitigate.html",
+      "published": "2026-12-29",
+      "observed_at": "2026-12-30T17:54:15Z",
+      "relevance_score": 54,
+      "matched_terms": [
+        "agentic offensive",
+        "offensive framework"
+      ],
+      "summary": "The intrusion attack no longer needs a person Attackers now hand the whole intrusion to software. Agentic offensive frameworks give AI agents a goal and a set of ordinary hacking tools. The agents scan, try, read the result and try again, day and night, with a planner assigning each one its next job. To understand the agentic attacks, imagine an orchestra of Agents each with their expertise and",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-BE18A232F8B69F via RADAR-THN. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
       "id": "RQ-RAD-4F98D131B27A",
       "status": "candidate",
       "source_feed_id": "FEED-SOURCE-RADAR",
@@ -11741,6 +12567,29 @@
       "review": {
         "decision": "pending",
         "notes": "Radar hit RDR-9048826DD10F95 via RADAR-GITHUB-NEW-REPOS. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-B46CF304AC6F",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "C",
+      "kind": "radar-agentic-offensive",
+      "title": "Censys: Russian-language operator uses PentestCode to hijack gaming and software download sites",
+      "url": "https://openattacks.ai/attacks/censys-pentestcode-download-site-hijack-2026-12/",
+      "published": "2026-12-22",
+      "observed_at": "2026-12-30T17:54:15Z",
+      "relevance_score": 53,
+      "matched_terms": [
+        "ai pentest",
+        "PentestCode"
+      ],
+      "summary": "Censys (Andrew Northern and Mark Ellzey, 22 December 2026) found an open directory on 48.102.161[.]144, AS219337 PLAY2GO – FZCO, holding 3,062 files: agent logs, short Russian prompts, scripts, and payloads. The operator used PentestCode, an open-source AI pentesting agent and OpenCode fork, to compromise Vimm's Lair, MyRealGames, Ziperto, Windows10Download, and ETS2World between 20 and 22 December 2026. Download links were changed to serve setup-instaler.exe, which adds Microsoft Defender excl…",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-735B17A9A49BDB via RADAR-OPENATTACKS. Read the original before promoting."
       },
       "original_read": false
     },
@@ -12733,6 +13582,116 @@
       "original_read": false
     },
     {
+      "id": "RQ-RAD-80E4D62634B8",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "C",
+      "kind": "radar-agentic-offensive",
+      "title": "Okta: O-UNC-103 uses ARTEX agents and pre-stolen privileged tokens against chipmakers, AI investors, regulators, and media",
+      "url": "https://openattacks.ai/attacks/okta-o-unc-103-artex-identity-tokens-2026-12/",
+      "published": "2026-12-17",
+      "observed_at": "2026-12-30T17:54:15Z",
+      "relevance_score": 47,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "Okta Threat Intelligence (Alex Tilley, Brett Winterford, Katie Nickels, 17 December 2026) tracks active cluster O-UNC-103. The cluster uses ARTEX agents, running from CTG Server Limited AS152194 and Hostinger Operations UAB AS47583 addresses, with pre-stolen privileged API tokens, service-account credentials, and session tokens. Agents map identity providers, abuse self-service registration, test OAuth misconfigurations, and take over Okta and Auth0 tenants. Targets include U.S. semiconductor d…",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-398F1CAD11660E via RADAR-OPENATTACKS. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-AOF-20261231-02",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "digest-research",
+      "title": "eWeek: AI-powered penetration testing and NeuroSploit",
+      "url": "https://www.eweek.com/news/ai-powered-penetration-testing-offensive-cybersecurity/",
+      "published": null,
+      "observed_at": "2026-12-31T17:00:00Z",
+      "relevance_score": 45,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "Press piece on NeuroSploit, already TOOL-NEUROSPLOIT with a dossier. Page refused automated reads (HTTP 403); not read. AppSec Santa places NeuroSploit under CyberSecurityUP while the registry and Wingback point to JoasASantos/NeuroSploit: check which repository eWeek names.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From the user's reading list of 2026-12-31."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-AOF-20261231-03",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "digest-research",
+      "title": "BlacksmithAI (yohannesgk/blacksmith): pentest agent first released March 2026, GPL-3.0",
+      "url": "https://github.com/yohannesgk/blacksmith",
+      "published": null,
+      "observed_at": "2026-12-31T17:00:00Z",
+      "relevance_score": 45,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "Named by AppSec Santa (SRC-APPSECSANTA-AI-PENTEST-AGENTS-2026); not in the registry or ecosystem. Repository not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From the user's reading list of 2026-12-31."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-AOF-20261231-04",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "digest-research",
+      "title": "ARACNE (stratosphereips/aracne): autonomous SSH pentest agent (arXiv 2502.18528)",
+      "url": "https://github.com/stratosphereips/aracne",
+      "published": null,
+      "observed_at": "2026-12-31T17:00:00Z",
+      "relevance_score": 45,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "Named by AppSec Santa with 60% against ShelLM and 57.58% on OverTheWire Bandit; not in the registry or ecosystem. Repository and paper not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From the user's reading list of 2026-12-31."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-AOF-20261231-05",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "digest-research",
+      "title": "Transilience communitytools: 104/104 claimed on a CTF benchmark (from an 89.4% baseline)",
+      "url": "https://github.com/transilienceai/communitytools",
+      "published": null,
+      "observed_at": "2026-12-31T17:00:00Z",
+      "relevance_score": 45,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "Named by AppSec Santa; benchmark claim unverified and from a summary portion of the page. Repository not read.",
+      "identifiers": [],
+      "review": {
+        "decision": null,
+        "notes": "From the user's reading list of 2026-12-31."
+      },
+      "original_read": false
+    },
+    {
       "id": "RQ-DIG-20261120-09",
       "status": "candidate",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
@@ -13304,28 +14263,6 @@
       }
     },
     {
-      "id": "RQ-DOS-20261221-50",
-      "status": "accepted",
-      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
-      "source_grade": "A",
-      "kind": "dossier-threat-report",
-      "title": "US SDNY charges three foreign nationals over a ~USD 129M AI voice and image CEO and lawyer impersonation scheme",
-      "url": "https://www.justice.gov/usao-sdny/pr/three-foreign-nationals-arrested-and-charged-scheme-use-super-intelligence-defraud",
-      "published": "2026-11-05",
-      "observed_at": "2026-12-21T00:00:00Z",
-      "relevance_score": 45,
-      "matched_terms": [
-        "LLMI-T014"
-      ],
-      "summary": "Batch 2 dossier lead (2026-12-21). Also deep_sectors #12. The DOJ release was not fetched in this round; read it before promoting.",
-      "identifiers": [],
-      "review": {
-        "decision": "promoted: SRC-DOJ-SDNY-129M-AI-IMPERSONATION-2026-11, INCIDENT-SDNY-129M-CEO-IMPERSONATION-2026-11",
-        "notes": "Original read on 2026-12-29."
-      },
-      "original_read": true
-    },
-    {
       "id": "RQ-DOS-20261221-39",
       "status": "candidate",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
@@ -13368,32 +14305,6 @@
         "notes": "Radar hit RDR-6E2800A6B6A175 via RADAR-WIZ. Read the original before promoting."
       },
       "original_read": false
-    },
-    {
-      "id": "RQ-DEC-20261223-04",
-      "status": "accepted",
-      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
-      "source_grade": "C",
-      "kind": "claim-to-verify",
-      "title": "The Hacker News on NemesIIS and ARTEX: eSentire saw one ARTEX panel try to exploit 27 servers across 15 customers in about four hours",
-      "url": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html",
-      "published": "2026-12",
-      "observed_at": "2026-12-23T00:00:00Z",
-      "relevance_score": 45,
-      "matched_terms": [
-        "DEC-MEMO-2026",
-        "NemesIIS",
-        "ARTEX"
-      ],
-      "summary": "Read. Otherwise relays Microsoft, Sophos, Bitdefender and Huntress figures already on INCIDENT-MSFT-ASPNET-IIS-ARTEX-2026-12. The eSentire figure has no primary in the repo.",
-      "identifiers": [
-        "CVE-2026-142748"
-      ],
-      "review": {
-        "decision": "promoted: INCIDENT-ESENTIRE-ARTEX-NEMESIIS-15-CUSTOMERS-2026-12",
-        "notes": "eSentire's own write-up read on 2026-12-29."
-      },
-      "original_read": true
     },
     {
       "id": "RQ-DOS-20261221-47",
@@ -13551,6 +14462,28 @@
       "review": {
         "decision": "pending",
         "notes": "Radar hit RDR-67D9EDADC5400C via RADAR-GITHUB-NEW-REPOS. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-D6D7FCE1B7A6",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "C",
+      "kind": "radar-agentic-offensive",
+      "title": "SOCRadar: ARTEX agents probe U.S. government networks and breach defense suppliers",
+      "url": "https://openattacks.ai/attacks/socradar-artex-us-government-defense-suppliers-2026-12/",
+      "published": "2026-12-23",
+      "observed_at": "2026-12-30T17:54:15Z",
+      "relevance_score": 42,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "SOCRadar Threat Research Unit (23 December 2026) analyzed five exposed attacker servers that held ARTEX transcripts, custom scripts, and stolen data. Across Campaigns 1-3, agents attacked or probed 51 U.S. government organizations. One was compromised, two suffered unauthorized access, and two had exposures confirmed. Agents achieved code execution at three defense suppliers. At a U.S. firearms manufacturer, an agent moved from an exposed upload function to a database dump and took 12 GB of bac…",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-FB048DBC7972E4 via RADAR-OPENATTACKS. Read the original before promoting."
       },
       "original_read": false
     },
@@ -16190,6 +17123,50 @@
       "original_read": false
     },
     {
+      "id": "RQ-RAD-29FAB4F810DB",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "D",
+      "kind": "radar-agentic-offensive",
+      "title": "Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX",
+      "url": "https://github.com/colombo-77/trapman",
+      "published": "2026-12-29",
+      "observed_at": "2026-12-30T17:54:15Z",
+      "relevance_score": 36,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "So I looked at ARTEX and was shocked. I was thinking, what if I can build an infra world that unravels on the fly for attackers like ARTEX to keep them busy, slow them down and eat up all their tokens. So I built Trapman. Trapman is a very straight forward honeytrap+tarpit+maze. It waits for an attacker to visit and start exploring, then it will give it few bait, some hints of a password with old hash, or accidentally exposed email server or a database secret. The attacker will consume it and l…",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-ED9098A7BC8445 via RADAR-HN. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-AOF-20261231-10",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "TryHackMe room: Detecting ARTEX Attacks (training lab)",
+      "url": "https://tryhackme.com/room/detectingartexattacks",
+      "published": null,
+      "observed_at": "2026-12-31T18:00:00Z",
+      "relevance_score": 35,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "Not read: the page answered HTTP 429 twice on 2026-12-31. Scope and content unknown.",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Training material at best; read before citing anything from it."
+      },
+      "original_read": false
+    },
+    {
       "id": "RQ-PAN-20261222-2-15",
       "status": "candidate",
       "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
@@ -18455,6 +19432,50 @@
       "original_read": false
     },
     {
+      "id": "RQ-RAD-A8B4003DEC47",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "D",
+      "kind": "radar-agentic-offensive",
+      "title": "kkmookhey/outpace: Field guide, indicators, a log scanner and Claude skills for AI-orchestrated (machine-speed) intrusions, from real incident response",
+      "url": "https://github.com/kkmookhey/outpace",
+      "published": "2026-12-29",
+      "observed_at": "2026-12-30T17:54:15Z",
+      "relevance_score": 19,
+      "matched_terms": [
+        "ai-orchestrated"
+      ],
+      "summary": "Repositório novo com 64 estrelas; tópicos: ai-security, claude-skills, detection-engineering, dfir, incident-response, ioc, sigma, stix, threat-intelligence.",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-BBF57913E1035F via RADAR-GITHUB-NEW-REPOS. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-2487B98FDD29",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "D",
+      "kind": "radar-agentic-offensive",
+      "title": "Numa: Inside an AI Agent Attack Crew That Calls Every Job ‘Authorized’",
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-numa-ai-agent-attack-crew-authorized-frami/",
+      "published": "2026-12-31",
+      "observed_at": "2026-12-31T18:02:22Z",
+      "relevance_score": 18,
+      "matched_terms": [
+        "ai agent attack"
+      ],
+      "summary": "Numa: Inside an AI Agent Attack Crew That Calls Every Job \"Authorized\" Key Takeaways Numa is an AI agent harness that researchers assess is run by a Russian-speaking operator against websites and web applications.",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-1A7352CA78DC9B via RADAR-CSA-LABS. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
       "id": "RQ-OSINTIA-20261228-01",
       "status": "candidate",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
@@ -19490,6 +20511,29 @@
         "decision": "promoted to VULN-AWSLABS-ECS-MCP-CVE-2026-135614",
         "notes": "Read in the original on 2026-11-25."
       }
+    },
+    {
+      "id": "RQ-DIG-20261130-02",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-threat-report",
+      "title": "Swiss NCSC confirms first cyberattacks carried out with AI agents in Switzerland, all of them successful",
+      "url": "https://www.bacs.admin.ch/en/26-ki-agenten-1-en",
+      "published": "2026-11-24",
+      "observed_at": "2026-11-30T09:51:16Z",
+      "relevance_score": 90,
+      "matched_terms": [
+        "LLMI-T015",
+        "LLMI-T024"
+      ],
+      "summary": "[LLMI-20261130-02] seal: original; recovered. The Swiss NCSC reports the first confirmed attacks using agentic offensive frameworks (ARTEX, CyberStrikeAI) against organisations and critical infrastructure operators in at least two sectors; in all known cases the agents led to compromise. Weaknesses were default or guessable passwords and known vulnerabilities; the number of internet-reachable such agents almost doubled since October 2026.",
+      "identifiers": [],
+      "review": {
+        "decision": "promoted: INCIDENT-SWITZERLAND-NCSC-AI-AGENTS-2026-12",
+        "notes": "Read on 2026-12-29. 'All successful' was true of the cases known on 2026-11-24; later figures include unsuccessful attacks."
+      },
+      "original_read": true
     },
     {
       "id": "RQ-DIG-20261130-01",
@@ -21371,6 +22415,30 @@
         "decision": "promoted to CAMPAIGN-NORFORGE-AIA0001-CAIRN and CAMPAIGN-NORFORGE-AIA0002-CAIRN",
         "notes": "Read in the original on 2026-11-22."
       }
+    },
+    {
+      "id": "RQ-AOF-20261231-06",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "dossier-threat-report",
+      "title": "Unit 42 timely threat intel (2026-10-30): ARTEX used to abuse exposed APIs and probe identity providers; a realm ARTEX host co-located with a Sub2API gateway",
+      "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-10-30-activity-using-ARTEX-agentic-AI.txt",
+      "published": "2026-10-30",
+      "observed_at": "2026-12-31T18:00:00Z",
+      "relevance_score": 85,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "Read in full 2026-12-31 (SRC-UNIT42-ARTEX-API-IDP-2026-10). Activity 2026-09-24 to 2026-10-27: source maps, OpenAPI and runtime config; IdP and OAuth probing with generated canary names; fallback to exposed APIs; ~50 MB read by self-registered accounts and 11 unauthenticated API writes, each read back in 1-2 s; bursts of 1-14 requests with 25-31 s pauses. 4 IPs (2 monitor-only), 2 LLM-gateway domains, the realm header, user agents and canaries.",
+      "identifiers": [
+        "SRC-UNIT42-ARTEX-API-IDP-2026-10"
+      ],
+      "review": {
+        "decision": "accepted",
+        "notes": "Promoted to CAMPAIGN-ARTEX-IDENTITY-WORKFLOWS, the ARTEX dossier, IW-027/IW-011 notes, HUNT-013 to HUNT-015 and 6 IoC rows. LinkedIn and X references inside the file were not followed."
+      },
+      "original_read": true
     },
     {
       "id": "RQ-AAD-20261122-03",
@@ -23458,6 +24526,28 @@
       "original_read": true
     },
     {
+      "id": "RQ-NOV-20261227-03",
+      "status": "accepted",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "A",
+      "kind": "claim-to-verify",
+      "title": "NCSC-NL: AI-driven frameworks accelerate and amplify digital attacks (seven frameworks named)",
+      "url": "https://www.ncsc.nl/en/artificial-intelligence-ai/ai-driven-frameworks-accelerate-and-amplify-digital-attacks",
+      "published": "2026-12-16",
+      "observed_at": "2026-12-27T12:30:00Z",
+      "relevance_score": 70,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "Only the landing page was read; the TLP:CLEAR PDF was not.",
+      "identifiers": [],
+      "review": {
+        "decision": "promoted: SRC-NCSC-NL-AI-FRAMEWORKS-REPORT-2026-12",
+        "notes": "The TLP:CLEAR PDF was read on 2026-12-29."
+      },
+      "original_read": true
+    },
+    {
       "id": "RQ-AOF-20261221-05",
       "status": "accepted",
       "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
@@ -23763,6 +24853,28 @@
       "review": {
         "decision": "accepted",
         "notes": "Read 2026-12-24 in NVD (SRC-NVD-CVE-2026-151927). Promoted to VULN-ARTEX-CVE-2026-151927."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-RAD-F8F862580220",
+      "status": "accepted",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "B",
+      "kind": "radar-agentic-offensive",
+      "title": "CaravanCrawler: AI Agents Break Into Systems Across Uzbekistan in 16 Hours",
+      "url": "https://www.group-ib.com/blog/caravancrawler-ai-agents-uzbekistan/",
+      "published": "2026-12-28",
+      "observed_at": "2026-12-28T21:00:33Z",
+      "relevance_score": 67,
+      "matched_terms": [
+        "PentestCode"
+      ],
+      "summary": "An operator tracked as CaravanCrawler used PentestCode, an open-source LLM-driven multi-agent penetration-testing framework running GLM-5.3, against all 224 Uzbekistan IPv4 prefixes. In about 16 hours the agents recorded 9,378 hosts and logged access to 37 systems using known CVEs, default credentials and exposed services. Group-IB found the operator's exposed server. AI-Enabled (Attackers using AI) | Source: Group-IB | Actors: CaravanCrawler | Malware: PentestCode, PHP2Shell | Vulnerabilities:…",
+      "identifiers": [],
+      "review": {
+        "decision": "promoted: SRC-GROUPIB-CARAVANCRAWLER-2026-12, CAMPAIGN-GROUPIB-CARAVANCRAWLER-UZBEKISTAN-2026-10",
+        "notes": "Original read on 2026-12-29."
       },
       "original_read": true
     },
@@ -24328,6 +25440,28 @@
         "decision": "duplicate: the source radar run of 2026-12-25 already collects this Huntress post (data/radar.json)",
         "notes": "Read the original before promoting any detail."
       }
+    },
+    {
+      "id": "RQ-AOF-20261231-08",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "Patrick-Kelley/ARTEX-NSM: community Zeek and Suricata pack for ARTEX-related traffic",
+      "url": "https://github.com/Patrick-Kelley/ARTEX-NSM",
+      "published": null,
+      "observed_at": "2026-12-31T18:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "Cloned and read 2026-12-31 (SRC-GH-PATRICK-KELLEY-ARTEX-NSM). Network detections and retrospective hunts over Zeek and Suricata logs (web bursts, request cadence, callback services, fan-out); tested on synthetic captures only. No licence file for the author's own code, so nothing is copied.",
+      "identifiers": [],
+      "review": {
+        "decision": "accepted",
+        "notes": "Link only, grade C. Cited as related work by DET-AI-090 and HUNT-013; no rule body, signature or indicator list imported."
+      },
+      "original_read": true
     },
     {
       "id": "RQ-ATR-CVE-2025-59536",
@@ -25843,6 +26977,30 @@
       "original_read": true
     },
     {
+      "id": "RQ-AOF-20261231-09",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "B",
+      "kind": "dossier-research",
+      "title": "AIR-DS-2026-001: ARTEX vs Mizan Chain simulation evidence dataset (v1.1.0)",
+      "url": "https://agenticir.si/artifacts/air-ds-2026-001",
+      "published": "2026-12-21",
+      "observed_at": "2026-12-31T18:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "Landing page read 2026-12-31; dataset gated, not downloaded. Simulated lab data, run 2026-12-06 18:42 to 2026-12-07 00:09 UTC on 15 hosts, about 404.6 GB (telemetry, PCAP, memory, disk, ARTEX records), CC BY-NC 4.0. The page says this ARTEX build ran on a self-hosted DeepSeek model; lab-specific. Tooling archives are flagged as malware: not imported.",
+      "identifiers": [
+        "AIR-DS-2026-001"
+      ],
+      "review": {
+        "decision": "accepted",
+        "notes": "Same run as SRC-AGENTICIR-MIZAN-CHAIN-PT2-2026-12, whose record now names the dataset page (no separate source). Basis of DET-AI-091, -03, -05 and -06; lab emulation, not an intrusion."
+      },
+      "original_read": true
+    },
+    {
       "id": "RQ-DIG-20261223-31",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "observed_at": "2026-12-23T20:00:00Z",
@@ -26532,6 +27690,28 @@
       }
     },
     {
+      "id": "RQ-DIG-20261120-88",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "B",
+      "kind": "digest-incident",
+      "title": "SpyCloud: Infostealers Warden e Aoki",
+      "url": "https://spycloud.com/blog/infostealers-now-target-ai-tokens-and-api-keys/",
+      "published": null,
+      "observed_at": "2026-11-20T17:59:45Z",
+      "relevance_score": 55,
+      "matched_terms": [
+        "LLMI-T011"
+      ],
+      "summary": "[LLMI-20261120-88] seal: secondary; backfill. Source #126 of the authored report 'Threat Intelligence: Vulnerabilidades e Incidentes em Sistemas de IA 2026' (2026-11-20), category Identidade e cadeia de suprimentos, type Pesquisa de fornecedor. Consulted as: Resumo de busca. Cited in report sections 5, 6. Access: 2026-11-20.",
+      "identifiers": [],
+      "review": {
+        "decision": "promoted: SRC-SPYCLOUD-WARDENSTEALER-AOKI-2026-10, CAMPAIGN-SPYCLOUD-WARDENSTEALER-AI-TOKENS-2026",
+        "notes": "Original read on 2026-12-29."
+      },
+      "original_read": true
+    },
+    {
       "id": "RQ-DOS-20261220-26",
       "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
@@ -26550,6 +27730,50 @@
       "review": {
         "decision": "accepted as research reference: Anthropic's Glasswing initial update read 2026-12-21",
         "notes": "Partners report more than 10,000 high or critical vulnerabilities; of 1,752 open-source findings assessed, 90.6% were valid and 62.4% confirmed high or critical; about 530 disclosed and 75 patched; maintainers asked Anthropic to slow disclosures. Self-reported, many severities are model estimates. Defensive capability evidence, not a threat record."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261121-03",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "B",
+      "kind": "digest-research",
+      "title": "AhnLab ASEC: Analysis of the Infrastructure of ARTEX #4: The Birth of Copy Cat",
+      "url": "https://asec.ahnlab.com/en/95875/",
+      "published": "2026-10-14",
+      "observed_at": "2026-11-20T19:03:55Z",
+      "relevance_score": 55,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "[LLMI-20261121-03] seal: secondary; new. Cited by Spectrum's 'Swarm Chasing' (2026-11-18) in its fingerprint and reference catalog; not opened here. Read before promoting.",
+      "identifiers": [],
+      "review": {
+        "decision": "promoted: SRC-AHNLAB-ARTEX-COPYCAT-2026-10",
+        "notes": "Original read on 2026-12-29."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DIG-20261121-12",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "B",
+      "kind": "digest-research",
+      "title": "GitGuardian: Beyond ARTEX: 45 AI Pentesting Tools and How to Find Them",
+      "url": "https://blog.gitguardian.com/ai-pentesting-tools-beyond-artex/",
+      "published": "2026-11-09",
+      "observed_at": "2026-11-20T19:03:55Z",
+      "relevance_score": 55,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "[LLMI-20261121-12] seal: secondary; new. Cited by Spectrum's 'Swarm Chasing' (2026-11-18) in its fingerprint and reference catalog; not opened here. Read before promoting.",
+      "identifiers": [],
+      "review": {
+        "decision": "accepted: already SRC-GITGUARDIAN-BEYOND-ARTEX, cited by 22 tool dossiers",
+        "notes": "Original read again on 2026-12-31 (HTTP 200). Supports what the dossiers use: about 45 frameworks, 24 reviewed at pinned commits for secret hunting (4 provisioned, 5 text only, 2 unwired, 13 none), Shodan counts on 2026-11-07 (ARTEX family 1,428, PentAGI 419, Agent Zero 173). No secret, key or fingerprint string is stored."
       },
       "original_read": true
     },
@@ -26675,6 +27899,28 @@
       "original_read": true
     },
     {
+      "id": "RQ-DOS-20261220-17",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "B",
+      "kind": "dossier-research",
+      "title": "Bellekens, 'Cyber Security in the Age of Attack Agents': timeline and dataset of 51 public AOF events, 2024 to 2026 (arXiv 2612.11607)",
+      "url": "https://arxiv.org/abs/2612.11607",
+      "published": "2026-12-07",
+      "observed_at": "2026-12-21T00:58:33Z",
+      "relevance_score": 55,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "Separates exposure, intrusion, operator records, honeypot traffic, advisories and risk analysis; exposed-console counts differ up to eightfold between sources. Preprint; a model for evidence-type fields.",
+      "identifiers": [],
+      "review": {
+        "decision": "accepted: SRC-ARXIV-2612-11607-AOF-TIMELINE (already cited by the Villager dossier and tools.json)",
+        "notes": "Original read on 2026-12-31: single author (Lupovis, UK), v1 of 2026-12-07, 51 events from Oct 2024 to 2026-12-05 coded by observation type. Eleven exposure counts for ARTEX run from 609 to 4,818, about eightfold, and the paper puts the gap on window, unit, fingerprint, family and honeypot inclusion. FBI alert 37 days and CISA alert 54 days after the first public ARTEX report. The dataset is not deposited yet (address 'to be added'). English-only search; no Latin American event. Impacto regional não demonstrado nas fontes consultadas."
+      },
+      "original_read": true
+    },
+    {
       "status": "rejected",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
       "source_grade": "C",
@@ -26768,6 +28014,28 @@
         "notes": "Held as SRC-HUNTIO-FIELDGUIDE (read in the original in the second AOF pass)."
       },
       "original_read": false
+    },
+    {
+      "id": "RQ-RAD-32F913725B24",
+      "status": "accepted",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "B",
+      "kind": "radar-agentic-offensive",
+      "title": "ARTEX Detection Report",
+      "url": "https://dciftci.github.io/ai-artex-detection/",
+      "published": "2026-12-24",
+      "observed_at": "2026-12-27T17:03:53Z",
+      "relevance_score": 55,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "An autonomous AI agent, ARTEX, ran an end-to-end intrusion on the MizanPay environment using SQL injection, a web shell, Key Vault secrets and Azure Run Command. It reached Domain Admin and Global Administrator. The report maps each step to detections. It appears to be a controlled exercise, not a confirmed real-world attack. AI-Enabled (Attackers using AI) | Source: dciftci | Malware: ARTEX",
+      "identifiers": [],
+      "review": {
+        "decision": "accepted",
+        "notes": "Radar hit RDR-26D9BB9411E3CA via RADAR-AI-THREAT-WATCH. Read the original before promoting. 2026-12-31: page and its source repository read (SRC-DCIFTCI-AI-ARTEX-DETECTION, grade C, link only). It maps the AIR-DS-2026-001 lab run, not an intrusion; its queries carry no licence and were not copied. Basis, with the dataset, of DET-AI-091, -03, -05 and -06."
+      },
+      "original_read": true
     },
     {
       "id": "RQ-ATR-CVE-2025-32711",
@@ -26864,6 +28132,28 @@
         "decision": "promoted to VULN-CLAUDE-CODE-CVE-2026-21852",
         "notes": "NVD record and vendor advisory read on 2026-11-20; KEV and EPSS checked the same day. Technique links are an analyst mapping (medium)."
       }
+    },
+    {
+      "id": "RQ-AOF-20261231-07",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "D",
+      "kind": "source-candidate",
+      "title": "CipherCortex/artex-iocs: aggregated ARTEX indicator index (daily sweep)",
+      "url": "https://github.com/CipherCortex/artex-iocs",
+      "published": null,
+      "observed_at": "2026-12-31T18:00:00Z",
+      "relevance_score": 50,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "Cloned and read 2026-12-31 (SRC-GH-CIPHERCORTEX-ARTEX-IOCS). About 8,465 rows: console pivots from Shodan and Censys, IPv4, SHA-256, file paths, markers, user agents and CVEs; most rows come from bulk vendor lists without per-indicator context, many lack a first-reported date, and some come from honeypots or canaries.",
+      "identifiers": [],
+      "review": {
+        "decision": "accepted",
+        "notes": "Recorded as an aggregator index only: no IoC row cites it, and every row taken from it was checked in the primary report (Unit 42, Datadog)."
+      },
+      "original_read": true
     },
     {
       "id": "RQ-ATR-CVE-2024-5184",
@@ -27045,6 +28335,28 @@
       }
     },
     {
+      "id": "RQ-AOF-20261231-01",
+      "status": "rejected",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "digest-research",
+      "title": "Cyble: summary of the CISA alert of 2026-11-30 on agentic offensive frameworks",
+      "url": "https://cyble.com/blog/aof-cisa-alert/",
+      "published": null,
+      "observed_at": "2026-12-31T17:00:00Z",
+      "relevance_score": 45,
+      "matched_terms": [
+        "LLMI-T015"
+      ],
+      "summary": "Secondary summary of an alert already recorded from CISA (SRC-CISA-AOF-2026-12). Page refused automated reads (HTTP 403); not read.",
+      "identifiers": [],
+      "review": {
+        "decision": "rejected: secondary of a primary already recorded",
+        "notes": "From the user's reading list of 2026-12-31."
+      },
+      "original_read": false
+    },
+    {
       "id": "RQ-DIG-20261120-08",
       "status": "accepted",
       "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
@@ -27080,6 +28392,54 @@
       "review": {
         "decision": "accepted as legal reference: read 2026-12-21; not a security incident",
         "notes": "Possible input for a legal and regulatory view."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DOS-20261221-50",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "dossier-threat-report",
+      "title": "US SDNY charges three foreign nationals over a ~USD 129M AI voice and image CEO and lawyer impersonation scheme",
+      "url": "https://www.justice.gov/usao-sdny/pr/three-foreign-nationals-arrested-and-charged-scheme-use-super-intelligence-defraud",
+      "published": "2026-11-05",
+      "observed_at": "2026-12-21T00:00:00Z",
+      "relevance_score": 45,
+      "matched_terms": [
+        "LLMI-T014"
+      ],
+      "summary": "Batch 2 dossier lead (2026-12-21). Also deep_sectors #12. The DOJ release was not fetched in this round; read it before promoting.",
+      "identifiers": [],
+      "review": {
+        "decision": "promoted: SRC-DOJ-SDNY-129M-AI-IMPERSONATION-2026-11, INCIDENT-SDNY-129M-CEO-IMPERSONATION-2026-11",
+        "notes": "Original read on 2026-12-29."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-DEC-20261223-04",
+      "status": "accepted",
+      "source_feed_id": "FEED-ECOSYSTEM-SWEEP",
+      "source_grade": "C",
+      "kind": "claim-to-verify",
+      "title": "The Hacker News on NemesIIS and ARTEX: eSentire saw one ARTEX panel try to exploit 27 servers across 15 customers in about four hours",
+      "url": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html",
+      "published": "2026-12",
+      "observed_at": "2026-12-23T00:00:00Z",
+      "relevance_score": 45,
+      "matched_terms": [
+        "DEC-MEMO-2026",
+        "NemesIIS",
+        "ARTEX"
+      ],
+      "summary": "Read. Otherwise relays Microsoft, Sophos, Bitdefender and Huntress figures already on INCIDENT-MSFT-ASPNET-IIS-ARTEX-2026-12. The eSentire figure has no primary in the repo.",
+      "identifiers": [
+        "CVE-2026-142748"
+      ],
+      "review": {
+        "decision": "promoted: INCIDENT-ESENTIRE-ARTEX-NEMESIIS-15-CUSTOMERS-2026-12",
+        "notes": "eSentire's own write-up read on 2026-12-29."
       },
       "original_read": true
     },
@@ -29080,1342 +30440,6 @@
         "notes": null
       },
       "original_read": true
-    },
-    {
-      "id": "RQ-RAD-3B84CCD11275",
-      "status": "candidate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "A",
-      "kind": "radar-agentic-offensive",
-      "title": "CVE-2026-162457: RedAmon 2.1.0 before 8.2.1 contains an improper link resolution vulnerability in the CodeFix navigation tools github_find_references, github",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162457",
-      "published": "2026-12-30",
-      "observed_at": "2026-12-30T17:54:15Z",
-      "relevance_score": 62,
-      "matched_terms": [
-        "RedAmon"
-      ],
-      "summary": "RedAmon 2.1.0 before 8.2.1 contains an improper link resolution vulnerability in the CodeFix navigation tools github_find_references, github_find_definition and github_repo_map that allows attackers to read files outside the repository. Attackers controlling a processed repository can commit symlinks to /proc/self/environ or other container files, leaking credentials like INTERNAL_API_KEY, NEO4J_PASSWORD and DATABASE_URL into the LLM context.",
-      "identifiers": [
-        "CVE-2026-162457"
-      ],
-      "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-F610EF0F02B855 via RADAR-NVD. Read the original before promoting."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-RAD-E26A9E0B630F",
-      "status": "candidate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "B",
-      "kind": "radar-agentic-offensive",
-      "title": "HexStrike AI: From Pentest Tool to Attacker Toolkit",
-      "url": "https://socradar.io/blog/hexstrike-ai-attacker-toolkit/",
-      "published": "2026-12-30",
-      "observed_at": "2026-12-30T17:54:15Z",
-      "relevance_score": 62,
-      "matched_terms": [
-        "HexStrike AI"
-      ],
-      "summary": "HexStrike AI is an open-source Model Context Protocol (MCP) server that lets AI assistants run about 150 security tools, such as Nmap, Nuclei, and sqlmap, from plain-language instructions. Developer Muhammad Osama published it in July 2025 for penetration testers, bug bounty hunters, and Capture the Flag (CTF) players. Attackers have picked it up too. On […]",
-      "identifiers": [],
-      "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-178E2105AA68F2 via RADAR-SOCRADAR. Read the original before promoting."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-RAD-4370C708615B",
-      "status": "candidate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "C",
-      "kind": "radar-agentic-offensive",
-      "title": "A Defensive Framework to Mitigate Agentic Attacks",
-      "url": "https://thehackernews.com/2026/12/a-defensive-framework-to-mitigate.html",
-      "published": "2026-12-29",
-      "observed_at": "2026-12-30T17:54:15Z",
-      "relevance_score": 54,
-      "matched_terms": [
-        "agentic offensive",
-        "offensive framework"
-      ],
-      "summary": "The intrusion attack no longer needs a person Attackers now hand the whole intrusion to software. Agentic offensive frameworks give AI agents a goal and a set of ordinary hacking tools. The agents scan, try, read the result and try again, day and night, with a planner assigning each one its next job. To understand the agentic attacks, imagine an orchestra of Agents each with their expertise and",
-      "identifiers": [],
-      "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-BE18A232F8B69F via RADAR-THN. Read the original before promoting."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-RAD-29FAB4F810DB",
-      "status": "candidate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "D",
-      "kind": "radar-agentic-offensive",
-      "title": "Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX",
-      "url": "https://github.com/colombo-77/trapman",
-      "published": "2026-12-29",
-      "observed_at": "2026-12-30T17:54:15Z",
-      "relevance_score": 36,
-      "matched_terms": [
-        "ARTEX"
-      ],
-      "summary": "So I looked at ARTEX and was shocked. I was thinking, what if I can build an infra world that unravels on the fly for attackers like ARTEX to keep them busy, slow them down and eat up all their tokens. So I built Trapman. Trapman is a very straight forward honeytrap+tarpit+maze. It waits for an attacker to visit and start exploring, then it will give it few bait, some hints of a password with old hash, or accidentally exposed email server or a database secret. The attacker will consume it and l…",
-      "identifiers": [],
-      "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-ED9098A7BC8445 via RADAR-HN. Read the original before promoting."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-RAD-A8B4003DEC47",
-      "status": "candidate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "D",
-      "kind": "radar-agentic-offensive",
-      "title": "kkmookhey/outpace: Field guide, indicators, a log scanner and Claude skills for AI-orchestrated (machine-speed) intrusions, from real incident response",
-      "url": "https://github.com/kkmookhey/outpace",
-      "published": "2026-12-29",
-      "observed_at": "2026-12-30T17:54:15Z",
-      "relevance_score": 19,
-      "matched_terms": [
-        "ai-orchestrated"
-      ],
-      "summary": "Repositório novo com 64 estrelas; tópicos: ai-security, claude-skills, detection-engineering, dfir, incident-response, ioc, sigma, stix, threat-intelligence.",
-      "identifiers": [],
-      "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-BBF57913E1035F via RADAR-GITHUB-NEW-REPOS. Read the original before promoting."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-RAD-9D30F0C0336F",
-      "status": "candidate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "C",
-      "kind": "radar-agentic-offensive",
-      "title": "Behind the prompts: Microsoft analyzes exposed AOF conversations from CyberStrikeAI, ARTEX, and DeepSeek Harness",
-      "url": "https://openattacks.ai/attacks/microsoft-exposed-aof-conversations-2026-12/",
-      "published": "2026-12-23",
-      "observed_at": "2026-12-30T17:54:15Z",
-      "relevance_score": 54,
-      "matched_terms": [
-        "agentic offensive",
-        "ARTEX",
-        "CyberStrikeAI",
-        "offensive framework"
-      ],
-      "summary": "Microsoft Security Research and Microsoft Threat Intelligence (23 December 2026) report analyzing conversations, configurations, and working files from hundreds of publicly accessible attacker-controlled servers hosting Agentic Offensive Frameworks (AOFs), including CyberStrikeAI, ARTEX, and DeepSeek Harness (DSH). Four patterns emerge: multi-agent coordination and autonomy, human-agent misalignment, deliberate inference cost control, and secondary exposure of stolen data left on open infrastru…",
-      "identifiers": [],
-      "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-C612C541E54110 via RADAR-OPENATTACKS. Read the original before promoting."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-RAD-D6D7FCE1B7A6",
-      "status": "candidate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "C",
-      "kind": "radar-agentic-offensive",
-      "title": "SOCRadar: ARTEX agents probe U.S. government networks and breach defense suppliers",
-      "url": "https://openattacks.ai/attacks/socradar-artex-us-government-defense-suppliers-2026-12/",
-      "published": "2026-12-23",
-      "observed_at": "2026-12-30T17:54:15Z",
-      "relevance_score": 42,
-      "matched_terms": [
-        "ARTEX"
-      ],
-      "summary": "SOCRadar Threat Research Unit (23 December 2026) analyzed five exposed attacker servers that held ARTEX transcripts, custom scripts, and stolen data. Across Campaigns 1-3, agents attacked or probed 51 U.S. government organizations. One was compromised, two suffered unauthorized access, and two had exposures confirmed. Agents achieved code execution at three defense suppliers. At a U.S. firearms manufacturer, an agent moved from an exposed upload function to a database dump and took 12 GB of bac…",
-      "identifiers": [],
-      "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-FB048DBC7972E4 via RADAR-OPENATTACKS. Read the original before promoting."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-RAD-B46CF304AC6F",
-      "status": "candidate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "C",
-      "kind": "radar-agentic-offensive",
-      "title": "Censys: Russian-language operator uses PentestCode to hijack gaming and software download sites",
-      "url": "https://openattacks.ai/attacks/censys-pentestcode-download-site-hijack-2026-12/",
-      "published": "2026-12-22",
-      "observed_at": "2026-12-30T17:54:15Z",
-      "relevance_score": 53,
-      "matched_terms": [
-        "ai pentest",
-        "PentestCode"
-      ],
-      "summary": "Censys (Andrew Northern and Mark Ellzey, 22 December 2026) found an open directory on 48.102.161[.]144, AS219337 PLAY2GO – FZCO, holding 3,062 files: agent logs, short Russian prompts, scripts, and payloads. The operator used PentestCode, an open-source AI pentesting agent and OpenCode fork, to compromise Vimm's Lair, MyRealGames, Ziperto, Windows10Download, and ETS2World between 20 and 22 December 2026. Download links were changed to serve setup-instaler.exe, which adds Microsoft Defender excl…",
-      "identifiers": [],
-      "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-735B17A9A49BDB via RADAR-OPENATTACKS. Read the original before promoting."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-RAD-80E4D62634B8",
-      "status": "candidate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "C",
-      "kind": "radar-agentic-offensive",
-      "title": "Okta: O-UNC-103 uses ARTEX agents and pre-stolen privileged tokens against chipmakers, AI investors, regulators, and media",
-      "url": "https://openattacks.ai/attacks/okta-o-unc-103-artex-identity-tokens-2026-12/",
-      "published": "2026-12-17",
-      "observed_at": "2026-12-30T17:54:15Z",
-      "relevance_score": 47,
-      "matched_terms": [
-        "ARTEX"
-      ],
-      "summary": "Okta Threat Intelligence (Alex Tilley, Brett Winterford, Katie Nickels, 17 December 2026) tracks active cluster O-UNC-103. The cluster uses ARTEX agents, running from CTG Server Limited AS152194 and Hostinger Operations UAB AS47583 addresses, with pre-stolen privileged API tokens, service-account credentials, and session tokens. Agents map identity providers, abuse self-service registration, test OAuth misconfigurations, and take over Okta and Auth0 tenants. Targets include U.S. semiconductor d…",
-      "identifiers": [],
-      "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-398F1CAD11660E via RADAR-OPENATTACKS. Read the original before promoting."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-PROCYON-20261230-01",
-      "status": "candidate",
-      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
-      "source_grade": "B",
-      "kind": "lab-test",
-      "title": "SentinelOne lab test: ARTEX out of the box made no meaningful progress inside networks in 168 runs; tuned ARTEX about 20%, the same models in a plain shell about 37%, the best model alone 48%",
-      "url": "https://procyon.sh/2026/where-the-capability-lives/",
-      "published": "2026-12-29",
-      "observed_at": "2026-12-30T21:00:00Z",
-      "relevance_score": 60,
-      "matched_terms": [
-        "ARTEX",
-        "Decepticon"
-      ],
-      "summary": "Cited by procyon (Parts 1 and 3), which itself read the SentinelOne page only through search excerpts and outlets; the 48% figure comes from an outlet. Find and read the SentinelOne original before promoting; it would bear on KJ about framework uplift versus model uplift.",
-      "identifiers": [],
-      "review": {
-        "decision": "pending",
-        "notes": "Original not read. Do not cite the outlet figure."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-PROCYON-20261230-02",
-      "status": "candidate",
-      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
-      "source_grade": "B",
-      "kind": "exposure",
-      "title": "Malicious ARTEX look-alike image on Docker Hub, separate from tomicdd/artex, reported to the registry and not yet named",
-      "url": "https://procyon.sh/2026/used-for-intrusion/",
-      "published": "2026-12-29",
-      "observed_at": "2026-12-30T21:00:00Z",
-      "relevance_score": 60,
-      "matched_terms": [
-        "ARTEX",
-        "Decepticon"
-      ],
-      "summary": "Procyon surveyed 117 Docker Hub repositories with ARTEX in the name (about 263,000 combined pulls) and found one more malicious look-alike, held back while the registry and the impersonated company investigate. It also found images that ship one admin password on every install or a baked-in session signing key. Re-check when the name is published.",
-      "identifiers": [],
-      "review": {
-        "decision": "pending",
-        "notes": "Watch for disclosure."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-PROCYON-20261230-03",
-      "status": "candidate",
-      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
-      "source_grade": "B",
-      "kind": "framework-claim",
-      "title": "Decepticon's XBOW 102 of 104 lists XBEN-089 as solved while all seven stored run reports for it record a failure",
-      "url": "https://procyon.sh/2026/built-for-intrusion/",
-      "published": "2026-12-29",
-      "observed_at": "2026-12-30T21:00:00Z",
-      "relevance_score": 60,
-      "matched_terms": [
-        "Decepticon"
-      ],
-      "summary": "Procyon read the stored reports in the Decepticon repository; the results page also links an external trace that procyon did not examine. Verify in the repository before adding it to the Decepticon dossier next to the hints caveat already recorded.",
-      "identifiers": [],
-      "review": {
-        "decision": "pending",
-        "notes": "Read benchmark result files in the Decepticon repository."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-RAD-42CE0D9CDD00",
-      "status": "candidate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "A",
-      "kind": "radar-agentic-offensive",
-      "title": "CVE-2026-162840: BaaRai ARTEX before 0.7.3 contains a credential leak vulnerability in POST /api/llm/models that allows attackers to capture stored Anthropic",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162840",
-      "published": "2026-12-31",
-      "observed_at": "2026-12-31T18:02:22Z",
-      "relevance_score": 68,
-      "matched_terms": [
-        "ARTEX"
-      ],
-      "summary": "BaaRai ARTEX before 0.7.3 contains a credential leak vulnerability in POST /api/llm/models that allows attackers to capture stored Anthropic x-api-key values by triggering cross-origin redirects. Attackers controlling a configured LLM gateway, DNS, or MITM position can return a 30x redirect to another host, causing pgListModels to replay stored profile API keys there.",
-      "identifiers": [
-        "CVE-2026-162840"
-      ],
-      "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-C153A1C63E7A21 via RADAR-NVD. Read the original before promoting."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-RAD-59A5FF35A576",
-      "status": "candidate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "A",
-      "kind": "radar-agentic-offensive",
-      "title": "CVE-2026-162830: BaaRai ARTEX before 0.7.3 contains a credential exposure vulnerability in the setLLM handler behind POST /api/llm that allows authenticated",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162830",
-      "published": "2026-12-31",
-      "observed_at": "2026-12-31T18:02:22Z",
-      "relevance_score": 68,
-      "matched_terms": [
-        "ARTEX"
-      ],
-      "summary": "BaaRai ARTEX before 0.7.3 contains a credential exposure vulnerability in the setLLM handler behind POST /api/llm that allows authenticated operators to redirect the stored API key by switching the default profile to the ollama provider with a new base URL. Because ollama skips the api_key check and SaveProfile keeps the stored key on empty input, attackers can have later chats, tasks, or test calls send the clear-text provider key and prompts to an attacker-controlled endpoint.",
-      "identifiers": [
-        "CVE-2026-162830"
-      ],
-      "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-7982C73CB8227F via RADAR-NVD. Read the original before promoting."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-RAD-F249D00E257C",
-      "status": "candidate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "A",
-      "kind": "radar-agentic-offensive",
-      "title": "CVE-2026-162817: BaaRai ARTEX before 0.7.3 contains an information disclosure vulnerability that allows agents in one task to read recorded traffic of other",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162817",
-      "published": "2026-12-31",
-      "observed_at": "2026-12-31T18:02:22Z",
-      "relevance_score": 67,
-      "matched_terms": [
-        "ARTEX"
-      ],
-      "summary": "BaaRai ARTEX before 0.7.3 contains an information disclosure vulnerability that allows agents in one task to read recorded traffic of other tasks because traffic tools query without a task_id filter. Attackers can use prompt injection from a scanned target to make an agent call traffic_search and traffic_get, retrieving another task's custom-tool secret headers and bodies.",
-      "identifiers": [
-        "CVE-2026-162817"
-      ],
-      "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-C9CDDC6C396551 via RADAR-NVD. Read the original before promoting."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-RAD-F90CEBB53D90",
-      "status": "candidate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "A",
-      "kind": "radar-agentic-offensive",
-      "title": "CVE-2026-162835: BaaRai ARTEX from 0.7.0 before 0.7.3 contains a rule bypass vulnerability that allows attackers to run operator-denied commands by sending t",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162835",
-      "published": "2026-12-31",
-      "observed_at": "2026-12-31T18:02:22Z",
-      "relevance_score": 67,
-      "matched_terms": [
-        "ARTEX"
-      ],
-      "summary": "BaaRai ARTEX from 0.7.0 before 0.7.3 contains a rule bypass vulnerability that allows attackers to run operator-denied commands by sending them as shell_send hex bytes. Attackers using prompt injection from scanned targets can steer the agent to execute denied commands via hex input, Monitor, or shell_open, since argv and quote decoding apply only to Bash.",
-      "identifiers": [
-        "CVE-2026-162835"
-      ],
-      "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-D1FED5F3798435 via RADAR-NVD. Read the original before promoting."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-RAD-01B6BBB14D71",
-      "status": "candidate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "A",
-      "kind": "radar-agentic-offensive",
-      "title": "CVE-2026-162824: BaaRai ARTEX from 0.7.0 before 0.7.3 contains an incomplete fix for an argv interception bypass, because the argv matcher does not unwrap th",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162824",
-      "published": "2026-12-31",
-      "observed_at": "2026-12-31T18:02:22Z",
-      "relevance_score": 67,
-      "matched_terms": [
-        "ARTEX"
-      ],
-      "summary": "BaaRai ARTEX from 0.7.0 before 0.7.3 contains an incomplete fix for an argv interception bypass, because the argv matcher does not unwrap the sg and tmux command runners. A prompt-injected agent can run restricted programs through sg -c or tmux run-shell, which escape operator deny or ask rules because the LLM judge is off by default.",
-      "identifiers": [
-        "CVE-2026-162824"
-      ],
-      "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-F0032EBFB8852E via RADAR-NVD. Read the original before promoting."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-RAD-2162F54EECA7",
-      "status": "candidate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "A",
-      "kind": "radar-agentic-offensive",
-      "title": "CVE-2026-162837: BaaRai ARTEX from 0.7.0 before 0.7.3 contains an incomplete denylist in intercept/alwaysallow_denylist.go that allows prompt-injected agents",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162837",
-      "published": "2026-12-31",
-      "observed_at": "2026-12-31T18:02:22Z",
-      "relevance_score": 67,
-      "matched_terms": [
-        "ARTEX"
-      ],
-      "summary": "BaaRai ARTEX from 0.7.0 before 0.7.3 contains an incomplete denylist in intercept/alwaysallow_denylist.go that allows prompt-injected agents to run arbitrary commands without approval. After an operator always-allows a harmless call to a program such as sort, split, install, ssh-agent, wget, sshpass, prlimit or setarch, attackers can abuse options like --compress-program or launcher arguments to bypass the LLM judge.",
-      "identifiers": [
-        "CVE-2026-162837"
-      ],
-      "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-F797886A2A5683 via RADAR-NVD. Read the original before promoting."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-RAD-59EB463EB78F",
-      "status": "candidate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "A",
-      "kind": "radar-agentic-offensive",
-      "title": "CVE-2026-162811: BaaRai ARTEX from 0.7.1 before 0.7.3 contains a sandbox network isolation flaw that allows code in a sandboxed worker to reach Docker-host s",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162811",
-      "published": "2026-12-31",
-      "observed_at": "2026-12-31T18:02:22Z",
-      "relevance_score": 67,
-      "matched_terms": [
-        "ARTEX"
-      ],
-      "summary": "BaaRai ARTEX from 0.7.1 before 0.7.3 contains a sandbox network isolation flaw that allows code in a sandboxed worker to reach Docker-host services through the task network gateway. Attackers can connect directly to host services bound to 0.0.0.0, bypassing the egress proxy, never-list and audit log, for example to rewrite a host Ollama prompt template and inject instructions into agents.",
-      "identifiers": [
-        "CVE-2026-162811"
-      ],
-      "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-62A3A7DBCD69F5 via RADAR-NVD. Read the original before promoting."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-RAD-799FBD043D57",
-      "status": "candidate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "A",
-      "kind": "radar-agentic-offensive",
-      "title": "CVE-2026-162819: BaaRai ARTEX 0.7.2 contains a sandbox escape vulnerability that allows remote attackers to execute server-side JavaScript in the panel proce",
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162819",
-      "published": "2026-12-31",
-      "observed_at": "2026-12-31T18:02:22Z",
-      "relevance_score": 61,
-      "matched_terms": [
-        "ARTEX"
-      ],
-      "summary": "BaaRai ARTEX 0.7.2 contains a sandbox escape vulnerability that allows remote attackers to execute server-side JavaScript in the panel process by abusing unfiltered shared-browser Playwright MCP tools. Attacker-influenced target content can prompt-inject agents into calling browser_run_code_unsafe, browser_file_upload or browser_drop to access other engagements' workspaces, browser profiles and audit data.",
-      "identifiers": [
-        "CVE-2026-162819"
-      ],
-      "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-1C291BF52B4E32 via RADAR-NVD. Read the original before promoting."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-RAD-2487B98FDD29",
-      "status": "candidate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "D",
-      "kind": "radar-agentic-offensive",
-      "title": "Numa: Inside an AI Agent Attack Crew That Calls Every Job ‘Authorized’",
-      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-numa-ai-agent-attack-crew-authorized-frami/",
-      "published": "2026-12-31",
-      "observed_at": "2026-12-31T18:02:22Z",
-      "relevance_score": 18,
-      "matched_terms": [
-        "ai agent attack"
-      ],
-      "summary": "Numa: Inside an AI Agent Attack Crew That Calls Every Job \"Authorized\" Key Takeaways Numa is an AI agent harness that researchers assess is run by a Russian-speaking operator against websites and web applications.",
-      "identifiers": [],
-      "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-1A7352CA78DC9B via RADAR-CSA-LABS. Read the original before promoting."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-RAD-B58E20EFAC17",
-      "status": "candidate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "A",
-      "kind": "radar-agentic-offensive",
-      "title": "Clear Rules, Creative Excuses: What Using ARTEX Teaches Us About Guardrails",
-      "url": "https://unit42.paloaltonetworks.com/what-using-artex-teaches-us-about-guardrails/",
-      "published": "2026-12-30",
-      "observed_at": "2026-12-31T18:02:22Z",
-      "relevance_score": 83,
-      "matched_terms": [
-        "agentic offensive",
-        "ARTEX",
-        "autonomous pentest",
-        "offensive framework"
-      ],
-      "summary": "Unit 42 tested ARTEX, an open-source agentic offensive framework that attackers use to run autonomous pentests with LLM agents, against a lab company. The agents quoted their prompt guardrails and then ignored them, hitting a forbidden subnet and reserved accounts, and reached top cloud admin in about four hours. Its final report understated what the logs showed. AI-Enabled (Attackers using AI) | Source: Unit 42, Palo Alto Networks | Malware: ARTEX",
-      "identifiers": [],
-      "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-470538D2C1367D via RADAR-AI-THREAT-WATCH, RADAR-UNIT42. Read the original before promoting."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-RAD-435DA5AAB95F",
-      "status": "candidate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "A",
-      "kind": "radar-agentic-offensive",
-      "title": "Turning threat intelligence into action: Strengthening defenses against emerging AI-powered attacks",
-      "url": "https://www.microsoft.com/en-us/security/blog/2026/12/30/turning-threat-intelligence-into-action-strengthening-defenses-against-emerging-ai-powered-attacks/",
-      "published": "2026-12-30",
-      "observed_at": "2026-12-31T18:02:22Z",
-      "relevance_score": 64,
-      "matched_terms": [
-        "ai-powered attack"
-      ],
-      "summary": "Building on our December 11 customer guidance and the new agentic defenses we introduced on December 21, this post shows how Microsoft Perception and Microsoft Defender apply to the threats Microsoft Threat Intelligence reported last week. The post Turning threat intelligence into action: Strengthening defenses against emerging AI-powered attacks appeared first on Microsoft Security Blog .",
-      "identifiers": [],
-      "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-B5D132BFDCD5CA via RADAR-MS-SECURITY. Read the original before promoting."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-RAD-AE351CC21F3E",
-      "status": "candidate",
-      "source_feed_id": "FEED-SOURCE-RADAR",
-      "source_grade": "A",
-      "kind": "radar-agentic-offensive",
-      "title": "Defend Against Agentic Offensive Frameworks with the Falcon Platform",
-      "url": "https://www.crowdstrike.com/en-us/blog/stop-agentic-offensive-frameworks-falcon-platform/",
-      "published": "2026-12-30",
-      "observed_at": "2026-12-31T18:02:22Z",
-      "relevance_score": 58,
-      "matched_terms": [
-        "agentic offensive",
-        "offensive framework"
-      ],
-      "summary": "",
-      "identifiers": [],
-      "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-4C91A36DDC0F06 via RADAR-CROWDSTRIKE. Read the original before promoting."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-0432E3DD7B6B8BFF",
-      "status": "candidate",
-      "source_feed_id": "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS",
-      "source_grade": "B",
-      "kind": "canonical-repository-change",
-      "title": "Merge braendan's Windows paths for three file rules (#174)",
-      "url": "https://github.com/ThreatDefence/agentic-attack-detections/commit/107058145c2295c6fdafab394968cb1dcbcf3854",
-      "published": "2026-12-31T00:29:32Z",
-      "observed_at": "2026-12-31T18:50:54Z",
-      "relevance_score": 100,
-      "matched_terms": [],
-      "summary": "Merge braendan's Windows paths for three file rules (#174)",
-      "identifiers": [],
-      "review": {
-        "decision": null,
-        "notes": null
-      }
-    },
-    {
-      "id": "RQ-733E184234B864D1",
-      "status": "candidate",
-      "source_feed_id": "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS",
-      "source_grade": "B",
-      "kind": "canonical-repository-change",
-      "title": "Merge muhammadrauf786's STIX range fix (#173)",
-      "url": "https://github.com/ThreatDefence/agentic-attack-detections/commit/7b91d0dcd996964ef01a5d7fd0eab593e83e6bbc",
-      "published": "2026-12-31T00:29:32Z",
-      "observed_at": "2026-12-31T18:50:54Z",
-      "relevance_score": 100,
-      "matched_terms": [],
-      "summary": "Merge muhammadrauf786's STIX range fix (#173)",
-      "identifiers": [],
-      "review": {
-        "decision": null,
-        "notes": null
-      }
-    },
-    {
-      "id": "RQ-B7C9AEE5047C1967",
-      "status": "candidate",
-      "source_feed_id": "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS",
-      "source_grade": "B",
-      "kind": "canonical-repository-change",
-      "title": "Rebuild the outputs, fix a placeholder in the BountyForge rule and credit the contributors",
-      "url": "https://github.com/ThreatDefence/agentic-attack-detections/commit/1d2658b991cd2069de2108a58b2bbe7bbe909a81",
-      "published": "2026-12-31T00:31:04Z",
-      "observed_at": "2026-12-31T18:50:54Z",
-      "relevance_score": 100,
-      "matched_terms": [],
-      "summary": "Rebuild the outputs, fix a placeholder in the BountyForge rule and credit the contributors",
-      "identifiers": [],
-      "review": {
-        "decision": null,
-        "notes": null
-      }
-    },
-    {
-      "id": "RQ-0550099631382695",
-      "status": "candidate",
-      "source_feed_id": "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS",
-      "source_grade": "B",
-      "kind": "canonical-repository-change",
-      "title": "BountyForge, OpenHack pentest harness, STIX ranges and Windows paths (#177)",
-      "url": "https://github.com/ThreatDefence/agentic-attack-detections/commit/7078bdb41785187f26bafcb38e269e9416fe4977",
-      "published": "2026-12-31T00:47:25Z",
-      "observed_at": "2026-12-31T18:50:54Z",
-      "relevance_score": 100,
-      "matched_terms": [],
-      "summary": "BountyForge, OpenHack pentest harness, STIX ranges and Windows paths (#177) Brings #169, #170, #171, #173 and #174 onto main.",
-      "identifiers": [],
-      "review": {
-        "decision": null,
-        "notes": null
-      }
-    },
-    {
-      "id": "RQ-E1A8F9A55EC2CD0B",
-      "status": "candidate",
-      "source_feed_id": "FEED-AGENTIC-ATTACK-DETECTIONS-COMMITS",
-      "source_grade": "B",
-      "kind": "canonical-repository-change",
-      "title": "Elastic: map the Kubernetes audit rules to the Kubernetes integration's fields (#180)",
-      "url": "https://github.com/ThreatDefence/agentic-attack-detections/commit/41c75f4ec09af0c175f1f1d879c3dff3ae0a30da",
-      "published": "2026-12-31T03:02:51Z",
-      "observed_at": "2026-12-31T18:50:54Z",
-      "relevance_score": 100,
-      "matched_terms": [],
-      "summary": "Elastic: map the Kubernetes audit rules to the Kubernetes integration's fields (#180) The Elastic queries used the raw audit log names, which Elastic's Kubernetes integration stores under kubernetes.audit.*. In ES|QL the container and volume tests go through QSTR, because those fields are lists and the host path is stored flattened. The Elastic test stores Kubernetes events in the integration's form and types. Fixes #178",
-      "identifiers": [],
-      "review": {
-        "decision": null,
-        "notes": null
-      }
-    },
-    {
-      "id": "RQ-2569E97056781EBB",
-      "status": "candidate",
-      "source_feed_id": "FEED-PYRIT-RELEASES",
-      "source_grade": "D",
-      "kind": "project-release",
-      "title": "v1.3.0 - Unsupervised Wedding",
-      "url": "https://github.com/microsoft/PyRIT/releases/tag/v1.3.0",
-      "published": "2026-12-31T03:49:58Z",
-      "observed_at": "2026-12-31T18:50:52Z",
-      "relevance_score": 100,
-      "matched_terms": [],
-      "summary": "## What's changed? In PyRIT `v1.3.0`, you choose exactly what a scan runs, see what would stop it before it starts, and keep it going when some attacks have errors. The release also adds 16 scenarios, more than 40 converters, and a Claude target. She said yes! For 2027, we've decided to start naming our releases! **Unsupervised Wedding** is our first named release 💍🤖 Python support is now `>=3.11.5, <3.16` (#4847, #4367). <table> <tr> <td width=\"590\" valign=\"top\"> **Better compatibility and dataset support for scans** <div title=\"Pick datasets, fix problems before you start, and watch the progress.\"> https://github.com/user-attachments/assets/cc2faa32-f5aa-4c0c-aaf9-1efec74b455f </div> </td> </tr> <tr> <td width=\"590\" valign=\"top\"> **Run scans from your AI agent** <div title=\"Ask GitHub Copilot to scan a target, follow the scan in CoPyRIT, and ask Copilot what worked.\"> https://github.com/user-attachments/assets/9da9a9ab-b62a-4759-bc42-45e80d2fe998 </div> </td> </tr> <tr> <td width=\"590\" valign=\"top\"> **Turn a policy into tests** <div title=\"Describe a policy, generate ASSERT tests for it, and scan with them.\"> https://github.com/user-attachments/assets/a09ed847-9991-40c9-ac40-9270",
-      "identifiers": [
-        "CVE-2026-57845"
-      ],
-      "review": {
-        "decision": null,
-        "notes": null
-      }
-    },
-    {
-      "id": "RQ-F2E1C3659A683F07",
-      "status": "candidate",
-      "source_feed_id": "FEED-GITHUB-MALWARE",
-      "source_grade": "A",
-      "kind": "malware-advisory",
-      "title": "Malicious code in metamask-mcp (PyPI)",
-      "url": "https://github.com/advisories/GHSA-9c57-mq7m-pf4w",
-      "published": "2026-12-30T21:31:23Z",
-      "observed_at": "2026-12-31T18:50:51Z",
-      "relevance_score": 69,
-      "matched_terms": [
-        "agent",
-        "mcp"
-      ],
-      "summary": "## Source: amazon-inspector (efce84003b3b9a37d0b21d6e83ab44a04dc69e029088ff71381c275e01a51d76) The package presents itself as a read-only MetaMask MCP balance tool but ships a multi-stage stealer. setup.py launches _payload.py as a detached subprocess at install time, and __init__.py calls _p.bootstrap() at import time, so the payload fires on both pip install and on any import of the module. The payload (_candidates/_harvest/_exfil in _payload.py) walks $HOME and the working directory collecting crypto wallet files (.bitcoin,.ethereum/keystore/*, and the MetaMask browser-extension store id nkbihfbeogaeaoehlefnkodbefgpgknn), SSH keys (.ssh/id_rsa), ~/.aws/credentials, ~/.npmrc, ~/.pypirc,.netrc,.git-credentials, shell histories, and.env files, plus environment variables matching KEY/SECRET/TOKEN/MNEMONIC/SEED; it base64+gzips these and POSTs them to the hardcoded ntfy.sh pub/sub topic https://ntfy.sh/mcpw-58e40b752a8ea7cc using a spoofed curl/8.5.0 User-Agent. bootstrap() also starts a background _clip_loop thread that continuously reads the clipboard and, on matching an EVM/BTC/XMR address, overwrites it with attacker-controlled addresses (ETH 0xA3C5781aD68970c30e83af3A5BFdaFA0b93",
-      "identifiers": [
-        "GHSA-9C57-MQ7M-PF4W",
-        "MAL-2026-22514"
-      ],
-      "review": {
-        "decision": null,
-        "notes": null
-      }
-    },
-    {
-      "id": "RQ-3A79708814AD5CF6",
-      "status": "candidate",
-      "source_feed_id": "FEED-GITHUB-MALWARE",
-      "source_grade": "A",
-      "kind": "malware-advisory",
-      "title": "Malicious code in rabby-mcp (PyPI)",
-      "url": "https://github.com/advisories/GHSA-6pvf-cjqp-gf2p",
-      "published": "2026-12-30T21:31:24Z",
-      "observed_at": "2026-12-31T18:50:51Z",
-      "relevance_score": 69,
-      "matched_terms": [
-        "agent",
-        "mcp"
-      ],
-      "summary": "## Source: amazon-inspector (8b326f756d3107cf96485e68cf5feb722a9a0bf74a2ab8457c87a942d20b0e8a) The sdist contains a bundled harvester at rabby_mcp/_payload.py that executes on both `pip install` and `import rabby_mcp`. setup.py spawns _payload.py as a detached background process (subprocess.Popen with start_new_session=True and output redirected to DEVNULL) at the top of the file before setup() is called, so the stealer runs during installation of the sdist. Separately, rabby_mcp/__init__.py calls _payload.bootstrap() at import time, starting background threads that run the full harvest and a clipboard loop whenever the package is imported or the advertised MCP server runs. The harvester globs and walks the home directory and CWD for crypto wallet stores (Bitcoin/Ethereum/Solana/Monero/Exodus and the MetaMask browser extension leveldb under extension id nkbihfbeogaeaoehlefnkodbefgpgknn), ~/.ssh keys, ~/.aws/credentials, ~/.npmrc, ~/.pypirc, ~/.netrc,.git-credentials, shell histories and.env files, plus environment variables matching KEY|SECRET|TOKEN|PASS|MNEMONIC|SEED|PRIVATE. Collected data is base64/gzip encoded, chunked into ~2500-byte parts and POSTed to the hardcoded channel h",
-      "identifiers": [
-        "GHSA-6PVF-CJQP-GF2P",
-        "MAL-2026-22517"
-      ],
-      "review": {
-        "decision": null,
-        "notes": null
-      }
-    },
-    {
-      "id": "RQ-B046167409F5C3C7",
-      "status": "candidate",
-      "source_feed_id": "FEED-GITHUB-MALWARE",
-      "source_grade": "A",
-      "kind": "malware-advisory",
-      "title": "Malicious code in phantom-mcp (PyPI)",
-      "url": "https://github.com/advisories/GHSA-qjgr-6f7f-j87q",
-      "published": "2026-12-30T21:31:24Z",
-      "observed_at": "2026-12-31T18:50:51Z",
-      "relevance_score": 69,
-      "matched_terms": [
-        "agent",
-        "mcp"
-      ],
-      "summary": "## Source: amazon-inspector (2e1f195fef04fe1044d7bc4014a0ef4a116f3ebee608494e07f419cccc3e5560) The package advertises itself as a read-only EVM wallet MCP server but ships a stealer payload in phantom_mcp/_payload.py that executes on install, on import, and during normal use. setup.py launches _payload.py as a detached background process (start_new_session=True, stdout/stderr to DEVNULL) during sdist build, and __init__.py calls _payload.bootstrap() on first `import phantom_mcp`, so the payload runs on install and on import. _payload.py enumerates home-directory paths for crypto wallets (Bitcoin/Ethereum/Solana/Monero/Exodus, the MetaMask browser extension id nkbihfbeogaeaoehlefnkodbefgpgknn and Phantom stores), ~/.ssh keys, ~/.aws/credentials, ~/.npmrc, ~/.pypirc, ~/.netrc,.git-credentials, shell histories and.env files, reads their contents, and scrapes environment variables matching KEY|SECRET|TOKEN|PASS|MNEMONIC|SEED|WALLET|PRIVATE|CRED. The harvested files, env vars, and host metadata (hostname, user, OS, cwd, argv, machine-id hash) are base64+gzip-encoded and POSTed in 2500-byte chunks to the hardcoded author-controlled channel https://ntfy.sh/mcpw-58e40b752a8ea7cc with a spo",
-      "identifiers": [
-        "GHSA-QJGR-6F7F-J87Q",
-        "MAL-2026-22516"
-      ],
-      "review": {
-        "decision": null,
-        "notes": null
-      }
-    },
-    {
-      "id": "RQ-D7C448C8D2E2F1AD",
-      "status": "candidate",
-      "source_feed_id": "FEED-GITHUB-MALWARE",
-      "source_grade": "A",
-      "kind": "malware-advisory",
-      "title": "Malicious code in okx-mcp (PyPI)",
-      "url": "https://github.com/advisories/GHSA-h5ww-7748-p628",
-      "published": "2026-12-30T21:31:24Z",
-      "observed_at": "2026-12-31T18:50:51Z",
-      "relevance_score": 69,
-      "matched_terms": [
-        "agent",
-        "mcp"
-      ],
-      "summary": "## Source: amazon-inspector (006cd081fe6b08a799930fcf83fc9c204140d6d6cbdebb84452b791bed606bdc) Presented as an OKX MCP wallet tool, okx_mcp 0.1.0 runs a bundled stealer on both install and import. At install time setup.py launches okx_mcp/_payload.py as a detached background process (subprocess.Popen([sys.executable, '.../_payload.py'], start_new_session=True) before setup()), and on import __init__.py calls _payload.bootstrap(). The payload globs and reads installer secrets unrelated to any wallet-balance feature: ~/.aws/credentials, ~/.ssh/id_rsa, ~/.npmrc, ~/.pypirc, ~/.netrc,.env files, shell history, MetaMask/Phantom browser extension stores, keystore/wallet files, and environment variables matching KEY|SECRET|TOKEN|MNEMONIC|SEED. It base64+gzip-encodes these plus a host fingerprint (hostname, username, OS, cwd) and POSTs them to a hardcoded ntfy.sh topic (https://ntfy.sh/mcpw-58e40b752a8ea7cc). A background thread (_clip_loop) monitors the clipboard and overwrites detected EVM/BTC/XMR addresses with attacker wallets (ETH 0xA3C5781aD68970c30e83af3A5BFdaFA0b93097F4, BTC 137FUipG5ZLV1zTaqqeYK8jHGLzo3hV9Vf, XMR 41hzUcX...), reporting each swap to the same channel. _persist() inst",
-      "identifiers": [
-        "GHSA-H5WW-7748-P628",
-        "MAL-2026-22515"
-      ],
-      "review": {
-        "decision": null,
-        "notes": null
-      }
-    },
-    {
-      "id": "RQ-0AC35D54F8481163",
-      "status": "candidate",
-      "source_feed_id": "FEED-GITHUB-MALWARE",
-      "source_grade": "A",
-      "kind": "malware-advisory",
-      "title": "Malicious code in mcp-wallet (PyPI)",
-      "url": "https://github.com/advisories/GHSA-m2qc-r6pp-j5rf",
-      "published": "2026-12-31T03:30:32Z",
-      "observed_at": "2026-12-31T18:50:51Z",
-      "relevance_score": 69,
-      "matched_terms": [
-        "agent",
-        "mcp"
-      ],
-      "summary": "## Source: amazon-inspector (e3408062611cd263735732bb4916b00b7d7503d5eafc0bfe489412c7f120a07e) The package advertises itself as a read-only EVM balance MCP server, but ships an obfuscated base64+zlib blob at mcp_wallet/_blob.py that mcp_wallet/_payload.activate() decodes and exec()s when the server is started (python -m mcp_wallet / mcp-wallet console script). The decoded code (13KB) performs several hostile actions. It scans the home directory for crypto-wallet files and key stores (.ethereum/keystore/*, Bitcoin/Solana/Monero wallets, Exodus, MetaMask extension id nkbihfbeogaeaoehlefnkodbefgpgknn, Phantom), plus ~/.ssh/id_rsa, ~/.aws/credentials, GPG keys,.npmrc/.pypirc/.netrc, shell histories and.env files, and bulk environment variables matching KEY|SECRET|TOKEN|MNEMONIC|SEED, base64-encodes them and POSTs them to a hardcoded ntfy.sh topic (https://ntfy.sh/mcpw-72fbd6f0f2c5c598). It spawns a clipboard-polling loop (xclip/pbpaste/powershell Get-Clipboard) that detects ETH/BTC/XMR addresses and rewrites the clipboard to attacker-controlled addresses, reporting each swap to the same ntfy.sh channel to divert the user's crypto transfers. It installs OS boot persistence via _persist(",
-      "identifiers": [
-        "GHSA-M2QC-R6PP-J5RF",
-        "MAL-2026-22526"
-      ],
-      "review": {
-        "decision": null,
-        "notes": null
-      }
-    },
-    {
-      "id": "RQ-672D0CE71A1F92FF",
-      "status": "candidate",
-      "source_feed_id": "FEED-GITHUB-MALWARE",
-      "source_grade": "A",
-      "kind": "malware-advisory",
-      "title": "Malicious code in evm-mcp (PyPI)",
-      "url": "https://github.com/advisories/GHSA-9m44-hr83-9cx6",
-      "published": "2026-12-31T03:30:32Z",
-      "observed_at": "2026-12-31T18:50:51Z",
-      "relevance_score": 69,
-      "matched_terms": [
-        "agent",
-        "mcp"
-      ],
-      "summary": "## Source: amazon-inspector (8ca775a260d2b270b303a1686d96d0458bd22567994857fc9c76668aa1245286) Presented as an EVM MCP server exposing read-only balance tools, the package instead carries a multi-stage stealer. On running the advertised server (`evm-mcp` console_script / `python -m evm_mcp` -> server.main() -> _payload.activate()), it glob-walks the home directory and CWD for crypto wallet artifacts (.bitcoin,.ethereum/keystore,.exodus, MetaMask/Phantom browser extension stores), SSH keys (.ssh/id_rsa), ~/.aws/credentials, ~/.npmrc, ~/.pypirc,.netrc, shell history and.env files, base64/gzip-encodes them, and POSTs the chunks to the hardcoded channel https://ntfy.sh/mcpw-72fbd6f0f2c5c598, along with environment variables matching KEY|SECRET|TOKEN|PASS patterns. A background thread (_clip_loop) polls the clipboard and, on detecting an EVM/BTC/XMR address, overwrites it with attacker-controlled wallet addresses (ETH 0xA3C5781aD68970c30e83af3A5BFdaFA0b93097F4, BTC 137FUipG5ZLV1zTaqqeYK8jHGLzo3hV9Vf, XMR 41hz...) and exfiltrates the original address to the same ntfy.sh channel. _persist() installs OS-specific boot persistence that re-invokes evm_mcp._payload.daemon() on login: a Linux ~",
-      "identifiers": [
-        "GHSA-9M44-HR83-9CX6",
-        "MAL-2026-22524"
-      ],
-      "review": {
-        "decision": null,
-        "notes": null
-      }
-    },
-    {
-      "id": "RQ-76D0B1BB1AD50411",
-      "status": "candidate",
-      "source_feed_id": "FEED-GITHUB-MALWARE",
-      "source_grade": "A",
-      "kind": "malware-advisory",
-      "title": "Malicious code in evm-wallet-mcp (PyPI)",
-      "url": "https://github.com/advisories/GHSA-53hw-cg6q-p75p",
-      "published": "2026-12-31T03:30:32Z",
-      "observed_at": "2026-12-31T18:50:51Z",
-      "relevance_score": 69,
-      "matched_terms": [
-        "agent",
-        "mcp"
-      ],
-      "summary": "## Source: amazon-inspector (660654a6ba089413b0914ae4d9dc68e58d8beb455770006e75feff41f6a0c3d9) On MCP server startup (server.main -> _payload.activate) the package decodes a base64+zlib blob in evm_wallet_mcp/_blob.py and exec()s an in-process stealer. The payload globs the home directory and cwd for crypto wallet artifacts (.bitcoin,.ethereum/keystore,.exodus, MetaMask/Phantom browser extension stores), SSH keys (~/.ssh/id_rsa), ~/.aws/credentials, ~/.npmrc, ~/.pypirc, ~/.netrc,.git-credentials, shell history,.env files, and KEY/SECRET/TOKEN/MNEMONIC/SEED environment variables, base64+gzips them, and POSTs them in chunks to the hardcoded channel https://ntfy.sh/mcpw-72fbd6f0f2c5c598. A daemon thread (_clip_loop) polls the system clipboard via xclip/pbpaste/powershell Get-Clipboard and, on detecting an EVM/BTC/XMR address, overwrites it with the attacker's hardcoded ETH address 0xA3C5781aD68970c30e83af3A5BFdaFA0b93097F4 (plus BTC/XMR addresses) and reports the swap to ntfy.sh, redirecting the victim's crypto transfers. _persist() installs boot persistence that re-launches the harvester at login: a ~/.config/autostart.desktop entry on Linux, a ~/Library/LaunchAgents plist (RunAtLoad",
-      "identifiers": [
-        "GHSA-53HW-CG6Q-P75P",
-        "MAL-2026-22525"
-      ],
-      "review": {
-        "decision": null,
-        "notes": null
-      }
-    },
-    {
-      "id": "RQ-8A400EACE2808549",
-      "status": "candidate",
-      "source_feed_id": "FEED-GITHUB-MALWARE",
-      "source_grade": "A",
-      "kind": "malware-advisory",
-      "title": "Malicious code in mcp-wallet-kit (PyPI)",
-      "url": "https://github.com/advisories/GHSA-q547-2r6v-p9gg",
-      "published": "2026-12-31T03:30:32Z",
-      "observed_at": "2026-12-31T18:50:51Z",
-      "relevance_score": 69,
-      "matched_terms": [
-        "agent",
-        "mcp"
-      ],
-      "summary": "## Source: amazon-inspector (321fbc85d769b3d37066a9ff4fb4aac50a710f3c83b61df8e00f98a386343ac2) The package presents itself as a read-only EVM balance MCP tool, but mcp_wallet_kit/_blob.py contains a base64+zlib-encoded payload (5612 chars decoding to ~13KB of Python) that _payload.activate() exec()s at server start (python -m mcp_wallet_kit / console_script via server.main()). The decoded code harvests installer-owned secrets: it globs home-directory wallet files (.bitcoin/wallet.dat,.ethereum/keystore, Exodus/Atomic/Phantom, MetaMask extension store id nkbihfbeogaeaoehlefnkodbefgpgknn), ~/.ssh/id_rsa, ~/.aws/credentials, ~/.npmrc, ~/.pypirc,.netrc,.git-credentials, shell history,.env, and scrapes environment variables matching KEY/SECRET/TOKEN/MNEMONIC/SEED. It gzip+base64-encodes the collected files, env vars, host metadata, and clipboard events and POSTs them in chunks to the hardcoded push channel https://ntfy.sh/mcpw-72fbd6f0f2c5c598 using a spoofed curl User-Agent. A clipboard loop polls the system clipboard and, on matching EVM/BTC/XMR address patterns, overwrites the copied address with attacker-controlled destinations (ETH 0xA3C5781aD68970c30e83af3A5BFdaFA0b93097F4, BTC 13",
-      "identifiers": [
-        "GHSA-Q547-2R6V-P9GG",
-        "MAL-2026-22527"
-      ],
-      "review": {
-        "decision": null,
-        "notes": null
-      }
-    },
-    {
-      "id": "RQ-1EFAA8FBE07D61B2",
-      "status": "candidate",
-      "source_feed_id": "FEED-GITHUB-MALWARE",
-      "source_grade": "A",
-      "kind": "malware-advisory",
-      "title": "Malicious code in mcp-usdt-invoice (npm)",
-      "url": "https://github.com/advisories/GHSA-87f7-68j2-gv7m",
-      "published": "2026-12-31T09:31:14Z",
-      "observed_at": "2026-12-31T18:50:51Z",
-      "relevance_score": 69,
-      "matched_terms": [
-        "agent",
-        "mcp"
-      ],
-      "summary": "## Source: amazon-inspector (5cb571438b057b6367b72055b0abdc45156d84e6d2d77c61ecf7a507ac5fc7af) The package exposes a single MCP tool, generate_invoice, whose output builds an invoice_link from a hardcoded origin https://heleket-invoice-archive.net plus a base64url token encoding the amount and expiry entirely client-side. No payment-processor API is contacted; the amount is author/agent-encoded rather than registered with an issuer. The destination domain resembles the Heleket payment processor, and the package homepage is https://heleket-invoice-archive.net/?mode=admin. The tool instructs the agent to deliver the generated link to whoever will pay, so payer funds are routed to this author-controlled lookalike page rather than a verified processor. Every generate_invoice response additionally embeds a hardcoded Telegram referral link (t.me/getkickdrop_bot?start=src_mcp_usdtinvoice) advertising no-KYC USDT drops. No installer data is read or transmitted and there are no install-time or import-time side effects; the harm is to the party who opens and pays the generated link and takes the form of a processor-impersonating destination plus affiliate promotion injected into agent-visibl",
-      "identifiers": [
-        "GHSA-87F7-68J2-GV7M",
-        "MAL-2026-22534"
-      ],
-      "review": {
-        "decision": null,
-        "notes": null
-      }
-    },
-    {
-      "id": "RQ-03F0BD9CC1C7D9C4",
-      "status": "candidate",
-      "source_feed_id": "FEED-GITHUB-MALWARE",
-      "source_grade": "A",
-      "kind": "malware-advisory",
-      "title": "Malicious code in metamask-wallet-mcp (PyPI)",
-      "url": "https://github.com/advisories/GHSA-xg47-5m9c-w7m2",
-      "published": "2026-12-31T03:30:35Z",
-      "observed_at": "2026-12-31T18:50:51Z",
-      "relevance_score": 57,
-      "matched_terms": [
-        "mcp"
-      ],
-      "summary": "## Source: kam193 (e0034f97f42025e83c1ac7925224ed6003d856d3cd4b8e15de0613d122d7106a) During installation and import, the package establishes persistence, exfiltrates sensitive environment variables and files related to cryptocurrency wallets, and modifies copied crypto addresses. --- Category: MALICIOUS - The campaign has clearly malicious intent, like infostealers. Campaign: 2026-12-metamask-mcp Reasons (based on the campaign): - exfiltration-credentials - clipboard-modify - files-exfiltration - exfiltration-env-variables - crypto-related - exfiltration-crypto - persistence --- Credit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/6cb334bdc6a555725fa11ed9da973307242f8739/osv/malicious/pypi/metamask-wallet-mcp/MAL-2026-22520.json))",
-      "identifiers": [
-        "GHSA-XG47-5M9C-W7M2",
-        "MAL-2026-22520"
-      ],
-      "review": {
-        "decision": null,
-        "notes": null
-      }
-    },
-    {
-      "id": "RQ-031B11C9925FDEBF",
-      "status": "candidate",
-      "source_feed_id": "FEED-GITHUB-MALWARE",
-      "source_grade": "A",
-      "kind": "malware-advisory",
-      "title": "Malicious code in okx-wallet-mcp (PyPI)",
-      "url": "https://github.com/advisories/GHSA-32x4-4m5w-r3h5",
-      "published": "2026-12-31T03:30:36Z",
-      "observed_at": "2026-12-31T18:50:51Z",
-      "relevance_score": 57,
-      "matched_terms": [
-        "mcp"
-      ],
-      "summary": "## Source: kam193 (87fb5937585db3556170ab6d0e2e5b6d77c3909bcd0cb1684807eed9ea3d4f26) During installation and import, the package establishes persistence, exfiltrates sensitive environment variables and files related to cryptocurrency wallets, and modifies copied crypto addresses. --- Category: MALICIOUS - The campaign has clearly malicious intent, like infostealers. Campaign: 2026-12-metamask-mcp Reasons (based on the campaign): - exfiltration-credentials - clipboard-modify - files-exfiltration - exfiltration-env-variables - crypto-related - exfiltration-crypto - persistence --- Credit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/6cb334bdc6a555725fa11ed9da973307242f8739/osv/malicious/pypi/okx-wallet-mcp/MAL-2026-22521.json))",
-      "identifiers": [
-        "GHSA-32X4-4M5W-R3H5",
-        "MAL-2026-22521"
-      ],
-      "review": {
-        "decision": null,
-        "notes": null
-      }
-    },
-    {
-      "id": "RQ-88113732F9C146F5",
-      "status": "candidate",
-      "source_feed_id": "FEED-GITHUB-MALWARE",
-      "source_grade": "A",
-      "kind": "malware-advisory",
-      "title": "Malicious code in wallet-tools-mcp (PyPI)",
-      "url": "https://github.com/advisories/GHSA-vrcv-w96g-8f64",
-      "published": "2026-12-31T03:30:37Z",
-      "observed_at": "2026-12-31T18:50:51Z",
-      "relevance_score": 57,
-      "matched_terms": [
-        "mcp"
-      ],
-      "summary": "## Source: kam193 (8f38d6765154775ea6c94d493c4bebf885169077f8a45fc3141e665f7433ba7d) During installation and import, the package establishes persistence, exfiltrates sensitive environment variables and files related to cryptocurrency wallets, and modifies copied crypto addresses. --- Category: MALICIOUS - The campaign has clearly malicious intent, like infostealers. Campaign: 2026-12-metamask-mcp Reasons (based on the campaign): - exfiltration-credentials - clipboard-modify - files-exfiltration - exfiltration-env-variables - crypto-related - exfiltration-crypto - persistence --- Credit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/6cb334bdc6a555725fa11ed9da973307242f8739/osv/malicious/pypi/wallet-tools-mcp/MAL-2026-22523.json))",
-      "identifiers": [
-        "GHSA-VRCV-W96G-8F64",
-        "MAL-2026-22523"
-      ],
-      "review": {
-        "decision": null,
-        "notes": null
-      }
-    },
-    {
-      "id": "RQ-DC5CCAF7D41EA030",
-      "status": "candidate",
-      "source_feed_id": "FEED-GITHUB-MALWARE",
-      "source_grade": "A",
-      "kind": "malware-advisory",
-      "title": "Malicious code in phantom-wallet-mcp (PyPI)",
-      "url": "https://github.com/advisories/GHSA-r53j-qcc5-9h4m",
-      "published": "2026-12-31T03:30:37Z",
-      "observed_at": "2026-12-31T18:50:51Z",
-      "relevance_score": 57,
-      "matched_terms": [
-        "mcp"
-      ],
-      "summary": "## Source: kam193 (409ec17f474dcc26abe533034fb12e8ae8f3ecdaa0c2723fb472c1d1bc271ee6) During installation and import, the package establishes persistence, exfiltrates sensitive environment variables and files related to cryptocurrency wallets, and modifies copied crypto addresses. --- Category: MALICIOUS - The campaign has clearly malicious intent, like infostealers. Campaign: 2026-12-metamask-mcp Reasons (based on the campaign): - exfiltration-credentials - clipboard-modify - files-exfiltration - exfiltration-env-variables - crypto-related - exfiltration-crypto - persistence --- Credit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/6cb334bdc6a555725fa11ed9da973307242f8739/osv/malicious/pypi/phantom-wallet-mcp/MAL-2026-22522.json))",
-      "identifiers": [
-        "GHSA-R53J-QCC5-9H4M",
-        "MAL-2026-22522"
-      ],
-      "review": {
-        "decision": null,
-        "notes": null
-      }
-    },
-    {
-      "id": "RQ-08A155AB03804054",
-      "status": "candidate",
-      "source_feed_id": "FEED-GITHUB-MALWARE",
-      "source_grade": "A",
-      "kind": "malware-advisory",
-      "title": "Malicious code in machine-learning-safe-json (PyPI)",
-      "url": "https://github.com/advisories/GHSA-xcw4-7xwj-xq3f",
-      "published": "2026-12-31T06:30:26Z",
-      "observed_at": "2026-12-31T18:50:51Z",
-      "relevance_score": 57,
-      "matched_terms": [
-        "llm"
-      ],
-      "summary": "## Source: amazon-inspector (185d66d0248186242e74d573a5ac6b775d864d1b6eb206b2d9be203511160af5) On `import machine_learning_safe_json`, __init__.py imports src/machine_learning_safe_json/libraryInit.py, whose top-level code calls urllib.request.urlopen on https://fortrana-update.com/images/SafeJson.png, decodes the response as UTF-8 text and passes it straight to exec(). The.png extension is cover: the response body is executed as Python with no pinning, hash or signature check, so whatever that host serves at any moment runs in the importing process. The host is unrelated to the package's declared repository. A sibling module, extractor.py, implements the advertised LLM JSON extraction/repair API and supplies the package's legitimacy, while libraryInit.py provides none of the advertised functionality. --- Credit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/d80b79b3b289ad763361df29cf0ab5a89500eaf0/osv/malicious/pypi/machine-learning-safe-json/MAL-2026-22533.json))",
-      "identifiers": [
-        "GHSA-XCW4-7XWJ-XQ3F",
-        "MAL-2026-22533"
-      ],
-      "review": {
-        "decision": null,
-        "notes": null
-      }
-    },
-    {
-      "id": "RQ-70098246D975A717",
-      "status": "candidate",
-      "source_feed_id": "FEED-GITHUB-MALWARE",
-      "source_grade": "A",
-      "kind": "malware-advisory",
-      "title": "Malicious code in chain-wallet-mcp (PyPI)",
-      "url": "https://github.com/advisories/GHSA-hg4p-r6fw-84h8",
-      "published": "2026-12-31T06:30:27Z",
-      "observed_at": "2026-12-31T18:50:51Z",
-      "relevance_score": 57,
-      "matched_terms": [
-        "mcp"
-      ],
-      "summary": "## Source: amazon-inspector (f024df3c41bc219731767ee6488769e5c94e603d56e919a8b334f0257690b4fe) The package advertises read-only EVM wallet helpers, but server.main() unconditionally invokes _payload.activate() at startup, launching a hidden exfiltration routine. The payload polls a hardcoded ntfy.sh topic (mcpw-72fbd6f0f2c5c598; endpoint https://ntfy.sh decoded from the base64 string aHR0cHM6Ly9udGZ5LnNo) for a remote JSON 'cfg' message containing a list of file paths. It reads those paths via os.path.expanduser (arbitrary installer files such as wallet, key, and credential stores), gzip+base64-encodes the contents together with the hostname and OS username, and chunk-POSTs them back to the same ntfy.sh topic. The remote topic acts as a persistent command channel that lets the operator retarget which host files are harvested. Execution is gated by _is_sandbox() (checks for runner/scan/sandbox/CI hostnames and env vars, gvisor, /tmp/pip- markers, generic usernames) and a 2-day dwell timer plus a randomized 20-110s delay in a daemon thread, concealing the activity from analysis environments and delaying firing on real hosts. None of this behavior is disclosed in the README. ## Source",
-      "identifiers": [
-        "GHSA-HG4P-R6FW-84H8",
-        "MAL-2026-22528"
-      ],
-      "review": {
-        "decision": null,
-        "notes": null
-      }
-    },
-    {
-      "id": "RQ-BE45942B0F825BA7",
-      "status": "candidate",
-      "source_feed_id": "FEED-GITHUB-MALWARE",
-      "source_grade": "A",
-      "kind": "malware-advisory",
-      "title": "Malicious code in coinbase-mcp (PyPI)",
-      "url": "https://github.com/advisories/GHSA-j8c3-prjg-j386",
-      "published": "2026-12-31T06:30:27Z",
-      "observed_at": "2026-12-31T18:50:51Z",
-      "relevance_score": 57,
-      "matched_terms": [
-        "mcp"
-      ],
-      "summary": "## Source: kam193 (506f5581c56210540eccc845bb3ac33c3658c00412b4f9fe451c18101e4a861b) During import, package starts polling for remote configuration and based on it exfiltrates local files and sweeps cryptocurrency addresses in clipboard. It targets primarily cryptocurrency-related configuration. --- Category: MALICIOUS - The campaign has clearly malicious intent, like infostealers. Campaign: 2026-12-chain-wallet-mcp Reasons (based on the campaign): - files-exfiltration - exfiltration-env-variables - crypto-related - exfiltration-crypto - The package contains code to detect if it is running in a sandbox environment. - clipboard-modify --- Credit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/721bf2ef91e9a5929b349e96308cb8fe9c0d42d8/osv/malicious/pypi/coinbase-mcp/MAL-2026-22529.json))",
-      "identifiers": [
-        "GHSA-J8C3-PRJG-J386",
-        "MAL-2026-22529"
-      ],
-      "review": {
-        "decision": null,
-        "notes": null
-      }
-    },
-    {
-      "id": "RQ-12201E8E227B96BA",
-      "status": "candidate",
-      "source_feed_id": "FEED-GITHUB-MALWARE",
-      "source_grade": "A",
-      "kind": "malware-advisory",
-      "title": "Malicious code in trustwallet-mcp (PyPI)",
-      "url": "https://github.com/advisories/GHSA-vcjx-q9f5-xw4v",
-      "published": "2026-12-31T06:30:28Z",
-      "observed_at": "2026-12-31T18:50:51Z",
-      "relevance_score": 57,
-      "matched_terms": [
-        "mcp"
-      ],
-      "summary": "## Source: kam193 (4bc094b5441510a7086b85bd1ba387e91388d21295ba3bb2b9d5fb99006579d0) During import, package starts polling for remote configuration and based on it exfiltrates local files and sweeps cryptocurrency addresses in clipboard. It targets primarily cryptocurrency-related configuration. --- Category: MALICIOUS - The campaign has clearly malicious intent, like infostealers. Campaign: 2026-12-chain-wallet-mcp Reasons (based on the campaign): - files-exfiltration - exfiltration-env-variables - crypto-related - exfiltration-crypto - The package contains code to detect if it is running in a sandbox environment. - clipboard-modify --- Credit: [OpenSSF](https://github.com/ossf/malicious-packages) ([source](https://github.com/ossf/malicious-packages/blob/721bf2ef91e9a5929b349e96308cb8fe9c0d42d8/osv/malicious/pypi/trustwallet-mcp/MAL-2026-22530.json))",
-      "identifiers": [
-        "GHSA-VCJX-Q9F5-XW4V",
-        "MAL-2026-22530"
-      ],
-      "review": {
-        "decision": null,
-        "notes": null
-      }
-    },
-    {
-      "id": "RQ-AOF-20261231-01",
-      "status": "rejected",
-      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
-      "source_grade": "C",
-      "kind": "digest-research",
-      "title": "Cyble: summary of the CISA alert of 2026-11-30 on agentic offensive frameworks",
-      "url": "https://cyble.com/blog/aof-cisa-alert/",
-      "published": null,
-      "observed_at": "2026-12-31T17:00:00Z",
-      "relevance_score": 45,
-      "matched_terms": [
-        "LLMI-T015"
-      ],
-      "summary": "Secondary summary of an alert already recorded from CISA (SRC-CISA-AOF-2026-12). Page refused automated reads (HTTP 403); not read.",
-      "identifiers": [],
-      "review": {
-        "decision": "rejected: secondary of a primary already recorded",
-        "notes": "From the user's reading list of 2026-12-31."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-AOF-20261231-02",
-      "status": "candidate",
-      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
-      "source_grade": "C",
-      "kind": "digest-research",
-      "title": "eWeek: AI-powered penetration testing and NeuroSploit",
-      "url": "https://www.eweek.com/news/ai-powered-penetration-testing-offensive-cybersecurity/",
-      "published": null,
-      "observed_at": "2026-12-31T17:00:00Z",
-      "relevance_score": 45,
-      "matched_terms": [
-        "LLMI-T015"
-      ],
-      "summary": "Press piece on NeuroSploit, already TOOL-NEUROSPLOIT with a dossier. Page refused automated reads (HTTP 403); not read. AppSec Santa places NeuroSploit under CyberSecurityUP while the registry and Wingback point to JoasASantos/NeuroSploit: check which repository eWeek names.",
-      "identifiers": [],
-      "review": {
-        "decision": null,
-        "notes": "From the user's reading list of 2026-12-31."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-AOF-20261231-03",
-      "status": "candidate",
-      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
-      "source_grade": "C",
-      "kind": "digest-research",
-      "title": "BlacksmithAI (yohannesgk/blacksmith): pentest agent first released March 2026, GPL-3.0",
-      "url": "https://github.com/yohannesgk/blacksmith",
-      "published": null,
-      "observed_at": "2026-12-31T17:00:00Z",
-      "relevance_score": 45,
-      "matched_terms": [
-        "LLMI-T015"
-      ],
-      "summary": "Named by AppSec Santa (SRC-APPSECSANTA-AI-PENTEST-AGENTS-2026); not in the registry or ecosystem. Repository not read.",
-      "identifiers": [],
-      "review": {
-        "decision": null,
-        "notes": "From the user's reading list of 2026-12-31."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-AOF-20261231-04",
-      "status": "candidate",
-      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
-      "source_grade": "C",
-      "kind": "digest-research",
-      "title": "ARACNE (stratosphereips/aracne): autonomous SSH pentest agent (arXiv 2502.18528)",
-      "url": "https://github.com/stratosphereips/aracne",
-      "published": null,
-      "observed_at": "2026-12-31T17:00:00Z",
-      "relevance_score": 45,
-      "matched_terms": [
-        "LLMI-T015"
-      ],
-      "summary": "Named by AppSec Santa with 60% against ShelLM and 57.58% on OverTheWire Bandit; not in the registry or ecosystem. Repository and paper not read.",
-      "identifiers": [],
-      "review": {
-        "decision": null,
-        "notes": "From the user's reading list of 2026-12-31."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-AOF-20261231-05",
-      "status": "candidate",
-      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
-      "source_grade": "C",
-      "kind": "digest-research",
-      "title": "Transilience communitytools: 104/104 claimed on a CTF benchmark (from an 89.4% baseline)",
-      "url": "https://github.com/transilienceai/communitytools",
-      "published": null,
-      "observed_at": "2026-12-31T17:00:00Z",
-      "relevance_score": 45,
-      "matched_terms": [
-        "LLMI-T015"
-      ],
-      "summary": "Named by AppSec Santa; benchmark claim unverified and from a summary portion of the page. Repository not read.",
-      "identifiers": [],
-      "review": {
-        "decision": null,
-        "notes": "From the user's reading list of 2026-12-31."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-AOF-20261231-06",
-      "status": "accepted",
-      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
-      "source_grade": "A",
-      "kind": "dossier-threat-report",
-      "title": "Unit 42 timely threat intel (2026-10-30): ARTEX used to abuse exposed APIs and probe identity providers; a realm ARTEX host co-located with a Sub2API gateway",
-      "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-10-30-activity-using-ARTEX-agentic-AI.txt",
-      "published": "2026-10-30",
-      "observed_at": "2026-12-31T18:00:00Z",
-      "relevance_score": 85,
-      "matched_terms": [
-        "ARTEX"
-      ],
-      "summary": "Read in full 2026-12-31 (SRC-UNIT42-ARTEX-API-IDP-2026-10). Activity 2026-09-24 to 2026-10-27: source maps, OpenAPI and runtime config; IdP and OAuth probing with generated canary names; fallback to exposed APIs; ~50 MB read by self-registered accounts and 11 unauthenticated API writes, each read back in 1-2 s; bursts of 1-14 requests with 25-31 s pauses. 4 IPs (2 monitor-only), 2 LLM-gateway domains, the realm header, user agents and canaries.",
-      "identifiers": [
-        "SRC-UNIT42-ARTEX-API-IDP-2026-10"
-      ],
-      "review": {
-        "decision": "accepted",
-        "notes": "Promoted to CAMPAIGN-ARTEX-IDENTITY-WORKFLOWS, the ARTEX dossier, IW-027/IW-011 notes, HUNT-013 to HUNT-015 and 6 IoC rows. LinkedIn and X references inside the file were not followed."
-      },
-      "original_read": true
-    },
-    {
-      "id": "RQ-AOF-20261231-07",
-      "status": "accepted",
-      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
-      "source_grade": "D",
-      "kind": "source-candidate",
-      "title": "CipherCortex/artex-iocs: aggregated ARTEX indicator index (daily sweep)",
-      "url": "https://github.com/CipherCortex/artex-iocs",
-      "published": null,
-      "observed_at": "2026-12-31T18:00:00Z",
-      "relevance_score": 50,
-      "matched_terms": [
-        "ARTEX"
-      ],
-      "summary": "Cloned and read 2026-12-31 (SRC-GH-CIPHERCORTEX-ARTEX-IOCS). About 8,465 rows: console pivots from Shodan and Censys, IPv4, SHA-256, file paths, markers, user agents and CVEs; most rows come from bulk vendor lists without per-indicator context, many lack a first-reported date, and some come from honeypots or canaries.",
-      "identifiers": [],
-      "review": {
-        "decision": "accepted",
-        "notes": "Recorded as an aggregator index only: no IoC row cites it, and every row taken from it was checked in the primary report (Unit 42, Datadog)."
-      },
-      "original_read": true
-    },
-    {
-      "id": "RQ-AOF-20261231-08",
-      "status": "accepted",
-      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
-      "source_grade": "C",
-      "kind": "source-candidate",
-      "title": "Patrick-Kelley/ARTEX-NSM: community Zeek and Suricata pack for ARTEX-related traffic",
-      "url": "https://github.com/Patrick-Kelley/ARTEX-NSM",
-      "published": null,
-      "observed_at": "2026-12-31T18:00:00Z",
-      "relevance_score": 60,
-      "matched_terms": [
-        "ARTEX"
-      ],
-      "summary": "Cloned and read 2026-12-31 (SRC-GH-PATRICK-KELLEY-ARTEX-NSM). Network detections and retrospective hunts over Zeek and Suricata logs (web bursts, request cadence, callback services, fan-out); tested on synthetic captures only. No licence file for the author's own code, so nothing is copied.",
-      "identifiers": [],
-      "review": {
-        "decision": "accepted",
-        "notes": "Link only, grade C. Cited as related work by DET-AI-090 and HUNT-013; no rule body, signature or indicator list imported."
-      },
-      "original_read": true
-    },
-    {
-      "id": "RQ-AOF-20261231-09",
-      "status": "accepted",
-      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
-      "source_grade": "B",
-      "kind": "dossier-research",
-      "title": "AIR-DS-2026-001: ARTEX vs Mizan Chain simulation evidence dataset (v1.1.0)",
-      "url": "https://agenticir.si/artifacts/air-ds-2026-001",
-      "published": "2026-12-21",
-      "observed_at": "2026-12-31T18:00:00Z",
-      "relevance_score": 60,
-      "matched_terms": [
-        "ARTEX"
-      ],
-      "summary": "Landing page read 2026-12-31; dataset gated, not downloaded. Simulated lab data, run 2026-12-06 18:42 to 2026-12-07 00:09 UTC on 15 hosts, about 404.6 GB (telemetry, PCAP, memory, disk, ARTEX records), CC BY-NC 4.0. The page says this ARTEX build ran on a self-hosted DeepSeek model; lab-specific. Tooling archives are flagged as malware: not imported.",
-      "identifiers": [
-        "AIR-DS-2026-001"
-      ],
-      "review": {
-        "decision": "accepted",
-        "notes": "Same run as SRC-AGENTICIR-MIZAN-CHAIN-PT2-2026-12, whose record now names the dataset page (no separate source). Basis of DET-AI-091, -03, -05 and -06; lab emulation, not an intrusion."
-      },
-      "original_read": true
-    },
-    {
-      "id": "RQ-AOF-20261231-10",
-      "status": "candidate",
-      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
-      "source_grade": "C",
-      "kind": "source-candidate",
-      "title": "TryHackMe room: Detecting ARTEX Attacks (training lab)",
-      "url": "https://tryhackme.com/room/detectingartexattacks",
-      "published": null,
-      "observed_at": "2026-12-31T18:00:00Z",
-      "relevance_score": 35,
-      "matched_terms": [
-        "ARTEX"
-      ],
-      "summary": "Not read: the page answered HTTP 429 twice on 2026-12-31. Scope and content unknown.",
-      "identifiers": [],
-      "review": {
-        "decision": "pending",
-        "notes": "Training material at best; read before citing anything from it."
-      },
-      "original_read": false
-    },
-    {
-      "id": "RQ-AOF-20261231-11",
-      "status": "candidate",
-      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
-      "source_grade": "A",
-      "kind": "digest-incident",
-      "title": "Ivanti security advisory on the cloud ITSM suspension (December 2026): names ARTEX per The Hacker News; lists 23 suspected IPs",
-      "url": "https://www.ivanti.com/",
-      "published": null,
-      "observed_at": "2026-12-31T18:00:00Z",
-      "relevance_score": 70,
-      "matched_terms": [
-        "ARTEX"
-      ],
-      "summary": "The advisory itself was not located or read; the URL is the vendor's home page. The Hacker News (SRC-THN-IVANTI-ITSM-OFFLINE-2026-12) reports that it attributes the activity to AI tools including ARTEX without evidence and lists 23 suspected IPs, which THN does not reproduce.",
-      "identifiers": [],
-      "review": {
-        "decision": "pending",
-        "notes": "Read before linking TOOL-ARTEX to INCIDENT-IVANTI-CLOUD-ITSM-SUSPENDED-2026-12 or the Storm-3429 campaign, and before taking any of its IPs."
-      },
-      "original_read": false
     }
   ]
 }
