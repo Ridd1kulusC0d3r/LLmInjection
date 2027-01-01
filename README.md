@@ -64,7 +64,7 @@ Each row is a record in [`data/threat-landscape-2026.json`](data/threat-landscap
 
 <!-- gen:landscape-evidence:start -->
 
-Of the **28 techniques** tracked, **23** have activity observed in the wild, **2** are tied to a disclosed vulnerability, **3** are demonstrated in research and **0** have no linked evidence yet (a gap in this repository, not a claim that they are theoretical). On the defensive side, **40 of 94** detections exist as rule files; the rest are specifications.
+Of the **28 techniques** tracked, **23** have activity observed in the wild, **2** are tied to a disclosed vulnerability, **3** are demonstrated in research and **0** have no linked evidence yet (a gap in this repository, not a claim that they are theoretical). On the defensive side, **34 of 88** detections exist as rule files; the rest are specifications.
 
 <!-- gen:landscape-evidence:end -->
 
@@ -124,11 +124,11 @@ New [source registry and ingestion guidance](docs/AI-INTELLIGENCE-SOURCES.md), [
 
 | Actors | Campaigns | Incidents | Vulnerabilities | Techniques | Sources |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **100** | **193** | **252** | **322** | **28** | **1277** |
+| **100** | **193** | **251** | **322** | **28** | **1273** |
 
 | Test cases | Detections | Controls | Frameworks | Model families | Relationships | Ecosystem repos |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **40** | **94** | **32** | **33** | **12** | **1325** | **185** |
+| **40** | **88** | **32** | **33** | **12** | **1315** | **185** |
 
 <!-- gen:stats:end -->
 
@@ -662,7 +662,7 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **GREYVIBE AI-assisted operations against Ukraine** | 2025-08 | 2026-05-28 |  | moderate | WithSecure reports GREYVIBE campaigns (PhantomMail, PhantomClick, PrincessClub, DroneLink, Nebo) against Ukrainian targets using GenAI-made… |
 | **BraZetsu access-broker framework and Infected Marketplace** | 2026-02 | 2026-08-31 | BR, LATAM, ES | high | Group-IB tracks the Python-based BraZetsu framework from February 2026 as it grew into an access-broker toolkit that steals browser data… |
 | **ARTEX-driven search and abuse of secrets exposed on GitHub** | 2026-10 | 2026-11-05 |  | moderate | Microsoft observed threat actors using the agentic ARTEX framework to search public GitHub repositories for credentials, application… |
-| **ARTEX abuse of password-reset pages and exposed APIs to reach cloud access** | 2026-09-24 | 2026-10-30 |  | moderate | Unit 42 Incident Response and Managed Threat Hunting observed ARTEX turning public password-reset pages and exposed APIs into cloud access… |
+| **ARTEX abuse of password-reset pages and exposed APIs to reach cloud access** | 2026-10 | 2026-11-11 |  | moderate | Unit 42 Incident Response and Managed Threat Hunting observed ARTEX turning public password-reset pages and exposed APIs into cloud access… |
 | **ARTEX activity in AWS accounts with compromised IAM keys** | 2026-11 |  |  | moderate | Datadog Security Labs attributes activity in real AWS accounts to ARTEX: with compromised long-term IAM access keys it searched CloudWatch… |
 | **Storm-3358 ARTEX-driven intrusions against financial organisations** | 2026-10 | 2026-11-06 |  | moderate | Microsoft observed Storm-3358 using ARTEX agents with conventional automated tools to scan internet-facing systems, exploit anonymous file… |
 | **ARTEX-using actor targeting IT and software vendors (overlaps Storm-0940)** | 2026-10 | 2026-10-22 |  | moderate | Wiz observed throughout October 2026 an actor using ARTEX tooling against multiple IT and software vendors, probing Okta, Entra ID and… |
@@ -736,7 +736,7 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **LeaderboardCoup: thousands of fake agent skills pushed to the top of the skills.sh rankings deliver a Windows infostealer** | 2026-12 | 2026-12-21 |  | moderate | JFrog Security Research reports an ongoing campaign that published 3,778 fake skills from 33 free static-hosting sites and 6,247 skills in… |
 | **Hermes and ARTEX agents run reconnaissance against 130+ US and European aerospace and defense suppliers** | 2026-07 | 2026-12-21 | US, EUROPE | moderate | Hunt.io reconstructs the work from four exposed operator workspaces (open directories on ports 18080, 9999, 8080 and 18788, seen… |
 | **Hugging Face repositories built as a test suite against a model-ingestion service (indicators point to fal.ai)** | 2026-12-20 | 2026-12-23 | GLOBAL | moderate | JFrog links two Hugging Face accounts, reyaelora7976 (registered 2026-12-20, 40 model repositories that day plus the Space… |
-| **Storm-3429: stolen Ivanti integration credentials used against Entra ID, Microsoft Graph and mailboxes** | 2026-12-18 | 2026-12-21 | GLOBAL | moderate | Microsoft saw the first successful sign-in with stolen Ivanti customer integration credentials on 18 December 2026 at 08:13 UTC, then a… |
+| **Storm-3429: stolen Ivanti integration credentials used against Entra ID, Microsoft Graph and mailboxes** | 2026-12-18 | 2026-12-22 | GLOBAL | moderate | Microsoft saw the first successful sign-in with stolen Ivanti customer integration credentials on 18 December 2026 at 08:13 UTC, then a… |
 | **ARTEX operators attack or probe 51 US government organisations (five exposed servers)** | 2026 | 2026-12-23 | US | moderate | From five exposed ARTEX operator servers, SOCRadar counts 51 US government organisations attacked or probed: one compromised, two with… |
 | **Chinese-speaking operator runs Cairn against more than 50 organisations, mainly in Taiwan and Southeast Asia** | 2026-09 | 2026-12-09 | TW, SOUTHEAST-ASIA | moderate | Zscaler describes an unidentified Chinese-speaking operator who pointed Cairn, with a Claude Code harness and a model labelled… |
 | **One ARTEX operator, 166 prompts: Japanese and Nigerian government hosts and Chinese universities** | 2026-09-23 | 2026-12-02 | JP, NG, CN | moderate | An exposed server showed 166 human prompts driving 93,225 tool actions between 23 September and 27 November 2026, plus 152 scheduled Claude… |
@@ -1022,7 +1022,6 @@ Real-world reporting is intentionally placed on the front page because AI securi
 | **Singapore's police and cyber agency tie a recent run of data breaches to agentic frameworks, particularly ARTEX** | intrusion | observed | moderate |
 | **France's C4 reports several incidents tied to AI-based attack tools and NemesIIS attempts about 13.5 hours after the patch** | intrusion | observed | moderate |
 | **Switzerland's NCSC receives a record 149 mandatory reports in December and says most current attacks use AI agents** | intrusion | observed | moderate |
-| **Ivanti suspends cloud ITSM after stolen customer integration credentials are used against Microsoft 365 tenants** | intrusion | observed | moderate |
 
 <!-- gen:incidents:end -->
 
@@ -1791,12 +1790,6 @@ telemetry + detection
 | `DET-AI-088` | **Local MCP Server Process Accepts an Inbound Connection From a Non-Loopback Address** | mcp | high | tested |
 | `DET-AI-087` | **Python Model-Loading Process Connects to a Public Request Collector or Wildcard-DNS Metadata Alias** | network | high | tested |
 | `DET-AI-089` | **MCP Tool Call Repoints a Backend Endpoint to a Host Outside the Approved List** | mcp | high | tested |
-| `DET-AI-090` | **Machine-Speed Path Sweep With Client Errors From One Source** | web-network | medium | tested |
-| `DET-AI-091` | **Cloud Workload Identity Token or Role Credential Requested From a Command Line** | endpoint | high | tested |
-| `DET-AI-092` | **Script Sends a User Password to the Entra ID Token Endpoint (ROPC Grant)** | cloud-identity | medium | tested |
-| `DET-AI-093` | **CloudWatch Logs Searched for Secrets, Credentials or Payment Terms** | cloud-identity | high | tested |
-| `DET-AI-094` | **One Caller Runs Azure VM Run Command on Several Virtual Machines Within an Hour** | cloud-identity | high | tested |
-| `DET-AI-095` | **Explicit-Credential Share Mapping, Remote Copy or WinRM Trust Change Under a Web Server or Cloud Agent** | endpoint | high | tested |
 
 <!-- gen:detections:end -->
 
@@ -1899,31 +1892,31 @@ Legacy single-letter grade (kept for compatibility):
 
 | Grade | Class | Sources |
 |---|---|---|
-| **A** | Primary or authoritative | 857 |
+| **A** | Primary or authoritative | 855 |
 | **B** | Strong secondary | 346 |
-| **C** | Reputable press | 55 |
-| **D** | Community | 18 |
+| **C** | Reputable press | 54 |
+| **D** | Community | 17 |
 | **E** | Unsupported | 1 |
 
 Admiralty ratings derived by rule ([docs/TRADECRAFT.md](docs/TRADECRAFT.md)):
 
 | Reliability | Class | Sources |
 |---|---|---|
-| **A** | System of record or first-party disclosure | 430 |
-| **B** | Established primary research or government | 589 |
-| **C** | Secondary or commercial-interest | 129 |
-| **D** | Self-published, community or aggregator | 123 |
+| **A** | System of record or first-party disclosure | 429 |
+| **B** | Established primary research or government | 588 |
+| **C** | Secondary or commercial-interest | 128 |
+| **D** | Self-published, community or aggregator | 120 |
 | **E** | Unreliable | 1 |
-| **F** | Cannot be judged | 5 |
+| **F** | Cannot be judged | 7 |
 
 | Credibility | Meaning | Sources |
 |---|---|---|
-| **1** | Confirmed by another publisher wherever cited | 186 |
-| **2** | Probably true (first-hand) | 872 |
-| **3** | Possibly true (relayed) | 183 |
+| **1** | Confirmed by another publisher wherever cited | 184 |
+| **2** | Probably true (first-hand) | 871 |
+| **3** | Possibly true (relayed) | 181 |
 | **4** | Doubtful | 1 |
 | **5** | Improbable | 0 |
-| **6** | Cannot be judged | 35 |
+| **6** | Cannot be judged | 36 |
 
 <!-- gen:source-grades:end -->
 
