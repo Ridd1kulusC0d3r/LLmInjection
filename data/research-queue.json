@@ -30416,6 +30416,96 @@
         "notes": "Read before linking TOOL-ARTEX to INCIDENT-IVANTI-CLOUD-ITSM-SUSPENDED-2026-12 or the Storm-3429 campaign, and before taking any of its IPs."
       },
       "original_read": false
+    },
+    {
+      "id": "RQ-RAD-17FBB222D7F3",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "B",
+      "kind": "radar-agentic-offensive",
+      "title": "ARTEX Used Our Honeypot as an AI Model for a Month",
+      "url": "https://beelzebub.ai/blog/what-an-ai-hacking-agent-told-our-honeypot",
+      "published": "2027-01-01",
+      "observed_at": "2027-01-01T18:26:42Z",
+      "relevance_score": 67,
+      "matched_terms": [
+        "ARTEX",
+        "hacking agent"
+      ],
+      "summary": "ARTEX, an autonomous hacking agent framework that relies on external LLMs, used Beelzebub's fake Ollama honeypot as its model backend for a month. Prompts from dozens of jobs exposed its rules: slow requests, IP rotation, evading detection, and never stopping. The operator's aims could not be verified, but the prompts help defenders build decoys. AI-Enabled (Attackers using AI) | Source: Beelzebub | Malware: ARTEX, ARTEX-ymh",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-2D1329774B9ACE via RADAR-AI-THREAT-WATCH. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-0C678719855F",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "B",
+      "kind": "radar-agentic-offensive",
+      "title": "The Supply Chain Gap in Agentic Pentesting",
+      "url": "https://safedep.io/blog/agentic-pentesting-supply-chain-gap",
+      "published": "2027-01-01",
+      "observed_at": "2027-01-01T18:26:42Z",
+      "relevance_score": 67,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "Agentic pentesting finds flaws in your applications. It does not tell you that a package you are about to install is malicious. Attackers now use AI agents such as ARTEX against financial firms and software suppliers. You need a supply chain control as well as a pentest.",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-ADF01AC717D0E2 via RADAR-SAFEDEP. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-7EB745ACD846",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "C",
+      "kind": "radar-agentic-offensive",
+      "title": "AI-Powered Autonomous Pentesting in 2027: Why Proof of Exploit Beats Vulnerability Count",
+      "url": "https://thehackernews.com/2027/01/ai-powered-autonomous-pentesting-in.html",
+      "published": "2027-01-01",
+      "observed_at": "2027-01-01T18:26:42Z",
+      "relevance_score": 48,
+      "matched_terms": [
+        "autonomous penetration",
+        "autonomous pentest"
+      ],
+      "summary": "Over the past few years, as frontier AI labs have fundamentally changed how vulnerabilities are discovered and how defenders do their daily work, autonomous penetration testing has become a critical part of enterprise security strategies. After all, annual and quarterly penetration tests can no longer keep up with the pace of new application updates and releases, infrastructure changes, and",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-F70D61ED017DB5 via RADAR-THN. Read the original before promoting."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-RAD-B4599CA67621",
+      "status": "candidate",
+      "source_feed_id": "FEED-SOURCE-RADAR",
+      "source_grade": "B",
+      "kind": "radar-agentic-offensive",
+      "title": "Hyflock Ransomware: Behind the Mask",
+      "url": "https://ransom-isac.org/blog/hyflock-behind-the-mask/",
+      "published": "2026-12-31",
+      "observed_at": "2027-01-01T18:26:42Z",
+      "relevance_score": 50,
+      "matched_terms": [
+        "CyberStrikeAI"
+      ],
+      "summary": "An open directory on a Hyflock ransomware operator's server showed the CyberStrikeAI attack platform running a live intrusion: about 1,000 AI-generated attack scripts, data theft, deletion of about 420 TB of storage and ransom notes sent to a printer. Language evidence suggests a Chinese-speaking team behind the Russian-language RaaS brand. AI-Enabled (Attackers using AI) | Source: Ransom-ISAC | Actors: Hyflock, hyflock123 | Malware: Hyflock, CyberStrikeAI | Attribution: China, per Ransom-ISAC…",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Radar hit RDR-D72EF0DEFF20D9 via RADAR-AI-THREAT-WATCH. Read the original before promoting."
+      },
+      "original_read": false
     }
   ]
 }

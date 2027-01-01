@@ -14,7 +14,7 @@ Fonte: <https://cyberscoop.com/ivanti-itsm-cloud-offline-artex-ai-attack-storm-3
 | Status de evidência | reported |
 | Confiança automática | moderate |
 | Técnicas (automático) | LLMI-T015 |
-| Ainda no radar | sim |
+| Ainda no radar | não |
 
 ## Grafo
 
