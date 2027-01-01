@@ -1,0 +1,74 @@
+title: Azure VM Run Command Started (Building Block)
+id: c392e12d-ba49-4dde-90cd-333ca64da313
+name: llmi_det_ai_094_run_command
+status: experimental
+description: |
+    Building block for the correlation rule that follows: the Azure control plane accepted a request to run a script
+    inside a virtual machine through Run Command (the action form or the managed runCommands resource). Each run
+    executes as SYSTEM or root in the guest. On its own this is routine administration and is not meant to alert.
+references:
+    - https://learn.microsoft.com/en-us/azure/virtual-machines/run-command-overview
+    - https://github.com/Ridd1kulusC0d3r/LLmInjection
+author: LLMInjection
+date: 2026-12-31
+tags:
+    - llminjection.det-ai-094
+logsource:
+    product: azure
+    service: activitylogs
+    definition: 'Azure Activity log, Administrative category, with operationName, caller, callerIpAddress and resourceId.'
+detection:
+    selection_run_command:
+        operationName|contains:
+            - 'MICROSOFT.COMPUTE/VIRTUALMACHINES/RUNCOMMAND/ACTION'
+            - 'MICROSOFT.COMPUTE/VIRTUALMACHINES/RUNCOMMANDS/WRITE'
+            - 'MICROSOFT.HYBRIDCOMPUTE/MACHINES/RUNCOMMANDS/WRITE'
+    filter_failed:
+        status:
+            - 'Failed'
+            - 'Failure'
+    condition: selection_run_command and not filter_failed
+falsepositives:
+    - 'Every scripted patch, inventory or configuration run; the rule is only a building block for the correlation.'
+level: informational
+---
+title: One Caller Runs Azure VM Run Command on Several Virtual Machines Within an Hour
+id: 37b5ced6-d472-4a8f-ac3a-f71723fb1abc
+status: experimental
+description: |
+    Detects one identity (user, service principal or managed identity) starting Run Command on three or more distinct
+    virtual machines within one hour. Run Command turns a control-plane role such as Virtual Machine Contributor into code
+    execution on every VM in scope, without network reachability to the guests, which makes it a lateral-movement channel
+    for an agent that has read a deployment service principal's secret. In the AIR-DS-2026-001 lab dataset (agenticir.si,
+    a controlled run against a fictitious company) ARTEX used it as its main channel across eleven VMs, the domain
+    controller included; that run is a lab observation, not a prevalence figure. The three-VM, one-hour threshold is an
+    analyst assumption to tune. The Sentinel query in the repository adds the new-caller-address branch that Sigma cannot
+    express. Not tested against production telemetry.
+references:
+    - https://agenticir.si/artifacts/air-ds-2026-001
+    - https://learn.microsoft.com/en-us/azure/virtual-machines/run-command-overview
+    - https://github.com/Ridd1kulusC0d3r/LLmInjection
+author: LLMInjection
+date: 2026-12-31
+tags:
+    - attack.execution
+    - attack.t1651
+    - attack.lateral-movement
+    - attack.t1078.004
+    - llminjection.det-ai-094
+    - llminjection.llmi-t015
+correlation:
+    type: value_count
+    rules:
+        - llmi_det_ai_094_run_command
+    group-by:
+        - caller
+    timespan: 1h
+    condition:
+        gte: 3
+        field: resourceId
+falsepositives:
+    - 'Patch, configuration-management and inventory pipelines (Azure Automation, Automanage, DevOps agents, Ansible); allowlist them by object ID and source address, not by display name.'
+    - 'Defender for Cloud or other remediation that pushes scripts to many VMs.'
+    - 'Break-glass administrators during incident response; confirm with the change record.'
+level: high

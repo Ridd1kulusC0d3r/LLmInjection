@@ -4293,6 +4293,312 @@
       "local": false
      }
     ]
+   },
+   {
+    "uuid": "10021b68-8439-5e02-b690-8f433dce9632",
+    "type": "ip-dst",
+    "category": "Network activity",
+    "value": "31.40.205.155",
+    "to_ids": true,
+    "comment": "Unit 42: primary source of self-registration, API data access, source-map harvesting and IdP probing; serves WWW-Authenticate Basic realm ARTEX and a Sub2API AI gateway on TCP 8080 | SRC-UNIT42-ARTEX-API-IDP-2026-10",
+    "disable_correlation": false,
+    "timestamp": "1798675200",
+    "first_seen": "2026-09-24T00:00:00.000Z",
+    "last_seen": "2026-10-30T00:00:00.000Z",
+    "Tag": [
+     {
+      "name": "llminjection:lifecycle=\"active\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "f0c357cf-9e8f-5968-b8d4-00e78adc60b1",
+    "type": "ip-dst",
+    "category": "Network activity",
+    "value": "173.254.220.78",
+    "to_ids": true,
+    "comment": "Unit 42: same Sub2API gateway; consumer-site recon, config harvesting, account-recovery probing, hundreds of denied IAP requests (separate intrusion) | SRC-UNIT42-ARTEX-API-IDP-2026-10",
+    "disable_correlation": false,
+    "timestamp": "1798675200",
+    "first_seen": "2026-09-24T00:00:00.000Z",
+    "last_seen": "2026-10-30T00:00:00.000Z",
+    "Tag": [
+     {
+      "name": "llminjection:lifecycle=\"active\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "f8f784a0-25c3-5d0d-9db9-9acddc063dae",
+    "type": "ip-dst",
+    "category": "Network activity",
+    "value": "103.100.158.103",
+    "to_ids": true,
+    "comment": "Unit 42 MONITOR ONLY: shared user agents and OAuth client IDs with 31.40.205[.]155; scanning and OAuth probing; has hosted a lanmao666[.]com subdomain | SRC-UNIT42-ARTEX-API-IDP-2026-10",
+    "disable_correlation": false,
+    "timestamp": "1798675200",
+    "first_seen": "2026-09-24T00:00:00.000Z",
+    "last_seen": "2026-10-30T00:00:00.000Z",
+    "Tag": [
+     {
+      "name": "llminjection:lifecycle=\"active\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "541d66f8-5833-531e-a110-0f367830d7cb",
+    "type": "ip-dst",
+    "category": "Network activity",
+    "value": "152.233.51.12",
+    "to_ids": true,
+    "comment": "Unit 42 MONITOR ONLY: source of probing and of the unauthenticated API writes | SRC-UNIT42-ARTEX-API-IDP-2026-10",
+    "disable_correlation": false,
+    "timestamp": "1798675200",
+    "first_seen": "2026-09-24T00:00:00.000Z",
+    "last_seen": "2026-10-30T00:00:00.000Z",
+    "Tag": [
+     {
+      "name": "llminjection:lifecycle=\"active\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "cf67aef9-b94b-50a2-abad-eab9fd9244dd",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "lanmao666.com",
+    "to_ids": true,
+    "comment": "SHARED INFRASTRUCTURE, pivot only: Unit 42: multi-tenant AI/LLM gateway surface (tenant-by-region, model-by-name subdomains, Flowise, Superset); pivot only; operator relationship undetermined | SRC-UNIT42-ARTEX-API-IDP-2026-10",
+    "disable_correlation": false,
+    "timestamp": "1798675200",
+    "first_seen": "2026-09-24T00:00:00.000Z",
+    "last_seen": "2026-10-30T00:00:00.000Z",
+    "Tag": [
+     {
+      "name": "llminjection:lifecycle=\"active\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "1e03a74a-408d-5d6d-89ac-0a3769c262b1",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "lanmao666.xyz",
+    "to_ids": true,
+    "comment": "SHARED INFRASTRUCTURE, pivot only: Unit 42: same multi-tenant AI/LLM gateway surface as lanmao666[.]com; pivot only | SRC-UNIT42-ARTEX-API-IDP-2026-10",
+    "disable_correlation": false,
+    "timestamp": "1798675200",
+    "first_seen": "2026-09-24T00:00:00.000Z",
+    "last_seen": "2026-10-30T00:00:00.000Z",
+    "Tag": [
+     {
+      "name": "llminjection:lifecycle=\"active\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "8338d247-88e5-58d7-b2ea-655a9c5db8b1",
+    "type": "ip-dst",
+    "category": "Network activity",
+    "value": "169.128.55.214",
+    "to_ids": true,
+    "comment": "Datadog: source of ARTEX activity in real-world AWS accounts, hosting (Caelus Technology LLC); per-IP role not given | SRC-DATADOG-ARTEX-AWS",
+    "disable_correlation": false,
+    "timestamp": "1798675200",
+    "first_seen": "2026-10-01T00:00:00.000Z",
+    "last_seen": "2026-11-09T00:00:00.000Z",
+    "Tag": [
+     {
+      "name": "llminjection:lifecycle=\"active\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "4c77169c-7375-5dc5-8fa3-59b72f9e4b61",
+    "type": "ip-dst",
+    "category": "Network activity",
+    "value": "154.36.136.197",
+    "to_ids": true,
+    "comment": "Datadog: source of ARTEX activity in real-world AWS accounts, hosting (NetLab Global); per-IP role not given | SRC-DATADOG-ARTEX-AWS",
+    "disable_correlation": false,
+    "timestamp": "1798675200",
+    "first_seen": "2026-10-01T00:00:00.000Z",
+    "last_seen": "2026-11-09T00:00:00.000Z",
+    "Tag": [
+     {
+      "name": "llminjection:lifecycle=\"active\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "090da40f-b629-5def-b665-8c5756a60a0b",
+    "type": "ip-dst",
+    "category": "Network activity",
+    "value": "154.36.136.23",
+    "to_ids": true,
+    "comment": "Datadog: source of ARTEX activity in real-world AWS accounts, hosting (NetLab Global); per-IP role not given | SRC-DATADOG-ARTEX-AWS",
+    "disable_correlation": false,
+    "timestamp": "1798675200",
+    "first_seen": "2026-10-01T00:00:00.000Z",
+    "last_seen": "2026-11-09T00:00:00.000Z",
+    "Tag": [
+     {
+      "name": "llminjection:lifecycle=\"active\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "7dbde951-587c-57a8-a88d-3297dce5ba4a",
+    "type": "ip-dst",
+    "category": "Network activity",
+    "value": "102.216.154.102",
+    "to_ids": true,
+    "comment": "SHARED ISP EGRESS: Datadog: source of ARTEX activity in real-world AWS accounts, ISP in Kenya (Vilcom Networks); per-IP role not given | SRC-DATADOG-ARTEX-AWS",
+    "disable_correlation": false,
+    "timestamp": "1798675200",
+    "first_seen": "2026-10-01T00:00:00.000Z",
+    "last_seen": "2026-11-09T00:00:00.000Z",
+    "Tag": [
+     {
+      "name": "llminjection:lifecycle=\"active\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "4ef74764-cdc1-5dfb-a22e-dd8adfe36e19",
+    "type": "ip-dst",
+    "category": "Network activity",
+    "value": "82.158.88.233",
+    "to_ids": true,
+    "comment": "Datadog: source of ARTEX activity in real-world AWS accounts, hosting (Zenixcloud); per-IP role not given | SRC-DATADOG-ARTEX-AWS",
+    "disable_correlation": false,
+    "timestamp": "1798675200",
+    "first_seen": "2026-10-01T00:00:00.000Z",
+    "last_seen": "2026-11-09T00:00:00.000Z",
+    "Tag": [
+     {
+      "name": "llminjection:lifecycle=\"active\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "ea328d4f-baa5-55ac-85fa-c88fd2e544c7",
+    "type": "ip-dst",
+    "category": "Network activity",
+    "value": "88.229.22.232",
+    "to_ids": true,
+    "comment": "SHARED ISP EGRESS: Datadog: source of ARTEX activity in real-world AWS accounts, ISP in Turkey (TTNet); per-IP role not given | SRC-DATADOG-ARTEX-AWS",
+    "disable_correlation": false,
+    "timestamp": "1798675200",
+    "first_seen": "2026-10-01T00:00:00.000Z",
+    "last_seen": "2026-11-09T00:00:00.000Z",
+    "Tag": [
+     {
+      "name": "llminjection:lifecycle=\"active\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "25e8c5ea-8462-50a1-95ed-d499ca1b89f4",
+    "type": "ip-dst",
+    "category": "Network activity",
+    "value": "103.54.154.32",
+    "to_ids": true,
+    "comment": "Datadog: source of ARTEX activity in real-world AWS accounts, hosting (Zeofast Network); per-IP role not given | SRC-DATADOG-ARTEX-AWS",
+    "disable_correlation": false,
+    "timestamp": "1798675200",
+    "first_seen": "2026-10-01T00:00:00.000Z",
+    "last_seen": "2026-11-09T00:00:00.000Z",
+    "Tag": [
+     {
+      "name": "llminjection:lifecycle=\"active\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "fb0e9b50-1fab-5d24-9144-6c604cdfd1c3",
+    "type": "ip-dst",
+    "category": "Network activity",
+    "value": "45.145.228.25",
+    "to_ids": true,
+    "comment": "Datadog: source of ARTEX activity in real-world AWS accounts, hosting (Yecaoyun/LUCIDACLOUD); per-IP role not given | SRC-DATADOG-ARTEX-AWS",
+    "disable_correlation": false,
+    "timestamp": "1798675200",
+    "first_seen": "2026-10-01T00:00:00.000Z",
+    "last_seen": "2026-11-09T00:00:00.000Z",
+    "Tag": [
+     {
+      "name": "llminjection:lifecycle=\"active\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "5725907c-f507-5814-a5e6-9ffd60a77714",
+    "type": "ip-dst",
+    "category": "Network activity",
+    "value": "103.54.154.40",
+    "to_ids": true,
+    "comment": "Datadog: long-term access key reused from this address on 2026-10-20; linked to zeofast[.]cn (Zeofast Network hosting) | SRC-DATADOG-ARTEX-AWS",
+    "disable_correlation": false,
+    "timestamp": "1798675200",
+    "first_seen": "2026-10-20T00:00:00.000Z",
+    "last_seen": "2026-10-20T00:00:00.000Z",
+    "Tag": [
+     {
+      "name": "llminjection:lifecycle=\"active\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "b7716501-1e81-5ca4-8d5a-525e279aa88d",
+    "type": "ip-dst",
+    "category": "Network activity",
+    "value": "154.64.252.77",
+    "to_ids": true,
+    "comment": "Datadog: Cognito SignUp spike 2026-10-26/27 followed by failed discovery sweep (NetLab Global hosting) | SRC-DATADOG-ARTEX-AWS",
+    "disable_correlation": false,
+    "timestamp": "1798675200",
+    "first_seen": "2026-10-26T00:00:00.000Z",
+    "last_seen": "2026-10-27T00:00:00.000Z",
+    "Tag": [
+     {
+      "name": "llminjection:lifecycle=\"active\"",
+      "local": false
+     }
+    ]
+   },
+   {
+    "uuid": "dc1f6aef-9203-57a8-86d0-10b3f24e92cf",
+    "type": "domain",
+    "category": "Network activity",
+    "value": "zeofast.cn",
+    "to_ids": true,
+    "comment": "SHARED/PROVIDER INFRASTRUCTURE, pivot only: Datadog: hosting provider domain associated with 103.54.154[.]40; provider, not operator | SRC-DATADOG-ARTEX-AWS",
+    "disable_correlation": false,
+    "timestamp": "1798675200",
+    "first_seen": "2026-10-01T00:00:00.000Z",
+    "last_seen": "2026-10-31T00:00:00.000Z",
+    "Tag": [
+     {
+      "name": "llminjection:lifecycle=\"active\"",
+      "local": false
+     }
+    ]
    }
   ]
  }

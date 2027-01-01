@@ -4,21 +4,22 @@
   "seed": 20261221,
   "maturity_note": "Synthetic replay built from each rule's own strings. It does not raise any detection to N3: the maturity scale reserves N3 for a replay of real telemetry recorded in the detection's validation field.",
   "background": {
-    "events": 3076,
+    "events": 3103,
     "replay_eval_benign": 3000,
-    "fixture_negatives": 76
+    "fixture_negatives": 103
   },
   "summary": {
-    "rules": 30,
-    "pass": 23,
+    "rules": 36,
+    "pass": 28,
     "fail": [
       "DET-AI-059",
-      "DET-AI-060",
       "DET-AI-062",
       "DET-AI-063",
       "DET-AI-067",
       "DET-AI-070",
-      "DET-AI-073"
+      "DET-AI-073",
+      "DET-AI-092",
+      "DET-AI-094"
     ],
     "logic_failures": []
   },
@@ -39,7 +40,7 @@
       "unrealisable_positive_sets": 0,
       "unreachable_selections": [],
       "building_block": false,
-      "background_events": 2514,
+      "background_events": 2524,
       "background_false_positives": 0,
       "background_fp_sources": {},
       "fires_on_positives_of": [],
@@ -144,7 +145,7 @@
       "unrealisable_positive_sets": 0,
       "unreachable_selections": [],
       "building_block": true,
-      "background_events": 2514,
+      "background_events": 2524,
       "background_false_positives": 0,
       "background_fp_sources": {},
       "fires_on_positives_of": [],
@@ -207,7 +208,7 @@
       "unrealisable_positive_sets": 0,
       "unreachable_selections": [],
       "building_block": false,
-      "background_events": 2514,
+      "background_events": 2524,
       "background_false_positives": 0,
       "background_fp_sources": {},
       "fires_on_positives_of": [],
@@ -255,7 +256,7 @@
       "unrealisable_positive_sets": 0,
       "unreachable_selections": [],
       "building_block": false,
-      "background_events": 9,
+      "background_events": 14,
       "background_false_positives": 0,
       "background_fp_sources": {},
       "fires_on_positives_of": [],
@@ -380,7 +381,7 @@
       "unrealisable_positive_sets": 2,
       "unreachable_selections": [],
       "building_block": false,
-      "background_events": 2514,
+      "background_events": 2524,
       "background_false_positives": 0,
       "background_fp_sources": {},
       "fires_on_positives_of": [],
@@ -591,7 +592,7 @@
       "unrealisable_positive_sets": 0,
       "unreachable_selections": [],
       "building_block": false,
-      "background_events": 9,
+      "background_events": 14,
       "background_false_positives": 0,
       "background_fp_sources": {},
       "fires_on_positives_of": [],
@@ -887,15 +888,13 @@
       "unrealisable_positive_sets": 0,
       "unreachable_selections": [],
       "building_block": false,
-      "background_events": 0,
+      "background_events": 4,
       "background_false_positives": 0,
       "background_fp_sources": {},
       "fires_on_positives_of": [],
       "logic_ok": true,
-      "result": "fail",
-      "reasons": [
-        "no benign background for log source 'aws/cloudtrail'"
-      ],
+      "result": "pass",
+      "reasons": [],
       "events": {
         "positive": [
           {
@@ -1000,7 +999,7 @@
       "unrealisable_positive_sets": 0,
       "unreachable_selections": [],
       "building_block": false,
-      "background_events": 2514,
+      "background_events": 2524,
       "background_false_positives": 14,
       "background_fp_sources": {
         "replay_eval:engineer-reads-gguf-header": 14
@@ -1220,7 +1219,7 @@
       "unrealisable_positive_sets": 0,
       "unreachable_selections": [],
       "building_block": false,
-      "background_events": 2514,
+      "background_events": 2524,
       "background_false_positives": 0,
       "background_fp_sources": {},
       "fires_on_positives_of": [],
@@ -1285,7 +1284,7 @@
       "unrealisable_positive_sets": 0,
       "unreachable_selections": [],
       "building_block": false,
-      "background_events": 2512,
+      "background_events": 2522,
       "background_false_positives": 24,
       "background_fp_sources": {
         "replay_eval:agent-adds-upstream-on-request": 13,
@@ -1640,7 +1639,7 @@
       "unrealisable_positive_sets": 0,
       "unreachable_selections": [],
       "building_block": false,
-      "background_events": 2513,
+      "background_events": 2523,
       "background_false_positives": 0,
       "background_fp_sources": {},
       "fires_on_positives_of": [
@@ -1805,7 +1804,7 @@
       "unrealisable_positive_sets": 0,
       "unreachable_selections": [],
       "building_block": false,
-      "background_events": 2513,
+      "background_events": 2523,
       "background_false_positives": 0,
       "background_fp_sources": {},
       "fires_on_positives_of": [],
@@ -2250,7 +2249,7 @@
       "unrealisable_positive_sets": 0,
       "unreachable_selections": [],
       "building_block": false,
-      "background_events": 2512,
+      "background_events": 2522,
       "background_false_positives": 0,
       "background_fp_sources": {},
       "fires_on_positives_of": [],
@@ -2422,7 +2421,7 @@
       "unrealisable_positive_sets": 1,
       "unreachable_selections": [],
       "building_block": false,
-      "background_events": 7,
+      "background_events": 12,
       "background_false_positives": 0,
       "background_fp_sources": {},
       "fires_on_positives_of": [],
@@ -2535,7 +2534,7 @@
       "unrealisable_positive_sets": 0,
       "unreachable_selections": [],
       "building_block": false,
-      "background_events": 8,
+      "background_events": 13,
       "background_false_positives": 0,
       "background_fp_sources": {},
       "fires_on_positives_of": [],
@@ -2723,7 +2722,7 @@
       "unrealisable_positive_sets": 1,
       "unreachable_selections": [],
       "building_block": false,
-      "background_events": 2513,
+      "background_events": 2523,
       "background_false_positives": 0,
       "background_fp_sources": {},
       "fires_on_positives_of": [],
@@ -3043,6 +3042,666 @@
               "mcp.method": "tools/call",
               "mcp.tool.arguments": "ws:// http://127.0.0.1:",
               "mcp.tool.name": "switch"
+            }
+          }
+        ]
+      }
+    },
+    "DET-AI-090": {
+      "rule": "det-ai-090-machine-speed-path-sweep-with-client-errors.yml",
+      "document": 0,
+      "logsource": {
+        "category": "webserver",
+        "definition": "Web server, WAF, CDN or reverse-proxy access logs with client address (c-ip), URI stem without the query (cs-uri-stem) and status (sc-status). Behind a proxy or CDN, c-ip must carry the original client, not the proxy."
+      },
+      "fields": [
+        "cs-uri-stem",
+        "sc-status"
+      ],
+      "positives": 1,
+      "positives_fired": 1,
+      "negatives": 2,
+      "negatives_fired": 0,
+      "unrealisable_positive_sets": 0,
+      "unreachable_selections": [],
+      "building_block": true,
+      "background_events": 11,
+      "background_false_positives": 0,
+      "background_fp_sources": {},
+      "fires_on_positives_of": [],
+      "logic_ok": true,
+      "result": "pass",
+      "reasons": [],
+      "events": {
+        "positive": [
+          {
+            "selections": [
+              "selection_client_error"
+            ],
+            "event": {
+              "cs-uri-stem": "synthetic-replay-benign",
+              "sc-status": "400"
+            }
+          }
+        ],
+        "negative": [
+          {
+            "selections": [],
+            "flipped": "selection_client_error",
+            "event": {
+              "cs-uri-stem": "synthetic-replay-benign",
+              "sc-status": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "filter_static",
+              "selection_client_error"
+            ],
+            "flipped": "filter_static",
+            "event": {
+              "cs-uri-stem": ".js",
+              "sc-status": "400"
+            }
+          }
+        ]
+      }
+    },
+    "DET-AI-091": {
+      "rule": "det-ai-091-workload-identity-token-requested-from-command-line.yml",
+      "document": 0,
+      "logsource": {
+        "category": "process_creation",
+        "definition": "Process creation with full command line and parent image, on Windows (Sysmon 1, 4688 with command line) or Linux (auditd execve, Sysmon for Linux, EDR)."
+      },
+      "fields": [
+        "CommandLine",
+        "Image",
+        "ParentImage"
+      ],
+      "positives": 1,
+      "positives_fired": 1,
+      "negatives": 3,
+      "negatives_fired": 0,
+      "unrealisable_positive_sets": 0,
+      "unreachable_selections": [],
+      "building_block": false,
+      "background_events": 2521,
+      "background_false_positives": 0,
+      "background_fp_sources": {},
+      "fires_on_positives_of": [],
+      "logic_ok": true,
+      "result": "pass",
+      "reasons": [],
+      "events": {
+        "positive": [
+          {
+            "selections": [
+              "selection_client",
+              "selection_identity_path"
+            ],
+            "event": {
+              "CommandLine": "/latest/meta-data/iam/security-credentials",
+              "Image": "/python",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          }
+        ],
+        "negative": [
+          {
+            "selections": [
+              "selection_identity_path"
+            ],
+            "flipped": "selection_client",
+            "event": {
+              "CommandLine": "/computeMetadata/v1/instance/service-accounts/",
+              "Image": "synthetic-replay-benign",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_client"
+            ],
+            "flipped": "selection_identity_path",
+            "event": {
+              "CommandLine": "synthetic-replay-benign",
+              "Image": "/wget",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "filter_cloud_agents",
+              "selection_client",
+              "selection_identity_path"
+            ],
+            "flipped": "filter_cloud_agents",
+            "event": {
+              "CommandLine": "/metadata/identity/oauth2/token",
+              "Image": "\\curl.exe",
+              "ParentImage": "/ssm-agent-worker"
+            }
+          }
+        ]
+      }
+    },
+    "DET-AI-092": {
+      "rule": "det-ai-092-entra-ropc-password-grant-from-script.yml",
+      "document": 0,
+      "logsource": {
+        "product": "windows",
+        "category": "ps_script",
+        "definition": "Script Block Logging (PowerShell Operational 4104) must be enabled."
+      },
+      "fields": [
+        "ScriptBlockText"
+      ],
+      "positives": 1,
+      "positives_fired": 1,
+      "negatives": 3,
+      "negatives_fired": 0,
+      "unrealisable_positive_sets": 0,
+      "unreachable_selections": [],
+      "building_block": false,
+      "background_events": 0,
+      "background_false_positives": 0,
+      "background_fp_sources": {},
+      "fires_on_positives_of": [],
+      "logic_ok": true,
+      "result": "fail",
+      "reasons": [
+        "no benign background for log source 'ps_script'"
+      ],
+      "events": {
+        "positive": [
+          {
+            "selections": [
+              "selection_authority",
+              "selection_password_grant",
+              "selection_token_endpoint"
+            ],
+            "event": {
+              "ScriptBlockText": "login.windows.net /oauth2/token grant_type=password"
+            }
+          }
+        ],
+        "negative": [
+          {
+            "selections": [
+              "selection_password_grant",
+              "selection_token_endpoint"
+            ],
+            "flipped": "selection_authority",
+            "event": {
+              "ScriptBlockText": "/oauth2/token grant_type=password"
+            }
+          },
+          {
+            "selections": [
+              "selection_authority",
+              "selection_password_grant"
+            ],
+            "flipped": "selection_token_endpoint",
+            "event": {
+              "ScriptBlockText": "login.microsoft.com grant_type=password"
+            }
+          },
+          {
+            "selections": [
+              "selection_authority",
+              "selection_token_endpoint"
+            ],
+            "flipped": "selection_password_grant",
+            "event": {
+              "ScriptBlockText": "login.microsoftonline.com /oauth2/token"
+            }
+          }
+        ]
+      }
+    },
+    "DET-AI-093": {
+      "rule": "det-ai-093-cloudwatch-logs-searched-for-secrets.yml",
+      "document": 0,
+      "logsource": {
+        "product": "aws",
+        "service": "cloudtrail",
+        "definition": "CloudTrail management events for logs.amazonaws.com with requestParameters; confirm in your trail that FilterLogEvents and StartQuery arrive with filterPattern and queryString."
+      },
+      "fields": [
+        "eventName",
+        "eventSource",
+        "requestParameters.filterPattern",
+        "requestParameters.queryString",
+        "userIdentity.arn"
+      ],
+      "positives": 3,
+      "positives_fired": 3,
+      "negatives": 7,
+      "negatives_fired": 0,
+      "unrealisable_positive_sets": 0,
+      "unreachable_selections": [],
+      "building_block": false,
+      "background_events": 1,
+      "background_false_positives": 0,
+      "background_fp_sources": {},
+      "fires_on_positives_of": [],
+      "logic_ok": true,
+      "result": "pass",
+      "reasons": [],
+      "events": {
+        "positive": [
+          {
+            "selections": [
+              "selection_api",
+              "selection_query_terms"
+            ],
+            "event": {
+              "eventName": "StartQuery",
+              "eventSource": "logs.amazonaws.com",
+              "requestParameters.filterPattern": "synthetic-replay-benign",
+              "requestParameters.queryString": "privatekey",
+              "userIdentity.arn": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_api",
+              "selection_filter_terms"
+            ],
+            "event": {
+              "eventName": "StartQuery",
+              "eventSource": "logs.amazonaws.com",
+              "requestParameters.filterPattern": "seed_phrase",
+              "requestParameters.queryString": "synthetic-replay-benign",
+              "userIdentity.arn": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_api",
+              "selection_filter_terms",
+              "selection_query_terms"
+            ],
+            "event": {
+              "eventName": "FilterLogEvents",
+              "eventSource": "logs.amazonaws.com",
+              "requestParameters.filterPattern": "wallet",
+              "requestParameters.queryString": "secret",
+              "userIdentity.arn": "synthetic-replay-benign"
+            }
+          }
+        ],
+        "negative": [
+          {
+            "selections": [
+              "selection_query_terms"
+            ],
+            "flipped": "selection_api",
+            "event": {
+              "eventName": "synthetic-replay-benign",
+              "eventSource": "synthetic-replay-benign",
+              "requestParameters.filterPattern": "synthetic-replay-benign",
+              "requestParameters.queryString": "accesskey",
+              "userIdentity.arn": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_api"
+            ],
+            "flipped": "selection_query_terms",
+            "event": {
+              "eventName": "FilterLogEvents",
+              "eventSource": "logs.amazonaws.com",
+              "requestParameters.filterPattern": "synthetic-replay-benign",
+              "requestParameters.queryString": "synthetic-replay-benign",
+              "userIdentity.arn": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "filter_approved_searchers",
+              "selection_api",
+              "selection_query_terms"
+            ],
+            "flipped": "filter_approved_searchers",
+            "event": {
+              "eventName": "FilterLogEvents",
+              "eventSource": "logs.amazonaws.com",
+              "requestParameters.filterPattern": "synthetic-replay-benign",
+              "requestParameters.queryString": "seed phrase",
+              "userIdentity.arn": "role/placeholder-log-forensics-"
+            }
+          },
+          {
+            "selections": [
+              "selection_filter_terms"
+            ],
+            "flipped": "selection_api",
+            "event": {
+              "eventName": "synthetic-replay-benign",
+              "eventSource": "synthetic-replay-benign",
+              "requestParameters.filterPattern": "mnemonic",
+              "requestParameters.queryString": "synthetic-replay-benign",
+              "userIdentity.arn": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "filter_approved_searchers",
+              "selection_api",
+              "selection_filter_terms"
+            ],
+            "flipped": "filter_approved_searchers",
+            "event": {
+              "eventName": "StartQuery",
+              "eventSource": "logs.amazonaws.com",
+              "requestParameters.filterPattern": "AKIA",
+              "requestParameters.queryString": "synthetic-replay-benign",
+              "userIdentity.arn": "role/placeholder-log-forensics-"
+            }
+          },
+          {
+            "selections": [
+              "selection_filter_terms",
+              "selection_query_terms"
+            ],
+            "flipped": "selection_api",
+            "event": {
+              "eventName": "synthetic-replay-benign",
+              "eventSource": "synthetic-replay-benign",
+              "requestParameters.filterPattern": "pwd",
+              "requestParameters.queryString": "token",
+              "userIdentity.arn": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "filter_approved_searchers",
+              "selection_api",
+              "selection_filter_terms",
+              "selection_query_terms"
+            ],
+            "flipped": "filter_approved_searchers",
+            "event": {
+              "eventName": "FilterLogEvents",
+              "eventSource": "logs.amazonaws.com",
+              "requestParameters.filterPattern": "privatekey",
+              "requestParameters.queryString": "pwd",
+              "userIdentity.arn": "role/placeholder-log-forensics-"
+            }
+          }
+        ]
+      }
+    },
+    "DET-AI-094": {
+      "rule": "det-ai-094-azure-run-command-fan-out-by-one-caller.yml",
+      "document": 0,
+      "logsource": {
+        "product": "azure",
+        "service": "activitylogs",
+        "definition": "Azure Activity log, Administrative category, with operationName, caller, callerIpAddress and resourceId."
+      },
+      "fields": [
+        "operationName",
+        "status"
+      ],
+      "positives": 1,
+      "positives_fired": 1,
+      "negatives": 2,
+      "negatives_fired": 0,
+      "unrealisable_positive_sets": 0,
+      "unreachable_selections": [],
+      "building_block": true,
+      "background_events": 0,
+      "background_false_positives": 0,
+      "background_fp_sources": {},
+      "fires_on_positives_of": [],
+      "logic_ok": true,
+      "result": "fail",
+      "reasons": [
+        "no benign background for log source 'azure/activitylogs'"
+      ],
+      "events": {
+        "positive": [
+          {
+            "selections": [
+              "selection_run_command"
+            ],
+            "event": {
+              "operationName": "MICROSOFT.HYBRIDCOMPUTE/MACHINES/RUNCOMMANDS/WRITE",
+              "status": "synthetic-replay-benign"
+            }
+          }
+        ],
+        "negative": [
+          {
+            "selections": [],
+            "flipped": "selection_run_command",
+            "event": {
+              "operationName": "synthetic-replay-benign",
+              "status": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "filter_failed",
+              "selection_run_command"
+            ],
+            "flipped": "filter_failed",
+            "event": {
+              "operationName": "MICROSOFT.HYBRIDCOMPUTE/MACHINES/RUNCOMMANDS/WRITE",
+              "status": "Failure"
+            }
+          }
+        ]
+      }
+    },
+    "DET-AI-095": {
+      "rule": "det-ai-095-explicit-credential-pivot-from-web-or-cloud-agent.yml",
+      "document": 0,
+      "logsource": {
+        "category": "process_creation",
+        "product": "windows",
+        "definition": "Process creation with command line and parent image (Sysmon 1, Security 4688 with command line, EDR)."
+      },
+      "fields": [
+        "CommandLine",
+        "Image",
+        "ParentImage"
+      ],
+      "positives": 7,
+      "positives_fired": 7,
+      "negatives": 8,
+      "negatives_fired": 0,
+      "unrealisable_positive_sets": 0,
+      "unreachable_selections": [],
+      "building_block": false,
+      "background_events": 2521,
+      "background_false_positives": 0,
+      "background_fp_sources": {},
+      "fires_on_positives_of": [],
+      "logic_ok": true,
+      "result": "pass",
+      "reasons": [],
+      "events": {
+        "positive": [
+          {
+            "selections": [
+              "selection_parent",
+              "selection_winrm_trust"
+            ],
+            "event": {
+              "CommandLine": "TrustedHosts",
+              "Image": "synthetic-replay-benign",
+              "ParentImage": "\\wsmprovhost.exe"
+            }
+          },
+          {
+            "selections": [
+              "selection_admin_share_copy",
+              "selection_parent"
+            ],
+            "event": {
+              "CommandLine": "copy-item\\\\a\\admin$",
+              "Image": "synthetic-replay-benign",
+              "ParentImage": "\\RunCommandExtension.exe"
+            }
+          },
+          {
+            "selections": [
+              "selection_parent",
+              "selection_share_with_credential"
+            ],
+            "event": {
+              "CommandLine": " use  \\ /user:",
+              "Image": "\\net1.exe",
+              "ParentImage": "\\wsmprovhost.exe"
+            }
+          },
+          {
+            "selections": [
+              "selection_admin_share_copy",
+              "selection_parent",
+              "selection_winrm_trust"
+            ],
+            "event": {
+              "CommandLine": "copy-item\\\\a\\a$ TrustedHosts",
+              "Image": "synthetic-replay-benign",
+              "ParentImage": "\\w3wp.exe"
+            }
+          },
+          {
+            "selections": [
+              "selection_parent",
+              "selection_share_with_credential",
+              "selection_winrm_trust"
+            ],
+            "event": {
+              "CommandLine": " use  \\ /user: TrustedHosts",
+              "Image": "\\net.exe",
+              "ParentImage": "\\RunCommandExtension.exe"
+            }
+          },
+          {
+            "selections": [
+              "selection_admin_share_copy",
+              "selection_parent",
+              "selection_share_with_credential"
+            ],
+            "event": {
+              "CommandLine": " use  \\ /user: copy-item\\\\a\\sysvol",
+              "Image": "\\net.exe",
+              "ParentImage": "\\RunCommandExtension.exe"
+            }
+          },
+          {
+            "selections": [
+              "selection_admin_share_copy",
+              "selection_parent",
+              "selection_share_with_credential",
+              "selection_winrm_trust"
+            ],
+            "event": {
+              "CommandLine": " use  \\ /user: robocopy\\\\a\\a$ TrustedHosts",
+              "Image": "\\net.exe",
+              "ParentImage": "\\w3wp.exe"
+            }
+          }
+        ],
+        "negative": [
+          {
+            "selections": [
+              "selection_winrm_trust"
+            ],
+            "flipped": "selection_parent",
+            "event": {
+              "CommandLine": "TrustedHosts",
+              "Image": "synthetic-replay-benign",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_parent"
+            ],
+            "flipped": "selection_winrm_trust",
+            "event": {
+              "CommandLine": "synthetic-replay-benign",
+              "Image": "synthetic-replay-benign",
+              "ParentImage": "\\wsmprovhost.exe"
+            }
+          },
+          {
+            "selections": [
+              "selection_admin_share_copy"
+            ],
+            "flipped": "selection_parent",
+            "event": {
+              "CommandLine": "xcopy\\\\a\\a$",
+              "Image": "synthetic-replay-benign",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_share_with_credential"
+            ],
+            "flipped": "selection_parent",
+            "event": {
+              "CommandLine": " use  \\ /user:",
+              "Image": "\\net.exe",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_admin_share_copy",
+              "selection_winrm_trust"
+            ],
+            "flipped": "selection_parent",
+            "event": {
+              "CommandLine": "robocopy\\\\a\\admin$ TrustedHosts",
+              "Image": "synthetic-replay-benign",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_share_with_credential",
+              "selection_winrm_trust"
+            ],
+            "flipped": "selection_parent",
+            "event": {
+              "CommandLine": " use  \\ /user: TrustedHosts",
+              "Image": "\\net1.exe",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_admin_share_copy",
+              "selection_share_with_credential"
+            ],
+            "flipped": "selection_parent",
+            "event": {
+              "CommandLine": " use  \\ /user: xcopy\\\\a\\a$",
+              "Image": "\\net.exe",
+              "ParentImage": "synthetic-replay-benign"
+            }
+          },
+          {
+            "selections": [
+              "selection_admin_share_copy",
+              "selection_share_with_credential",
+              "selection_winrm_trust"
+            ],
+            "flipped": "selection_parent",
+            "event": {
+              "CommandLine": " use  \\ /user: copy\\\\a\\a$ TrustedHosts",
+              "Image": "\\net1.exe",
+              "ParentImage": "synthetic-replay-benign"
             }
           }
         ]

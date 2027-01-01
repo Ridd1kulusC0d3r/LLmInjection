@@ -1,0 +1,33 @@
+// DET-AI-090 — Machine-Speed Path Sweep With Client Errors From One Source (LLMI-T015)
+// Status: experimental hunting query, not tested against live data.
+// Basis: Microsoft Threat Intelligence, "What defenders need to know about ARTEX" (2026-11-25): one address requesting
+// 100+ distinct paths with 50+ 4xx answers in one minute. Same burst for Zeek in github.com/Patrick-Kelley/ARTEX-NSM.
+// Column names and types: W3CIISLog.scStatus is a string; AppServiceHTTPLogs.ScStatus and AGWAccessLogs.HttpStatus are
+// integers. Check them in your workspace before saving as an analytic rule. Behind Front Door, a CDN or App Gateway the
+// IIS cIP is the proxy: use the gateway table, or a forwarded-for field if you log one.
+let lookback = 1d;
+let minPaths = 100;
+let minClientErrors = 50;
+let static = @"(?i)\.(css|js|map|png|jpe?g|gif|svg|ico|webp|woff2?|ttf|eot)$";
+union isfuzzy=true
+    (W3CIISLog
+        | where TimeGenerated > ago(lookback)
+        | project TimeGenerated, Client = cIP, Site = coalesce(csHost, sSiteName), Path = csUriStem, Status = toint(scStatus), UA = csUserAgent),
+    (AppServiceHTTPLogs
+        | where TimeGenerated > ago(lookback)
+        | project TimeGenerated, Client = CIp, Site = CsHost, Path = CsUriStem, Status = toint(ScStatus), UA = UserAgent),
+    (AGWAccessLogs
+        | where TimeGenerated > ago(lookback)
+        | project TimeGenerated, Client = ClientIp, Site = Host, Path = tostring(split(RequestUri, "?")[0]), Status = toint(HttpStatus), UA = UserAgent)
+| where isnotempty(Client) and not(Path matches regex static)
+| summarize Requests = count(), Paths = dcount(Path), ClientErrors = countif(Status between (400 .. 499)),
+            Sites = make_set(Site, 10), Agents = make_set(UA, 10), AgentCount = dcount(UA), Sample = make_set(Path, 25)
+    by Client, Minute = bin(TimeGenerated, 1m)
+| where Paths >= minPaths and ClientErrors >= minClientErrors
+| summarize BurstMinutes = count(), FirstBurst = min(Minute), LastBurst = max(Minute), PeakPaths = max(Paths),
+            Sites = make_set(Sites, 10), Agents = make_set(Agents, 10), Sample = take_any(Sample)
+    by Client
+| order by BurstMinutes desc, PeakPaths desc
+// Read it as: AgentCount > 1 inside one burst minute = user-agent rotation; Sites > 1 = the same client across your estate
+// (compare DET-AI-065). False positives: authorised scanners and DAST, NAT egress, broken SPA releases (many clients at once).
+// Fixed 1-minute bins split a burst that straddles a minute boundary; for retro-hunts lower the thresholds or use 2m bins.

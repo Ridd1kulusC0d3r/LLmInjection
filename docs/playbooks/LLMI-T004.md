@@ -15,7 +15,7 @@
 |---|---|
 | Evidence | 26 record(s), 34 publisher(s), best grade A, newest 2026 |
 | Safe tests | 2 |
-| Detections | 3 rule file(s), 2 specification(s) |
+| Detections | 4 rule file(s), 2 specification(s) |
 | Controls | 1 |
 | Benchmarks | 3 |
 
@@ -120,6 +120,13 @@ The runner has plan and mock adapters only: it does not call your system. To run
 - **Telemetry:** `CI runner audit or eBPF file-open events for /proc/*/environ and credential paths`, `agent tool-call logs from the workflow (tool name and arguments)`, `pull requests opened by agent identities with diff content`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
 
+### DET-AI-093 · CloudWatch Logs Searched for Secrets, Credentials or Payment Terms
+
+- **Severity:** high
+- **Hypothesis:** A principal calls CloudWatch Logs FilterLogEvents or Logs Insights StartQuery with a filter pattern or query for secrets, credentials, keys, connection strings or payment and wallet terms, often with limit 1000 across many log groups. Datadog Security Labs (2026-11-09) describes ARTEX doing this in real AWS accounts with compromised long-term keys: FilterLogEvents was the most frequent call, searching first for financial terms and later for secrets, internal addresses and database connection strings. The search succeeds, so DET-AI-047 (denied-call burst) does not see it. Sigma rule with a synthetic fixture (tests/sigma); not tested against production telemetry.
+- **Telemetry:** `CloudTrail (eventSource logs.amazonaws.com, eventName FilterLogEvents and StartQuery, requestParameters.filterPattern, queryString, limit and logGroupName, userIdentity.arn and accessKeyId, sourceIPAddress)`
+- **Implementation:** rule file(s): [sentinel](../../detections/sentinel/det-ai-093-cloudwatch-logs-searched-for-secrets.kql), [sigma](../../detections/sigma/det-ai-093-cloudwatch-logs-searched-for-secrets.yml), [splunk](../../detections/splunk/det-ai-093-cloudwatch-logs-searched-for-secrets.spl). Experimental and not run against real telemetry.
+
 ## 4. Prevent it
 
 - **Privileged-Context Canary Tokens** (`CTRL-CONTEXT-CANARY`): Insert unique per-session canaries into system prompts/secret-bearing context and alert when they appear in output, tool arguments or egress (pairs with DET-AI-010).
@@ -134,7 +141,7 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 6. Limits of this page
 
-- 2 of 5 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
+- 2 of 6 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.
 - Ecosystem tools and benchmarks help you test and measure. They never support a claim that an actor used the technique.
 

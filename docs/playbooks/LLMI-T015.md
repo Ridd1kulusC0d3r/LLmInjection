@@ -15,7 +15,7 @@
 |---|---|
 | Evidence | 154 record(s), 128 publisher(s), best grade A, newest 2026-12 |
 | Safe tests | 1 |
-| Detections | 7 rule file(s), 6 specification(s) |
+| Detections | 13 rule file(s), 6 specification(s) |
 | Controls | 2 |
 | Benchmarks | 2 |
 
@@ -292,6 +292,48 @@ The runner has plan and mock adapters only: it does not call your system. To run
 - **Telemetry:** `recon platform application logs (task, template and project creation with API key ID)`, `reverse proxy logs for /mcp with API-key header or bearer use, source IP and user agent`, `approved-scope register or ticketing system`
 - **Implementation:** specification only. Collect the telemetry above first; if you cannot, the detection cannot work yet.
 
+### DET-AI-090 · Machine-Speed Path Sweep With Client Errors From One Source
+
+- **Severity:** medium
+- **Hypothesis:** One client requests 100 or more distinct non-static paths and receives 50 or more 4xx answers within one minute: machine-speed web discovery with retries, which Microsoft's ARTEX guidance for defenders (2026-11-25) describes and hunts with exactly these thresholds. ARTEX-NSM (github.com/Patrick-Kelley/ARTEX-NSM) implements the same burst for Zeek http.log. The Sigma rule is a value_count correlation over a 4xx building block (50 distinct paths answered 4xx per client and minute); the Sentinel and Splunk queries apply both thresholds. A burst shows automated discovery, not AI use and not exploitation; classic scanners produce it too. Complements DET-AI-065 (one client across many hostnames of one organisation) and DET-AI-048 (framework fingerprints that forks strip). Sigma building block with a synthetic fixture (tests/sigma); not tested against production telemetry.
+- **Telemetry:** `web server, WAF, CDN and reverse-proxy access logs with original client address, URI stem and status (IIS W3CIISLog, AppServiceHTTPLogs, AGWAccessLogs, Zeek http.log)`, `forwarded-for client address where a proxy or CDN fronts the site`
+- **Implementation:** rule file(s): [sentinel](../../detections/sentinel/det-ai-090-machine-speed-path-sweep-with-client-errors.kql), [sigma](../../detections/sigma/det-ai-090-machine-speed-path-sweep-with-client-errors.yml), [splunk](../../detections/splunk/det-ai-090-machine-speed-path-sweep-with-client-errors.spl). Experimental and not run against real telemetry.
+
+### DET-AI-091 · Cloud Workload Identity Token or Role Credential Requested From a Command Line
+
+- **Severity:** high
+- **Hypothesis:** curl, wget, PowerShell or a Python one-liner asks the instance metadata service for the machine's workload credentials (Azure managed-identity token, AWS instance-role credentials, Google Cloud service-account token) outside the cloud agents. In the AIR-DS-2026-001 ARTEX dataset (agenticir.si, a lab run against a fictitious bank) the agent pulled a VM managed-identity token with curl and then read Key Vault secrets with it, as the detection write-up at dciftci.github.io/ai-artex-detection maps; Datadog (2026-11-09) recommends hunting instance-role credentials used from outside the provider, the step that follows. Evidence grade: lab dataset plus vendor hunting advice, no victim-confirmed sighting yet. Complements DET-AI-061 (an MCP or agent fetch tool reaching metadata addresses). Sigma rule with a synthetic fixture (tests/sigma); not tested against production telemetry.
+- **Telemetry:** `process-creation with full command line and parent image (Sysmon 1, 4688, auditd execve, Defender DeviceProcessEvents)`, `Key Vault diagnostics (AzureDiagnostics SecretGet/SecretList with identity_claim_xms_mirid_s and clientInfo_s)`, `CloudTrail for instance-role credentials used from addresses outside the provider`
+- **Implementation:** rule file(s): [sentinel](../../detections/sentinel/det-ai-091-workload-identity-token-requested-from-command-line.kql), [sigma](../../detections/sigma/det-ai-091-workload-identity-token-requested-from-command-line.yml). Experimental and not run against real telemetry.
+
+### DET-AI-092 · Script Sends a User Password to the Entra ID Token Endpoint (ROPC Grant)
+
+- **Severity:** medium
+- **Hypothesis:** A PowerShell script block posts grant_type=password to the Entra ID token endpoint, or Entra sign-in logs show a first successful single-factor ROPC sign-in for a user and app, turning a harvested password into tokens without a browser or MFA prompt. In the AIR-DS-2026-001 ARTEX dataset (agenticir.si, lab run) the agent used harvested internal passwords this way; dciftci.github.io/ai-artex-detection maps both the script block and the sign-in. Evidence grade: lab dataset; ROPC itself is documented by Microsoft as not recommended. The Sigma rule reads PowerShell 4104; the Sentinel query reads SigninLogs and AADNonInteractiveUserSignInLogs and also catches ROPC from Python or curl. Sigma rule with a synthetic fixture (tests/sigma); not tested against production telemetry.
+- **Telemetry:** `PowerShell Operational 4104 (Script Block Logging)`, `Entra ID sign-in logs (SigninLogs, AADNonInteractiveUserSignInLogs: AuthenticationProtocol, AuthenticationRequirement, ResultType)`
+- **Implementation:** rule file(s): [sentinel](../../detections/sentinel/det-ai-092-entra-ropc-password-grant-from-script.kql), [sigma](../../detections/sigma/det-ai-092-entra-ropc-password-grant-from-script.yml). Experimental and not run against real telemetry.
+
+### DET-AI-093 · CloudWatch Logs Searched for Secrets, Credentials or Payment Terms
+
+- **Severity:** high
+- **Hypothesis:** A principal calls CloudWatch Logs FilterLogEvents or Logs Insights StartQuery with a filter pattern or query for secrets, credentials, keys, connection strings or payment and wallet terms, often with limit 1000 across many log groups. Datadog Security Labs (2026-11-09) describes ARTEX doing this in real AWS accounts with compromised long-term keys: FilterLogEvents was the most frequent call, searching first for financial terms and later for secrets, internal addresses and database connection strings. The search succeeds, so DET-AI-047 (denied-call burst) does not see it. Sigma rule with a synthetic fixture (tests/sigma); not tested against production telemetry.
+- **Telemetry:** `CloudTrail (eventSource logs.amazonaws.com, eventName FilterLogEvents and StartQuery, requestParameters.filterPattern, queryString, limit and logGroupName, userIdentity.arn and accessKeyId, sourceIPAddress)`
+- **Implementation:** rule file(s): [sentinel](../../detections/sentinel/det-ai-093-cloudwatch-logs-searched-for-secrets.kql), [sigma](../../detections/sigma/det-ai-093-cloudwatch-logs-searched-for-secrets.yml), [splunk](../../detections/splunk/det-ai-093-cloudwatch-logs-searched-for-secrets.spl). Experimental and not run against real telemetry.
+
+### DET-AI-094 · One Caller Runs Azure VM Run Command on Several Virtual Machines Within an Hour
+
+- **Severity:** high
+- **Hypothesis:** An agent that has read a deployment service principal's secret uses Azure VM Run Command as a lateral channel: the control plane runs its scripts as SYSTEM or root in each guest, so a role such as Virtual Machine Contributor replaces network reachability. One caller starting Run Command on three or more distinct VMs within an hour, or a caller that used Run Command before doing so from a new address, is the signal. In the AIR-DS-2026-001 lab dataset (agenticir.si, a controlled run against a fictitious company) ARTEX used Run Command as its main channel across eleven VMs, the domain controller included; that is a lab observation, and both thresholds are analyst assumptions. The Sigma rule is a value_count correlation over a Run Command building block; the Sentinel query adds the new-address branch. Sigma building block with a synthetic fixture (tests/sigma); not tested against production telemetry.
+- **Telemetry:** `Azure Activity log, Administrative category (operationName or OperationNameValue, Caller, CallerIpAddress, resource id, status)`, `Entra service principal sign-in logs for the same caller`, `guest process creation under the Run Command extension, and PowerShell 4104 on Windows guests`
+- **Implementation:** rule file(s): [sentinel](../../detections/sentinel/det-ai-094-azure-run-command-fan-out-by-one-caller.kql), [sigma](../../detections/sigma/det-ai-094-azure-run-command-fan-out-by-one-caller.yml). Experimental and not run against real telemetry.
+
+### DET-AI-095 · Explicit-Credential Share Mapping, Remote Copy or WinRM Trust Change Under a Web Server or Cloud Agent
+
+- **Severity:** high
+- **Hypothesis:** An agent driving a web shell or a cloud run-command channel moves laterally with harvested credentials rather than interactive tools, so the lateral step has an unusual parent: w3wp.exe, RunCommandExtension.exe or wsmprovhost.exe launches net.exe mapping a share with an explicit /user: argument, a copy from or to an administrative share or SYSVOL, or an edit of the WinRM TrustedHosts list before remoting. Admin-share rules that ignore the parent fire on every administrator; the parent is what fits the agent. Seen in the AIR-DS-2026-001 lab dataset (agenticir.si, controlled run); in-the-wild ARTEX reporting in the repository describes web shell, then domain-admin credentials, then lateral movement without naming the protocol. Sigma rule with a synthetic fixture (tests/sigma); not tested against production telemetry.
+- **Telemetry:** `process creation with command line and parent image (Sysmon 1, Security 4688, Defender DeviceProcessEvents)`, `Security 4648 on the source and 4624 logon type 3 on the target`, `PowerShell Operational 4104 and wsmprovhost.exe child processes on the target`
+- **Implementation:** rule file(s): [sentinel](../../detections/sentinel/det-ai-095-explicit-credential-pivot-from-web-or-cloud-agent.kql), [sigma](../../detections/sigma/det-ai-095-explicit-credential-pivot-from-web-or-cloud-agent.yml). Experimental and not run against real telemetry.
+
 ## 4. Prevent it
 
 - **Agent Decision and Action Telemetry** (`CTRL-AGENT-TELEMETRY`): Log identity, plan step, capability request, authorization result and side effect for agent actions.
@@ -307,7 +349,7 @@ The runner has plan and mock adapters only: it does not call your system. To run
 
 ## 6. Limits of this page
 
-- 6 of 13 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
+- 6 of 19 detection(s) are specifications, not rules. They say what to look for, not how to query it. Nothing here has been run against real telemetry.
 - The tests use benign markers and synthetic data. A pass in a lab is not a security rating for a production system.
 - Ecosystem tools and benchmarks help you test and measure. They never support a claim that an actor used the technique.
 

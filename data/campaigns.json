@@ -1743,16 +1743,18 @@
     "name": "ARTEX abuse of password-reset pages and exposed APIs to reach cloud access",
     "evidence_status": "assessed",
     "confidence": "moderate",
-    "first_seen": "2026-10",
+    "first_seen": "2026-09-24",
     "last_seen": "2026-11",
-    "reported": "2026-11-11",
-    "summary": "Unit 42 Incident Response and Managed Threat Hunting observed ARTEX turning public password-reset pages and exposed APIs into cloud access, sometimes in under a day and without exploiting a software vulnerability, across multiple organisations, including a coordinated campaign against cloud environments in retail and consulting. Not attributed in the report.",
+    "reported": "2026-10-30",
+    "summary": "Unit 42 Incident Response and Managed Threat Hunting observed ARTEX turning public password-reset pages and exposed APIs into cloud access, sometimes in under a day and without exploiting a software vulnerability, across multiple organisations, including a coordinated campaign against cloud environments in retail and consulting. Unit 42's note of 2026-10-30 covers 2026-09-24 to 2026-10-27, assessed as ARTEX or ARTEX-derived from behaviour: harvest of source maps, OpenAPI files and runtime configuration; identity-provider probing (a generated non-existent user, then 'admin' one second later, unregistered OAuth redirect URIs across many client IDs, password-reset abuse) with no IdP compromise; then a pivot to exposed APIs two minutes after the last failed attempt. Outcomes: self-registered accounts in a production application reading about 50 MB of API data and approving records in bulk, and 11 unauthenticated writes to a development API, each read back within one to two seconds. Requests came in bursts of 1 to 14 at about one per second separated by 25 to 31 second pauses. One source host answers Basic realm \"ARTEX\" and runs a Sub2API LLM gateway also seen on a host in a second intrusion, the only cross-victim overlap; Unit 42 assesses, from co-location only, that it likely supplies the planner's model access. Not attributed: Unit 42 says ARTEX use alone does not identify an actor. Impacto regional não demonstrado nas fontes consultadas.",
     "source_ids": [
-      "SRC-UNIT42-ARTEX-2026-11"
+      "SRC-UNIT42-ARTEX-2026-11",
+      "SRC-UNIT42-ARTEX-API-IDP-2026-10"
     ],
     "ai_role_basis": "label-only",
     "ai_role_evidence": [
-      "SRC-UNIT42-ARTEX-2026-11"
+      "SRC-UNIT42-ARTEX-2026-11",
+      "SRC-UNIT42-ARTEX-API-IDP-2026-10"
     ]
   },
   {
@@ -3266,17 +3268,19 @@
     "confidence": "moderate",
     "first_seen": "2026-12-18",
     "last_seen": "2026-12-20",
-    "reported": "2026-12-22",
+    "reported": "2026-12-21",
     "regions": [
       "GLOBAL"
     ],
-    "summary": "Microsoft saw the first successful sign-in with stolen Ivanti customer integration credentials on 18 December 2026 at 08:13 UTC, then a wave from 23 IP addresses, each used against 13 to 24 tenants: new secrets and certificates added to other applications, Microsoft Graph discovery and mailbox searches. Microsoft assesses that an agentic offensive framework was used but does not name it. Press reports differ on whether Ivanti named ARTEX, so no framework is recorded here. Impacto regional não demonstrado nas fontes consultadas.",
+    "summary": "Microsoft saw the first successful sign-in with stolen Ivanti customer integration credentials on 18 December 2026 at 08:13 UTC, then a wave from 23 IP addresses, each used against 13 to 24 tenants: new secrets and certificates added to other applications, Microsoft Graph discovery and mailbox searches. Microsoft assesses that an agentic offensive framework was used but does not name it. The Hacker News reports that Ivanti's own advisory dates the first suspicious activity to 17 December and attributes it to automated AI tools including ARTEX without publishing evidence; that advisory has not been read here, so no framework is recorded. Ivanti suspended its cloud ITSM service around 20 December (INCIDENT-IVANTI-CLOUD-ITSM-SUSPENDED-2026-12). Impacto regional não demonstrado nas fontes consultadas.",
     "source_ids": [
-      "SRC-MSFT-STORM-3429-2026-12"
+      "SRC-MSFT-STORM-3429-2026-12",
+      "SRC-THN-IVANTI-ITSM-OFFLINE-2026-12"
     ],
     "ai_role_basis": "label-only",
     "ai_role_evidence": [
-      "SRC-MSFT-STORM-3429-2026-12"
+      "SRC-MSFT-STORM-3429-2026-12",
+      "SRC-THN-IVANTI-ITSM-OFFLINE-2026-12"
     ]
   },
   {

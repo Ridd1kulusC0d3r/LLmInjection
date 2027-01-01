@@ -5,7 +5,7 @@
     "tool_id": "TOOL-ARTEX",
     "hub_id": "HUB-ARTEX",
     "diamond_id": "DM-TOOL-ARTEX",
-    "as_of": "2026-12-25",
+    "as_of": "2026-12-31",
     "tier": "A",
     "classification": "framework de pentest agêntico",
     "dual_use": true,
@@ -928,6 +928,76 @@
       "fp_risk": "médio",
       "source_ids": [
         "SRC-HUNTIO-AEROSPACE-DEFENSE-AGENTS-2026-12"
+      ]
+    },
+    {
+      "kind": "header",
+      "value": "WWW-Authenticate: Basic realm=\"ARTEX\" (nginx/1.28.3, Ubuntu) num host de origem de tráfego ARTEX que também roda um gateway Sub2API na 8080/tcp (set.-out. 2026)",
+      "where": "rede",
+      "use": "exposição",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-UNIT42-ARTEX-API-IDP-2026-10"
+      ]
+    },
+    {
+      "kind": "ip",
+      "value": "31[.]40[.]205[.]155: realm ARTEX e Sub2API na 8080/tcp; origem do autocadastro, da leitura de API, da coleta de source maps e da sondagem de IdP (2026-09-24 a 2026-10-27; monitorar, não bloquear)",
+      "where": "host do operador",
+      "use": "hunting",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-UNIT42-ARTEX-API-IDP-2026-10"
+      ]
+    },
+    {
+      "kind": "ip",
+      "value": "173[.]254[.]220[.]78: mesmo gateway Sub2API, em outra intrusão; recon, coleta de configuração e sondagem de recuperação de conta (confiança moderada)",
+      "where": "host do operador",
+      "use": "hunting",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-UNIT42-ARTEX-API-IDP-2026-10"
+      ]
+    },
+    {
+      "kind": "ip",
+      "value": "103[.]100[.]158[.]103 e 152[.]233[.]51[.]12: 'monitor only' segundo a Unit 42 (user agents e client IDs compartilhados; as gravações de API não autenticadas) (confiança baixa)",
+      "where": "origem",
+      "use": "hunting",
+      "fp_risk": "alto",
+      "source_ids": [
+        "SRC-UNIT42-ARTEX-API-IDP-2026-10"
+      ]
+    },
+    {
+      "kind": "domain",
+      "value": "lanmao666[.]com e lanmao666[.]xyz: gateway de LLM multi-tenant (Flowise, Superset) usado como pivô; vínculo com os operadores não determinado (infraestrutura compartilhada, confiança baixa)",
+      "where": "web",
+      "use": "pivô",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-UNIT42-ARTEX-API-IDP-2026-10"
+      ]
+    },
+    {
+      "kind": "user-agent",
+      "value": "rótulos de teste autorizado vistos pela Unit 42: 'Mozilla/5.0 (security-testing; authorized)' e '... recon-audit', ao lado de ffuf, curl e python-requests e de user agents de Chrome rotativos na mesma origem",
+      "where": "web",
+      "use": "hunting",
+      "fp_risk": "médio",
+      "source_ids": [
+        "SRC-UNIT42-ARTEX-API-IDP-2026-10"
+      ]
+    },
+    {
+      "kind": "string",
+      "value": "valores-canário gerados e reutilizados entre vítimas: zz_no_such_user_9f3a, zzq.nonexistent9x7, precheck.not-a-user@example[.]invalid, /zzzrandom12345, nonexistent-i3185, zz-no-such-key-1a2b3c.html",
+      "where": "IdP, web e S3",
+      "use": "hunting",
+      "fp_risk": "baixo",
+      "source_ids": [
+        "SRC-UNIT42-ARTEX-API-IDP-2026-10"
       ]
     }
   ],
@@ -1886,6 +1956,20 @@
       ],
       "new_rule_needed": false,
       "fp_notes": "Times de red team autorizados usam a mesma arquitetura; portas e caminhos mudam com a configuração."
+    },
+    {
+      "hypothesis": "Agente da família ARTEX cai do IdP para a API e trabalha guiado pela especificação",
+      "data_sources": [
+        "logs de IdP e de erro OAuth",
+        "logs de gateway de API, WAF ou servidor web com timestamp ao segundo"
+      ],
+      "logic": "Nomes-canário seguidos de 'admin' em segundos, redirect_uri não registrado em vários client IDs, autocadastro seguido de leitura em massa; rajadas de 1 a 14 requisições com pausas de 25 a 31 s; OpenAPI ou source map baixado e rotas internas chamadas em segundos; 422 seguido de escrita aceita e leitura de volta em 1 a 2 s. Base: Unit 42, SRC-UNIT42-ARTEX-API-IDP-2026-10; caçadas HUNT-013 a HUNT-015.",
+      "existing_detections": [
+        "DET-AI-049",
+        "DET-AI-051"
+      ],
+      "new_rule_needed": true,
+      "fp_notes": "Monitoramento sintético, clientes gerados da especificação, QA criando contas; tratar o ritmo como pista, não atribuição."
     }
   ],
   "judgments": [
@@ -2134,6 +2218,7 @@
     "SRC-ARTEFACTS-SH-AOF-2026-12",
     "SRC-MERLON-DIVD-FAZANT-2026-11",
     "SRC-AGENTICIR-MIZAN-CHAIN-PT2-2026-12",
-    "SRC-HUNTIO-AEROSPACE-DEFENSE-AGENTS-2026-12"
+    "SRC-HUNTIO-AEROSPACE-DEFENSE-AGENTS-2026-12",
+    "SRC-UNIT42-ARTEX-API-IDP-2026-10"
   ]
 }

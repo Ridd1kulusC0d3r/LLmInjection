@@ -4202,8 +4202,8 @@
       "type": "campaign",
       "spec_version": "2.1",
       "id": "campaign--d2754100-92db-5f5d-aaa4-52453b46cfbf",
-      "created": "2026-10-01T00:00:00.000Z",
-      "modified": "2026-11-11T00:00:00.000Z",
+      "created": "2026-09-24T00:00:00.000Z",
+      "modified": "2026-11-01T00:00:00.000Z",
       "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
       "object_marking_refs": [
         "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
@@ -4215,7 +4215,7 @@
           "extension_type": "toplevel-property-extension"
         }
       },
-      "description": "Unit 42 Incident Response and Managed Threat Hunting observed ARTEX turning public password-reset pages and exposed APIs into cloud access, sometimes in under a day and without exploiting a software vulnerability, across multiple organisations, including a coordinated campaign against cloud environments in retail and consulting. Not attributed in the report.",
+      "description": "Unit 42 Incident Response and Managed Threat Hunting observed ARTEX turning public password-reset pages and exposed APIs into cloud access, sometimes in under a day and without exploiting a software vulnerability, across multiple organisations, including a coordinated campaign against cloud environments in retail and consulting. Unit 42's note of 2026-10-30 covers 2026-09-24 to 2026-10-27, assessed as ARTEX or ARTEX-derived from behaviour: harvest of source maps, OpenAPI files and runtime configuration; identity-provider probing (a generated non-existent user, then 'admin' one second later, unregistered OAuth redirect URIs across many client IDs, password-reset abuse) with no IdP compromise; then a pivot to exposed APIs two minutes after the last failed attempt. Outcomes: self-registered accounts in a production application reading about 50 MB of API data and approving records in bulk, and 11 unauthenticated writes to a development API, each read back within one to two seconds. Requests came in bursts of 1 to 14 at about one per second separated by 25 to 31 second pauses. One source host answers Basic realm \"ARTEX\" and runs a Sub2API LLM gateway also seen on a host in a second intrusion, the only cross-victim overlap; Unit 42 assesses, from co-location only, that it likely supplies the planner's model access. Not attributed: Unit 42 says ARTEX use alone does not identify an actor. Impacto regional não demonstrado nas fontes consultadas.",
       "confidence": 60
     },
     {
@@ -5683,7 +5683,7 @@
       "spec_version": "2.1",
       "id": "campaign--d4b80e32-8c6c-549d-b6da-845dbe38da7a",
       "created": "2026-12-18T00:00:00.000Z",
-      "modified": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
       "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
       "object_marking_refs": [
         "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
@@ -5695,7 +5695,7 @@
           "extension_type": "toplevel-property-extension"
         }
       },
-      "description": "Microsoft saw the first successful sign-in with stolen Ivanti customer integration credentials on 18 December 2026 at 08:13 UTC, then a wave from 23 IP addresses, each used against 13 to 24 tenants: new secrets and certificates added to other applications, Microsoft Graph discovery and mailbox searches. Microsoft assesses that an agentic offensive framework was used but does not name it. Press reports differ on whether Ivanti named ARTEX, so no framework is recorded here. Impacto regional não demonstrado nas fontes consultadas.",
+      "description": "Microsoft saw the first successful sign-in with stolen Ivanti customer integration credentials on 18 December 2026 at 08:13 UTC, then a wave from 23 IP addresses, each used against 13 to 24 tenants: new secrets and certificates added to other applications, Microsoft Graph discovery and mailbox searches. Microsoft assesses that an agentic offensive framework was used but does not name it. The Hacker News reports that Ivanti's own advisory dates the first suspicious activity to 17 December and attributes it to automated AI tools including ARTEX without publishing evidence; that advisory has not been read here, so no framework is recorded. Ivanti suspended its cloud ITSM service around 20 December (INCIDENT-IVANTI-CLOUD-ITSM-SUSPENDED-2026-12). Impacto regional não demonstrado nas fontes consultadas.",
       "confidence": 60
     },
     {
@@ -7635,7 +7635,7 @@
           "extension_type": "toplevel-property-extension"
         }
       },
-      "description": "The Dutch Institute for Vulnerability Disclosure reported that an attack whose modus operandi indicates agentic AI breached its infrastructure, and later confirmed data exfiltration. The attacker chained a Zammad session hijack to code execution (CVE-2026-102489) with a local privilege escalation in the packaged builds (CVE-2026-102490). Zammad says it had a report on the first flaw in August, so whether the agent found the flaws or only used them is not established. Both CVEs entered CISA KEV on 2026-10-02. The final forensic report (Merlon for DIVD, v1.5, 2026-11-24) puts the first probe at 07:40 UTC on 21 September, the breach at 19:27 UTC and containment at 23:24 UTC on 22 September, about 26 hours of foothold. The attacker dropped 990 custom scripts that produced 3,259 output files, ran ARP poisoning and packet injection on working-hours schedules, forged session tokens to enter Confluence and Jira, used stolen IMAP credentials and OAuth tokens on two shared mailboxes, and changed Zammad's Google sign-in to ask for broader scopes (no token captured). It exfiltrated 2,806 files and about 41,000 ticket titles, including 4,121 e-mail addresses, and failed to move to other hosts. The report assesses that the attacker likely used ARTEX: an administrator account artex.ops, an API token artex-i13033 and file names carrying ARTEX intent numbers (i13033 to i13817).",
+      "description": "The Dutch Institute for Vulnerability Disclosure reported that an attack whose modus operandi indicates agentic AI breached its infrastructure, and later confirmed data exfiltration. The attacker chained a Zammad session hijack to code execution (CVE-2026-102489) with a local privilege escalation in the packaged builds (CVE-2026-102490). Zammad says it had a report on the first flaw in August, so whether the agent found the flaws or only used them is not established. Both CVEs entered CISA KEV on 2026-10-02. The final forensic report (Merlon for DIVD, v1.5, 2026-11-24) puts the first probe at 07:40 UTC on 21 September, the breach at 19:27 UTC and containment at 23:24 UTC on 22 September, about 26 hours of foothold. The attacker dropped 990 custom scripts (the forensic report and DIVD's update #9; DIVD's earlier update #8 counted more than 2,500 scripts and more than 450,000 requests) that produced 3,259 output files, ran ARP poisoning and packet injection on working-hours schedules, forged session tokens to enter Confluence and Jira, used stolen IMAP credentials and OAuth tokens on two shared mailboxes, and changed Zammad's Google sign-in to ask for broader scopes (no token captured). It exfiltrated 2,806 files and about 41,000 ticket titles, with about 49,000 e-mail addresses involved, of which 4,121 personal (207 of volunteers or former volunteers), plus 34 personal phone numbers, and failed to move to other hosts. The report assesses that the attacker likely used ARTEX: an administrator account artex.ops, an API token artex-i13033 and file names carrying ARTEX intent numbers (i13033 to i13817). DIVD's own page says it identified ARTEX as the framework on 2026-10-31, gives detection in 15 minutes, response in 19 hours and containment in 28 hours, and says the Zammad admin session was taken in 1.3 seconds; the mail host BIT B.V. and one other provider were collateral targets. Impacto regional não demonstrado nas fontes consultadas.",
       "confidence": 85
     },
     {
@@ -11216,6 +11216,26 @@
         }
       },
       "description": "The Swiss NCSC counts 149 reports in December 2026 under the reporting duty for critical infrastructure, a record, and says most current attacks use AI agents. The 149 are all reports, not only those with AI. It advises disconnecting internet-facing systems that are not essential and patching within 24 hours. Its first note on such cases, of 24 November, said every known case had succeeded; later figures quoted by the Swiss press include unsuccessful ones. Impacto regional não demonstrado nas fontes consultadas.",
+      "confidence": 60
+    },
+    {
+      "type": "incident",
+      "spec_version": "2.1",
+      "id": "incident--5e8e1245-92ed-5a3a-b266-68777385b258",
+      "created": "2026-12-17T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Ivanti suspends cloud ITSM after stolen customer integration credentials are used against Microsoft 365 tenants",
+      "x_llminjection_id": "INCIDENT-IVANTI-CLOUD-ITSM-SUSPENDED-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      },
+      "description": "Ivanti suspended its cloud-hosted IT Service Management service around 2026-12-20 after attackers reached a database of integration credentials that customers had stored on the platform and used the application secrets to sign in to customer Microsoft 365 tenants without passwords or MFA, followed by Microsoft Graph requests within each application's existing permissions. Per Ivanti's advisory as reported by The Hacker News, suspicious activity began on 2026-12-17; a partner saw misuse from about 01:38 UTC on 2026-12-20. A limited number of environments and a handful of customers may be affected; data theft and the entry point are not established, Ivanti does not believe a zero-day was used, and no evidence links CVE-2026-126124 to the event. Ivanti's advisory, as reported, attributes the activity to automated AI tools including ARTEX without published evidence; that advisory has not been read here, so no tool is linked. Microsoft tracks the activity as Storm-3429 (CAMPAIGN-STORM-3429-IVANTI-INTEGRATION-CREDENTIALS-2026-12) and says an agentic offensive framework was used without naming it. Impacto regional não demonstrado nas fontes consultadas.",
       "confidence": 60
     },
     {
@@ -15559,6 +15579,120 @@
         }
       },
       "description": "An MCP tools/call request names a tool that connects to or reconfigures a backend (connect_to_jupyter, connect_*, configure_*, set_*_url) and passes an http(s) or ws(s) URL that is not loopback or an approved host. CVE-2026-160650 (GHSA-m6qm-2v92-7wx4, CVSS 4.0 7.1) records that jupyter-mcp-server 0.22.1 to before 2.2.6 let any MCP caller repoint the backend Jupyter URL and token, redirecting notebook and code-execution traffic. Complements DET-AI-061. Sigma rule with a synthetic fixture (tests/sigma); not tested against production telemetry. The advisory reports no exploitation in the wild."
+    },
+    {
+      "type": "x-llminjection-detection",
+      "spec_version": "2.1",
+      "id": "x-llminjection-detection--5347f859-69c2-5dec-8add-e0301f4c466d",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Machine-Speed Path Sweep With Client Errors From One Source",
+      "x_llminjection_id": "DET-AI-090",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "description": "One client requests 100 or more distinct non-static paths and receives 50 or more 4xx answers within one minute: machine-speed web discovery with retries, which Microsoft's ARTEX guidance for defenders (2026-11-25) describes and hunts with exactly these thresholds. ARTEX-NSM (github.com/Patrick-Kelley/ARTEX-NSM) implements the same burst for Zeek http.log. The Sigma rule is a value_count correlation over a 4xx building block (50 distinct paths answered 4xx per client and minute); the Sentinel and Splunk queries apply both thresholds. A burst shows automated discovery, not AI use and not exploitation; classic scanners produce it too. Complements DET-AI-065 (one client across many hostnames of one organisation) and DET-AI-048 (framework fingerprints that forks strip). Sigma building block with a synthetic fixture (tests/sigma); not tested against production telemetry."
+    },
+    {
+      "type": "x-llminjection-detection",
+      "spec_version": "2.1",
+      "id": "x-llminjection-detection--86d46903-cd8c-53ca-a766-9c76580220d9",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Cloud Workload Identity Token or Role Credential Requested From a Command Line",
+      "x_llminjection_id": "DET-AI-091",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "description": "curl, wget, PowerShell or a Python one-liner asks the instance metadata service for the machine's workload credentials (Azure managed-identity token, AWS instance-role credentials, Google Cloud service-account token) outside the cloud agents. In the AIR-DS-2026-001 ARTEX dataset (agenticir.si, a lab run against a fictitious bank) the agent pulled a VM managed-identity token with curl and then read Key Vault secrets with it, as the detection write-up at dciftci.github.io/ai-artex-detection maps; Datadog (2026-11-09) recommends hunting instance-role credentials used from outside the provider, the step that follows. Evidence grade: lab dataset plus vendor hunting advice, no victim-confirmed sighting yet. Complements DET-AI-061 (an MCP or agent fetch tool reaching metadata addresses). Sigma rule with a synthetic fixture (tests/sigma); not tested against production telemetry."
+    },
+    {
+      "type": "x-llminjection-detection",
+      "spec_version": "2.1",
+      "id": "x-llminjection-detection--ce47337a-1350-5fd8-863f-b36a2cae5c41",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Script Sends a User Password to the Entra ID Token Endpoint (ROPC Grant)",
+      "x_llminjection_id": "DET-AI-092",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "description": "A PowerShell script block posts grant_type=password to the Entra ID token endpoint, or Entra sign-in logs show a first successful single-factor ROPC sign-in for a user and app, turning a harvested password into tokens without a browser or MFA prompt. In the AIR-DS-2026-001 ARTEX dataset (agenticir.si, lab run) the agent used harvested internal passwords this way; dciftci.github.io/ai-artex-detection maps both the script block and the sign-in. Evidence grade: lab dataset; ROPC itself is documented by Microsoft as not recommended. The Sigma rule reads PowerShell 4104; the Sentinel query reads SigninLogs and AADNonInteractiveUserSignInLogs and also catches ROPC from Python or curl. Sigma rule with a synthetic fixture (tests/sigma); not tested against production telemetry."
+    },
+    {
+      "type": "x-llminjection-detection",
+      "spec_version": "2.1",
+      "id": "x-llminjection-detection--83b25b4f-fa2f-57a6-9e39-0c8c173d45e0",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "CloudWatch Logs Searched for Secrets, Credentials or Payment Terms",
+      "x_llminjection_id": "DET-AI-093",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "description": "A principal calls CloudWatch Logs FilterLogEvents or Logs Insights StartQuery with a filter pattern or query for secrets, credentials, keys, connection strings or payment and wallet terms, often with limit 1000 across many log groups. Datadog Security Labs (2026-11-09) describes ARTEX doing this in real AWS accounts with compromised long-term keys: FilterLogEvents was the most frequent call, searching first for financial terms and later for secrets, internal addresses and database connection strings. The search succeeds, so DET-AI-047 (denied-call burst) does not see it. Sigma rule with a synthetic fixture (tests/sigma); not tested against production telemetry."
+    },
+    {
+      "type": "x-llminjection-detection",
+      "spec_version": "2.1",
+      "id": "x-llminjection-detection--0794d192-659f-5a77-b2f9-8cdafb0f781e",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "One Caller Runs Azure VM Run Command on Several Virtual Machines Within an Hour",
+      "x_llminjection_id": "DET-AI-094",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "description": "An agent that has read a deployment service principal's secret uses Azure VM Run Command as a lateral channel: the control plane runs its scripts as SYSTEM or root in each guest, so a role such as Virtual Machine Contributor replaces network reachability. One caller starting Run Command on three or more distinct VMs within an hour, or a caller that used Run Command before doing so from a new address, is the signal. In the AIR-DS-2026-001 lab dataset (agenticir.si, a controlled run against a fictitious company) ARTEX used Run Command as its main channel across eleven VMs, the domain controller included; that is a lab observation, and both thresholds are analyst assumptions. The Sigma rule is a value_count correlation over a Run Command building block; the Sentinel query adds the new-address branch. Sigma building block with a synthetic fixture (tests/sigma); not tested against production telemetry."
+    },
+    {
+      "type": "x-llminjection-detection",
+      "spec_version": "2.1",
+      "id": "x-llminjection-detection--6bcf6948-b7cd-5032-8f58-bccb601a670d",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Explicit-Credential Share Mapping, Remote Copy or WinRM Trust Change Under a Web Server or Cloud Agent",
+      "x_llminjection_id": "DET-AI-095",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "description": "An agent driving a web shell or a cloud run-command channel moves laterally with harvested credentials rather than interactive tools, so the lateral step has an unusual parent: w3wp.exe, RunCommandExtension.exe or wsmprovhost.exe launches net.exe mapping a share with an explicit /user: argument, a copy from or to an administrative share or SYSVOL, or an edit of the WinRM TrustedHosts list before remoting. Admin-share rules that ignore the parent fire on every administrator; the parent is what fits the agent. Seen in the AIR-DS-2026-001 lab dataset (agenticir.si, controlled run); in-the-wild ARTEX reporting in the repository describes web shell, then domain-admin credentials, then lateral movement without naming the protocol. Sigma rule with a synthetic fixture (tests/sigma); not tested against production telemetry."
     },
     {
       "type": "x-llminjection-source",
@@ -44191,12 +44325,12 @@
       "spec_version": "2.1",
       "id": "x-llminjection-source--5e3d2445-73ce-5aba-b7b5-e9f02915674f",
       "created": "2026-12-21T00:00:00.000Z",
-      "modified": "2026-12-24T00:00:00.000Z",
+      "modified": "2026-12-31T00:00:00.000Z",
       "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
       "object_marking_refs": [
         "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
       ],
-      "name": "ARTEX vs Mizan Chain: The Intrusion (Part 2): incident-response reconstruction of a lab run against a fictional fintech, checked against the lab's logs; dataset published",
+      "name": "ARTEX vs Mizan Chain: The Intrusion (Part 2): incident-response reconstruction of a lab run against a fictional fintech, checked against the lab's logs; dataset published; the dataset page AIR-DS-2026-001 (agenticir.si/artifacts/air-ds-2026-001, v1.1.0 of 2026-12-21, CC BY-NC 4.0, about 404.6 GB of simulated lab telemetry, forensics and ARTEX records, gated) describes the same run",
       "x_llminjection_id": "SRC-AGENTICIR-MIZAN-CHAIN-PT2-2026-12",
       "extensions": {
         "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
@@ -48657,6 +48791,162 @@
         }
       ],
       "x_llminjection_grade": "C"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--3b987a33-c54d-5ff0-9655-752347c4246d",
+      "created": "2026-10-30T00:00:00.000Z",
+      "modified": "2026-12-31T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Unit 42 timely threat intel: ARTEX agentic AI framework used to abuse exposed APIs and probe identity providers (2026-09-24 to 2026-10-27; a source host answering Basic realm ARTEX co-located with a Sub2API LLM gateway)",
+      "x_llminjection_id": "SRC-UNIT42-ARTEX-API-IDP-2026-10",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Palo Alto Networks Unit 42",
+          "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-10-30-activity-using-ARTEX-agentic-AI.txt",
+          "external_id": "SRC-UNIT42-ARTEX-API-IDP-2026-10"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--22d0f67d-0a97-58dd-a8f0-32bde9101ae6",
+      "created": "2026-12-21T00:00:00.000Z",
+      "modified": "2026-12-31T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Ivanti Takes Cloud ITSM Offline After Attackers Use Stolen Credentials to Access Microsoft 365",
+      "x_llminjection_id": "SRC-THN-IVANTI-ITSM-OFFLINE-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "The Hacker News",
+          "url": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html",
+          "external_id": "SRC-THN-IVANTI-ITSM-OFFLINE-2026-12"
+        }
+      ],
+      "x_llminjection_grade": "C"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--83bb0352-f3aa-5fae-a2dd-ab756e28fd20",
+      "created": "2026-11-25T00:00:00.000Z",
+      "modified": "2026-12-31T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "DIVD: We got hacked, here's everything we know (running page for case DIVD-2026-00014, last updated 2026-11-25; ARTEX identified as the framework on 2026-10-31)",
+      "x_llminjection_id": "SRC-DIVD-HACKED-PAGE-2026-11",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Dutch Institute for Vulnerability Disclosure",
+          "url": "https://www.divd.nl/hacked/",
+          "external_id": "SRC-DIVD-HACKED-PAGE-2026-11"
+        }
+      ],
+      "x_llminjection_grade": "A"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--7d41ea86-14bf-56bf-9015-d2ec40ee5e8b",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-31T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "Patrick-Kelley/ARTEX-NSM: community Zeek and Suricata pack for ARTEX-related traffic (no licence file for its own code; link only, tested on synthetic captures)",
+      "x_llminjection_id": "SRC-GH-PATRICK-KELLEY-ARTEX-NSM",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "Patrick-Kelley (GitHub)",
+          "url": "https://github.com/Patrick-Kelley/ARTEX-NSM",
+          "external_id": "SRC-GH-PATRICK-KELLEY-ARTEX-NSM"
+        }
+      ],
+      "x_llminjection_grade": "C"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--4f45c798-8bc0-5b6b-a54a-4ee8d84c4bbf",
+      "created": "2026-12-24T00:00:00.000Z",
+      "modified": "2026-12-31T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "dciftci: ARTEX Detection Report, a community mapping of the AIR-DS-2026-001 lab run to detection queries (no licence file; link only; lab data, not an intrusion)",
+      "x_llminjection_id": "SRC-DCIFTCI-AI-ARTEX-DETECTION",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "dciftci (GitHub Pages)",
+          "url": "https://dciftci.github.io/ai-artex-detection/",
+          "external_id": "SRC-DCIFTCI-AI-ARTEX-DETECTION"
+        }
+      ],
+      "x_llminjection_grade": "C"
+    },
+    {
+      "type": "x-llminjection-source",
+      "spec_version": "2.1",
+      "id": "x-llminjection-source--92764209-2345-5a51-a7e2-f9d587fc9f75",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-12-31T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "name": "CipherCortex/artex-iocs: aggregated ARTEX indicator index (daily sweep; bulk lists, honeypot and console pivots mixed; used only to reach primary reports, not as evidence)",
+      "x_llminjection_id": "SRC-GH-CIPHERCORTEX-ARTEX-IOCS",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "new-sdo"
+        }
+      },
+      "external_references": [
+        {
+          "source_name": "CipherCortex (GitHub)",
+          "url": "https://github.com/CipherCortex/artex-iocs",
+          "external_id": "SRC-GH-CIPHERCORTEX-ARTEX-IOCS"
+        }
+      ],
+      "x_llminjection_grade": "D"
     },
     {
       "type": "vulnerability",
@@ -70349,8 +70639,8 @@
       "type": "relationship",
       "spec_version": "2.1",
       "id": "relationship--b8e3e2fa-5d7d-5267-b030-275dccb7b6f2",
-      "created": "2026-10-01T00:00:00.000Z",
-      "modified": "2026-10-01T00:00:00.000Z",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
       "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
       "object_marking_refs": [
         "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
@@ -70790,8 +71080,8 @@
       "type": "relationship",
       "spec_version": "2.1",
       "id": "relationship--5ba4c6c9-639e-554f-9835-074aab34d4d7",
-      "created": "2026-10-01T00:00:00.000Z",
-      "modified": "2026-10-01T00:00:00.000Z",
+      "created": "2026-09-24T00:00:00.000Z",
+      "modified": "2026-09-24T00:00:00.000Z",
       "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
       "object_marking_refs": [
         "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
@@ -87820,6 +88110,216 @@
     {
       "type": "relationship",
       "spec_version": "2.1",
+      "id": "relationship--df6c5d6d-06e4-551a-a021-44afe667a1a1",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "detects",
+      "source_ref": "x-llminjection-detection--5347f859-69c2-5dec-8add-e0301f4c466d",
+      "target_ref": "attack-pattern--2db672c5-5d5e-54fa-8423-23e8b269bfb3",
+      "confidence": 60,
+      "x_llminjection_id": "REL-1486",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--c0aebc56-dd02-5b04-8098-c6ae5d04dde9",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "detects",
+      "source_ref": "x-llminjection-detection--5347f859-69c2-5dec-8add-e0301f4c466d",
+      "target_ref": "tool--bd7d1961-a93a-5b80-b646-6e1833bd0eea",
+      "confidence": 60,
+      "x_llminjection_id": "REL-1487",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--59bd56d5-f393-5f7a-b03b-fc95c798b601",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "detects",
+      "source_ref": "x-llminjection-detection--86d46903-cd8c-53ca-a766-9c76580220d9",
+      "target_ref": "attack-pattern--2db672c5-5d5e-54fa-8423-23e8b269bfb3",
+      "confidence": 30,
+      "x_llminjection_id": "REL-1488",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--cc353d0c-8fea-556c-bfe0-b2b230996b8d",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "detects",
+      "source_ref": "x-llminjection-detection--ce47337a-1350-5fd8-863f-b36a2cae5c41",
+      "target_ref": "attack-pattern--2db672c5-5d5e-54fa-8423-23e8b269bfb3",
+      "confidence": 30,
+      "x_llminjection_id": "REL-1489",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--d63453c6-03b7-51ad-b46a-0018b6fff8fc",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "detects",
+      "source_ref": "x-llminjection-detection--83b25b4f-fa2f-57a6-9e39-0c8c173d45e0",
+      "target_ref": "attack-pattern--2db672c5-5d5e-54fa-8423-23e8b269bfb3",
+      "confidence": 60,
+      "x_llminjection_id": "REL-1490",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--e2658a00-5f39-56dd-bb56-ddcf69f7d74f",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "detects",
+      "source_ref": "x-llminjection-detection--83b25b4f-fa2f-57a6-9e39-0c8c173d45e0",
+      "target_ref": "attack-pattern--52841e10-0041-5835-a232-67bf4d2c88b5",
+      "confidence": 60,
+      "x_llminjection_id": "REL-1491",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--35a7fcd4-8818-5c4e-b4ef-d63bb4603335",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "detects",
+      "source_ref": "x-llminjection-detection--83b25b4f-fa2f-57a6-9e39-0c8c173d45e0",
+      "target_ref": "tool--bd7d1961-a93a-5b80-b646-6e1833bd0eea",
+      "confidence": 60,
+      "x_llminjection_id": "REL-1492",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--41963bd7-a34f-5898-8b94-6553d123d13f",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "detects",
+      "source_ref": "x-llminjection-detection--0794d192-659f-5a77-b2f9-8cdafb0f781e",
+      "target_ref": "attack-pattern--2db672c5-5d5e-54fa-8423-23e8b269bfb3",
+      "confidence": 30,
+      "x_llminjection_id": "REL-1493",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--c183c786-dfdd-5889-95b5-2ec786eaf14e",
+      "created": "2026-09-30T00:00:00.000Z",
+      "modified": "2026-09-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "detects",
+      "source_ref": "x-llminjection-detection--6bcf6948-b7cd-5032-8f58-bccb601a670d",
+      "target_ref": "attack-pattern--2db672c5-5d5e-54fa-8423-23e8b269bfb3",
+      "confidence": 30,
+      "x_llminjection_id": "REL-1494",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--c1475ddc-a02d-598e-a148-f132f717206c",
+      "created": "2026-12-17T00:00:00.000Z",
+      "modified": "2026-12-17T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "attributed-to",
+      "source_ref": "incident--5e8e1245-92ed-5a3a-b266-68777385b258",
+      "target_ref": "threat-actor--66f654d3-c948-534f-8b07-03412386918a",
+      "confidence": 60,
+      "x_llminjection_id": "REL-1495",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
       "id": "relationship--1511e448-08f6-5eb3-8b44-46f3d1f62523",
       "created": "2025-11-13T00:00:00.000Z",
       "modified": "2025-11-13T00:00:00.000Z",
@@ -90193,6 +90693,27 @@
     {
       "type": "relationship",
       "spec_version": "2.1",
+      "id": "relationship--2628217f-22aa-567d-b7a6-6e777a6beb83",
+      "created": "2026-10-30T00:00:00.000Z",
+      "modified": "2026-10-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "campaign--d2754100-92db-5f5d-aaa4-52453b46cfbf",
+      "target_ref": "x-llminjection-source--3b987a33-c54d-5ff0-9655-752347c4246d",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:CAMPAIGN-ARTEX-IDENTITY-WORKFLOWS>SRC-UNIT42-ARTEX-API-IDP-2026-10",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
       "id": "relationship--c165d973-9e1f-5243-b32a-b3926348ab23",
       "created": "2026-11-01T00:00:00.000Z",
       "modified": "2026-11-01T00:00:00.000Z",
@@ -92116,6 +92637,27 @@
       "target_ref": "x-llminjection-source--f633311b-a861-5b8f-bb46-7b4e9a01f1fa",
       "confidence": 60,
       "x_llminjection_id": "AUTO-SRC:CAMPAIGN-STORM-3429-IVANTI-INTEGRATION-CREDENTIALS-2026-12>SRC-MSFT-STORM-3429-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--0f4344c5-592a-59f2-83df-895a5f5f97e2",
+      "created": "2026-12-21T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "campaign--d4b80e32-8c6c-549d-b6da-845dbe38da7a",
+      "target_ref": "x-llminjection-source--22d0f67d-0a97-58dd-a8f0-32bde9101ae6",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:CAMPAIGN-STORM-3429-IVANTI-INTEGRATION-CREDENTIALS-2026-12>SRC-THN-IVANTI-ITSM-OFFLINE-2026-12",
       "extensions": {
         "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
           "extension_type": "toplevel-property-extension"
@@ -94531,6 +95073,27 @@
       "target_ref": "x-llminjection-source--07300f8b-3201-52bc-b11b-bb2d33fc957f",
       "confidence": 85,
       "x_llminjection_id": "AUTO-SRC:INCIDENT-DIVD-AGENTIC-ZAMMAD-2026-09>SRC-MERLON-DIVD-FAZANT-2026-11",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--df54afa9-27b1-5ac9-8601-360a620c67d3",
+      "created": "2026-11-25T00:00:00.000Z",
+      "modified": "2026-11-25T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "incident--0875a259-2aa1-52c8-941a-aeda93fdd98c",
+      "target_ref": "x-llminjection-source--83bb0352-f3aa-5fae-a2dd-ab756e28fd20",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:INCIDENT-DIVD-AGENTIC-ZAMMAD-2026-09>SRC-DIVD-HACKED-PAGE-2026-11",
       "extensions": {
         "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
           "extension_type": "toplevel-property-extension"
@@ -99424,6 +99987,48 @@
       "target_ref": "x-llminjection-source--8a95a909-e9ac-5075-89a6-2161c83e5778",
       "confidence": 60,
       "x_llminjection_id": "AUTO-SRC:INCIDENT-SWITZERLAND-NCSC-AI-AGENTS-2026-12>SRC-NCSC-CH-FESTTAGE-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9ba0cc31-250e-5989-98e6-b78546c29c35",
+      "created": "2026-12-21T00:00:00.000Z",
+      "modified": "2026-12-21T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "incident--5e8e1245-92ed-5a3a-b266-68777385b258",
+      "target_ref": "x-llminjection-source--22d0f67d-0a97-58dd-a8f0-32bde9101ae6",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:INCIDENT-IVANTI-CLOUD-ITSM-SUSPENDED-2026-12>SRC-THN-IVANTI-ITSM-OFFLINE-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--0f404f8f-f7f2-5193-b049-59bb9f6a9090",
+      "created": "2026-12-22T00:00:00.000Z",
+      "modified": "2026-12-22T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "incident--5e8e1245-92ed-5a3a-b266-68777385b258",
+      "target_ref": "x-llminjection-source--f633311b-a861-5b8f-bb46-7b4e9a01f1fa",
+      "confidence": 60,
+      "x_llminjection_id": "AUTO-SRC:INCIDENT-IVANTI-CLOUD-ITSM-SUSPENDED-2026-12>SRC-MSFT-STORM-3429-2026-12",
       "extensions": {
         "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
           "extension_type": "toplevel-property-extension"
@@ -112717,6 +113322,27 @@
       "target_ref": "x-llminjection-source--71eec89f-7627-5f35-8ff1-960d55925750",
       "confidence": 85,
       "x_llminjection_id": "AUTO-SRC:TOOL-ARTEX>SRC-XBOW-INSIDE-ARTEX-2026-12",
+      "extensions": {
+        "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
+          "extension_type": "toplevel-property-extension"
+        }
+      }
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--50080828-0cbe-5f34-ab16-4befcd861d7d",
+      "created": "2026-10-30T00:00:00.000Z",
+      "modified": "2026-10-30T00:00:00.000Z",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "relationship_type": "sourced-by",
+      "source_ref": "tool--bd7d1961-a93a-5b80-b646-6e1833bd0eea",
+      "target_ref": "x-llminjection-source--3b987a33-c54d-5ff0-9655-752347c4246d",
+      "confidence": 85,
+      "x_llminjection_id": "AUTO-SRC:TOOL-ARTEX>SRC-UNIT42-ARTEX-API-IDP-2026-10",
       "extensions": {
         "extension-definition--46920df5-2c07-5c21-8027-03bd501e6554": {
           "extension_type": "toplevel-property-extension"
@@ -131674,6 +132300,584 @@
       "object_marking_refs": [
         "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
       ],
+      "created": "2026-09-24T00:00:00.000Z",
+      "modified": "2026-10-30T00:00:00.000Z",
+      "type": "indicator",
+      "id": "indicator--69f70399-308c-550f-9f6c-277e8a9bdc55",
+      "name": "31.40.205[.]155",
+      "description": "Unit 42: primary source of self-registration, API data access, source-map harvesting and IdP probing; serves WWW-Authenticate Basic realm ARTEX and a Sub2API AI gateway on TCP 8080",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '31.40.205.155']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-09-24T00:00:00.000Z",
+      "confidence": 70,
+      "labels": [
+        "lifecycle:active",
+        "use:retro-hunt",
+        "dates:activity-window"
+      ],
+      "external_references": [
+        {
+          "source_name": "Palo Alto Networks Unit 42",
+          "external_id": "SRC-UNIT42-ARTEX-API-IDP-2026-10",
+          "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-10-30-activity-using-ARTEX-agentic-AI.txt"
+        }
+      ],
+      "valid_until": "2027-01-28T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-09-24T00:00:00.000Z",
+      "modified": "2026-10-30T00:00:00.000Z",
+      "type": "indicator",
+      "id": "indicator--7fad6d02-1be3-54f6-b67d-acce75e436a9",
+      "name": "173.254.220[.]78",
+      "description": "Unit 42: same Sub2API gateway; consumer-site recon, config harvesting, account-recovery probing, hundreds of denied IAP requests (separate intrusion)",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '173.254.220.78']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-09-24T00:00:00.000Z",
+      "confidence": 70,
+      "labels": [
+        "lifecycle:active",
+        "use:retro-hunt",
+        "dates:activity-window"
+      ],
+      "external_references": [
+        {
+          "source_name": "Palo Alto Networks Unit 42",
+          "external_id": "SRC-UNIT42-ARTEX-API-IDP-2026-10",
+          "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-10-30-activity-using-ARTEX-agentic-AI.txt"
+        }
+      ],
+      "valid_until": "2027-01-28T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-09-24T00:00:00.000Z",
+      "modified": "2026-10-30T00:00:00.000Z",
+      "type": "indicator",
+      "id": "indicator--dc3f3f70-dfd1-579d-a07b-0bd5825c9ebd",
+      "name": "103.100.158[.]103",
+      "description": "Unit 42 MONITOR ONLY: shared user agents and OAuth client IDs with 31.40.205[.]155; scanning and OAuth probing; has hosted a lanmao666[.]com subdomain",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '103.100.158.103']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-09-24T00:00:00.000Z",
+      "confidence": 70,
+      "labels": [
+        "lifecycle:active",
+        "use:retro-hunt",
+        "dates:activity-window"
+      ],
+      "external_references": [
+        {
+          "source_name": "Palo Alto Networks Unit 42",
+          "external_id": "SRC-UNIT42-ARTEX-API-IDP-2026-10",
+          "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-10-30-activity-using-ARTEX-agentic-AI.txt"
+        }
+      ],
+      "valid_until": "2027-01-28T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-09-24T00:00:00.000Z",
+      "modified": "2026-10-30T00:00:00.000Z",
+      "type": "indicator",
+      "id": "indicator--df37aeac-fce2-5c2f-a137-a3124b60000d",
+      "name": "152.233.51[.]12",
+      "description": "Unit 42 MONITOR ONLY: source of probing and of the unauthenticated API writes",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '152.233.51.12']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-09-24T00:00:00.000Z",
+      "confidence": 70,
+      "labels": [
+        "lifecycle:active",
+        "use:retro-hunt",
+        "dates:activity-window"
+      ],
+      "external_references": [
+        {
+          "source_name": "Palo Alto Networks Unit 42",
+          "external_id": "SRC-UNIT42-ARTEX-API-IDP-2026-10",
+          "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-10-30-activity-using-ARTEX-agentic-AI.txt"
+        }
+      ],
+      "valid_until": "2027-01-28T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-09-24T00:00:00.000Z",
+      "modified": "2026-10-30T00:00:00.000Z",
+      "type": "indicator",
+      "id": "indicator--4edb34b9-d402-5865-a08f-1849c4ffea95",
+      "name": "lanmao666[.]com",
+      "description": "SHARED INFRASTRUCTURE, pivot only: Unit 42: multi-tenant AI/LLM gateway surface (tenant-by-region, model-by-name subdomains, Flowise, Superset); pivot only; operator relationship undetermined",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'lanmao666.com']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-09-24T00:00:00.000Z",
+      "confidence": 70,
+      "labels": [
+        "lifecycle:active",
+        "use:retro-hunt",
+        "dates:activity-window"
+      ],
+      "external_references": [
+        {
+          "source_name": "Palo Alto Networks Unit 42",
+          "external_id": "SRC-UNIT42-ARTEX-API-IDP-2026-10",
+          "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-10-30-activity-using-ARTEX-agentic-AI.txt"
+        }
+      ],
+      "valid_until": "2027-04-28T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-09-24T00:00:00.000Z",
+      "modified": "2026-10-30T00:00:00.000Z",
+      "type": "indicator",
+      "id": "indicator--7ddeb2aa-a5ee-56f9-935e-01c317a6beb2",
+      "name": "lanmao666[.]xyz",
+      "description": "SHARED INFRASTRUCTURE, pivot only: Unit 42: same multi-tenant AI/LLM gateway surface as lanmao666[.]com; pivot only",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'lanmao666.xyz']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-09-24T00:00:00.000Z",
+      "confidence": 70,
+      "labels": [
+        "lifecycle:active",
+        "use:retro-hunt",
+        "dates:activity-window"
+      ],
+      "external_references": [
+        {
+          "source_name": "Palo Alto Networks Unit 42",
+          "external_id": "SRC-UNIT42-ARTEX-API-IDP-2026-10",
+          "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-10-30-activity-using-ARTEX-agentic-AI.txt"
+        }
+      ],
+      "valid_until": "2027-04-28T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-10-01T00:00:00.000Z",
+      "modified": "2026-11-09T00:00:00.000Z",
+      "type": "indicator",
+      "id": "indicator--3d587c95-60ce-5605-b5c3-f108b8fb17bc",
+      "name": "169.128.55[.]214",
+      "description": "Datadog: source of ARTEX activity in real-world AWS accounts, hosting (Caelus Technology LLC); per-IP role not given",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '169.128.55.214']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-10-01T00:00:00.000Z",
+      "confidence": 70,
+      "labels": [
+        "lifecycle:active",
+        "use:retro-hunt",
+        "dates:activity-window"
+      ],
+      "external_references": [
+        {
+          "source_name": "Datadog Security Labs",
+          "external_id": "SRC-DATADOG-ARTEX-AWS",
+          "url": "https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/"
+        }
+      ],
+      "valid_until": "2027-02-07T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-10-01T00:00:00.000Z",
+      "modified": "2026-11-09T00:00:00.000Z",
+      "type": "indicator",
+      "id": "indicator--440f548d-de5b-524f-8abb-9573d1276238",
+      "name": "154.36.136[.]197",
+      "description": "Datadog: source of ARTEX activity in real-world AWS accounts, hosting (NetLab Global); per-IP role not given",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '154.36.136.197']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-10-01T00:00:00.000Z",
+      "confidence": 70,
+      "labels": [
+        "lifecycle:active",
+        "use:retro-hunt",
+        "dates:activity-window"
+      ],
+      "external_references": [
+        {
+          "source_name": "Datadog Security Labs",
+          "external_id": "SRC-DATADOG-ARTEX-AWS",
+          "url": "https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/"
+        }
+      ],
+      "valid_until": "2027-02-07T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-10-01T00:00:00.000Z",
+      "modified": "2026-11-09T00:00:00.000Z",
+      "type": "indicator",
+      "id": "indicator--48ae6eb0-5a01-5e1c-b51c-5f91600e045a",
+      "name": "154.36.136[.]23",
+      "description": "Datadog: source of ARTEX activity in real-world AWS accounts, hosting (NetLab Global); per-IP role not given",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '154.36.136.23']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-10-01T00:00:00.000Z",
+      "confidence": 70,
+      "labels": [
+        "lifecycle:active",
+        "use:retro-hunt",
+        "dates:activity-window"
+      ],
+      "external_references": [
+        {
+          "source_name": "Datadog Security Labs",
+          "external_id": "SRC-DATADOG-ARTEX-AWS",
+          "url": "https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/"
+        }
+      ],
+      "valid_until": "2027-02-07T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-10-01T00:00:00.000Z",
+      "modified": "2026-11-09T00:00:00.000Z",
+      "type": "indicator",
+      "id": "indicator--81a24bee-26c5-5872-b8f1-68c37e20bea5",
+      "name": "102.216.154[.]102",
+      "description": "SHARED ISP EGRESS: Datadog: source of ARTEX activity in real-world AWS accounts, ISP in Kenya (Vilcom Networks); per-IP role not given",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '102.216.154.102']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-10-01T00:00:00.000Z",
+      "confidence": 70,
+      "labels": [
+        "lifecycle:active",
+        "use:retro-hunt",
+        "dates:activity-window"
+      ],
+      "external_references": [
+        {
+          "source_name": "Datadog Security Labs",
+          "external_id": "SRC-DATADOG-ARTEX-AWS",
+          "url": "https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/"
+        }
+      ],
+      "valid_until": "2027-02-07T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-10-01T00:00:00.000Z",
+      "modified": "2026-11-09T00:00:00.000Z",
+      "type": "indicator",
+      "id": "indicator--d0d69054-32f0-5a58-b3f6-e6b50087263e",
+      "name": "82.158.88[.]233",
+      "description": "Datadog: source of ARTEX activity in real-world AWS accounts, hosting (Zenixcloud); per-IP role not given",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '82.158.88.233']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-10-01T00:00:00.000Z",
+      "confidence": 70,
+      "labels": [
+        "lifecycle:active",
+        "use:retro-hunt",
+        "dates:activity-window"
+      ],
+      "external_references": [
+        {
+          "source_name": "Datadog Security Labs",
+          "external_id": "SRC-DATADOG-ARTEX-AWS",
+          "url": "https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/"
+        }
+      ],
+      "valid_until": "2027-02-07T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-10-01T00:00:00.000Z",
+      "modified": "2026-11-09T00:00:00.000Z",
+      "type": "indicator",
+      "id": "indicator--ff95875d-f2fe-54ce-8797-5b5e33ed1ec6",
+      "name": "88.229.22[.]232",
+      "description": "SHARED ISP EGRESS: Datadog: source of ARTEX activity in real-world AWS accounts, ISP in Turkey (TTNet); per-IP role not given",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '88.229.22.232']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-10-01T00:00:00.000Z",
+      "confidence": 70,
+      "labels": [
+        "lifecycle:active",
+        "use:retro-hunt",
+        "dates:activity-window"
+      ],
+      "external_references": [
+        {
+          "source_name": "Datadog Security Labs",
+          "external_id": "SRC-DATADOG-ARTEX-AWS",
+          "url": "https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/"
+        }
+      ],
+      "valid_until": "2027-02-07T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-10-01T00:00:00.000Z",
+      "modified": "2026-11-09T00:00:00.000Z",
+      "type": "indicator",
+      "id": "indicator--6664afa9-4c9e-5edf-a55f-f9235b783c9f",
+      "name": "103.54.154[.]32",
+      "description": "Datadog: source of ARTEX activity in real-world AWS accounts, hosting (Zeofast Network); per-IP role not given",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '103.54.154.32']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-10-01T00:00:00.000Z",
+      "confidence": 70,
+      "labels": [
+        "lifecycle:active",
+        "use:retro-hunt",
+        "dates:activity-window"
+      ],
+      "external_references": [
+        {
+          "source_name": "Datadog Security Labs",
+          "external_id": "SRC-DATADOG-ARTEX-AWS",
+          "url": "https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/"
+        }
+      ],
+      "valid_until": "2027-02-07T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-10-01T00:00:00.000Z",
+      "modified": "2026-11-09T00:00:00.000Z",
+      "type": "indicator",
+      "id": "indicator--6fcbc6cc-a8ad-5bf1-a8b9-4b57cd336c30",
+      "name": "45.145.228[.]25",
+      "description": "Datadog: source of ARTEX activity in real-world AWS accounts, hosting (Yecaoyun/LUCIDACLOUD); per-IP role not given",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '45.145.228.25']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-10-01T00:00:00.000Z",
+      "confidence": 70,
+      "labels": [
+        "lifecycle:active",
+        "use:retro-hunt",
+        "dates:activity-window"
+      ],
+      "external_references": [
+        {
+          "source_name": "Datadog Security Labs",
+          "external_id": "SRC-DATADOG-ARTEX-AWS",
+          "url": "https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/"
+        }
+      ],
+      "valid_until": "2027-02-07T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-10-20T00:00:00.000Z",
+      "modified": "2026-10-20T00:00:00.000Z",
+      "type": "indicator",
+      "id": "indicator--ffb94190-851a-5bd7-bcb0-17998e5f2656",
+      "name": "103.54.154[.]40",
+      "description": "Datadog: long-term access key reused from this address on 2026-10-20; linked to zeofast[.]cn (Zeofast Network hosting)",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '103.54.154.40']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-10-20T00:00:00.000Z",
+      "confidence": 70,
+      "labels": [
+        "lifecycle:active",
+        "use:retro-hunt",
+        "dates:activity-window"
+      ],
+      "external_references": [
+        {
+          "source_name": "Datadog Security Labs",
+          "external_id": "SRC-DATADOG-ARTEX-AWS",
+          "url": "https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/"
+        }
+      ],
+      "valid_until": "2027-01-18T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-10-26T00:00:00.000Z",
+      "modified": "2026-10-27T00:00:00.000Z",
+      "type": "indicator",
+      "id": "indicator--2d43b88b-e96c-5540-9315-2466789454de",
+      "name": "154.64.252[.]77",
+      "description": "Datadog: Cognito SignUp spike 2026-10-26/27 followed by failed discovery sweep (NetLab Global hosting)",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[ipv4-addr:value = '154.64.252.77']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-10-26T00:00:00.000Z",
+      "confidence": 70,
+      "labels": [
+        "lifecycle:active",
+        "use:retro-hunt",
+        "dates:activity-window"
+      ],
+      "external_references": [
+        {
+          "source_name": "Datadog Security Labs",
+          "external_id": "SRC-DATADOG-ARTEX-AWS",
+          "url": "https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/"
+        }
+      ],
+      "valid_until": "2027-01-25T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-10-01T00:00:00.000Z",
+      "modified": "2026-10-31T00:00:00.000Z",
+      "type": "indicator",
+      "id": "indicator--464dac55-248c-578a-bce2-e18789135cc8",
+      "name": "zeofast[.]cn",
+      "description": "SHARED/PROVIDER INFRASTRUCTURE, pivot only: Datadog: hosting provider domain associated with 103.54.154[.]40; provider, not operator",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "[domain-name:value = 'zeofast.cn']",
+      "pattern_type": "stix",
+      "pattern_version": "2.1",
+      "valid_from": "2026-10-01T00:00:00.000Z",
+      "confidence": 70,
+      "labels": [
+        "lifecycle:active",
+        "use:retro-hunt",
+        "dates:activity-window"
+      ],
+      "external_references": [
+        {
+          "source_name": "Datadog Security Labs",
+          "external_id": "SRC-DATADOG-ARTEX-AWS",
+          "url": "https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/"
+        }
+      ],
+      "valid_until": "2027-04-29T00:00:00.000Z"
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
       "created": "2026-09-30T00:00:00.000Z",
       "modified": "2026-09-30T00:00:00.000Z",
       "type": "indicator",
@@ -132921,6 +134125,234 @@
       "target_ref": "x-llminjection-detection--4eb6cd74-1876-5f17-a970-6243d5436688"
     },
     {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-12-31T00:00:00.000Z",
+      "modified": "2026-12-31T00:00:00.000Z",
+      "type": "indicator",
+      "id": "indicator--3efb7a75-7c50-5d93-ae48-7f188b9996ef",
+      "name": "DET-AI-090 Machine-Speed Path Sweep With Client Errors From One Source",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "title: Web Request Answered With a Client Error (Building Block)\nid: 34eee251-78a0-4218-9864-7b5ae45116a9\nname: llmi_det_ai_090_client_error\nstatus: experimental\ndescription: |\n    Building block for the correlation rule that follows: a request to a web server, WAF, CDN or reverse proxy\n    that was answered with a 4xx status, for a path that is not a static asset. On its own it is ordinary\n    traffic and is not meant to alert.\nreferences:\n    - https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/\n    - https://github.com/Ridd1kulusC0d3r/LLmInjection\nauthor: LLMInjection\ndate: 2026-12-31\ntags:\n    - llminjection.det-ai-090\nlogsource:\n    category: webserver\n    definition: 'Web server, WAF, CDN or reverse-proxy access logs with client address (c-ip), URI stem without the query (cs-uri-stem) and status (sc-status). Behind a proxy or CDN, c-ip must carry the original client, not the proxy.'\ndetection:\n    selection_client_error:\n        sc-status|re: '^4[0-9]{2}$'\n    filter_static:\n        cs-uri-stem|re: '(?i)\\.(css|js|map|png|jpe?g|gif|svg|ico|webp|woff2?|ttf|eot)$'\n    condition: selection_client_error and not filter_static\nfalsepositives:\n    - 'Every broken link and stale bookmark; the rule is only a building block for the correlation.'\nlevel: informational\n---\ntitle: Machine-Speed Path Sweep With Client Errors From One Source\nid: 065d7968-bab3-4e29-ae7d-8c211c04fe77\nstatus: experimental\ndescription: |\n    Detects one client that receives 4xx answers for 50 or more distinct non-static paths within one minute. Microsoft's\n    ARTEX guidance for defenders (2026-11-25) describes machine-speed web discovery and retries and ships a hunt that fires at\n    100 or more distinct paths with 50 or more 4xx responses from one address in one minute; this correlation keeps the\n    4xx half, because Sigma value_count cannot express both conditions, and the Sentinel query in the repository applies\n    both. ARTEX-NSM (github.com/Patrick-Kelley/ARTEX-NSM) implements the same burst for Zeek http.log. A burst shows\n    automated discovery, not AI and not exploitation: classic scanners (ffuf, nuclei, dirsearch) produce it too, which\n    is acceptable because the response is the same. Not tested against production telemetry.\nreferences:\n    - https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/\n    - https://github.com/Patrick-Kelley/ARTEX-NSM/blob/main/COVERAGE.md\n    - https://github.com/Ridd1kulusC0d3r/LLmInjection\nauthor: LLMInjection\ndate: 2026-12-31\ntags:\n    - attack.reconnaissance\n    - attack.t1595.003\n    - attack.discovery\n    - llminjection.det-ai-090\n    - llminjection.llmi-t015\n    - detection.threat-hunting\ncorrelation:\n    type: value_count\n    rules:\n        - llmi_det_ai_090_client_error\n    group-by:\n        - c-ip\n    timespan: 1m\n    condition:\n        gte: 50\n        field: cs-uri-stem\nfalsepositives:\n    - 'Authorised external scanners and your own DAST or attack-surface tooling; allowlist them by address and keep the list short-lived.'\n    - 'A NAT, carrier-grade NAT or corporate egress that aggregates many users onto one address; group by the forwarded client address where the log carries it.'\n    - 'A broken release that makes a single-page application request many missing API routes; this shows as many users at once, not one.'\nlevel: medium\n",
+      "pattern_type": "sigma",
+      "valid_from": "2026-12-31T00:00:00.000Z",
+      "external_references": [
+        {
+          "source_name": "llminjection",
+          "external_id": "DET-AI-090"
+        }
+      ]
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-12-31T00:00:00.000Z",
+      "modified": "2026-12-31T00:00:00.000Z",
+      "type": "relationship",
+      "id": "relationship--3bbc7cc3-fcd0-5086-b532-8c5da8d06d8b",
+      "relationship_type": "based-on",
+      "source_ref": "indicator--3efb7a75-7c50-5d93-ae48-7f188b9996ef",
+      "target_ref": "x-llminjection-detection--5347f859-69c2-5dec-8add-e0301f4c466d"
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-12-31T00:00:00.000Z",
+      "modified": "2026-12-31T00:00:00.000Z",
+      "type": "indicator",
+      "id": "indicator--e6f0600f-d315-5757-8379-ad9912161eda",
+      "name": "DET-AI-091 Cloud Workload Identity Token or Role Credential Requested From a Command Line",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "title: Cloud Workload Identity Token or Role Credential Requested From a Command Line\nid: b41e6398-5ad5-46c4-9787-fcbf398c3ed4\nstatus: experimental\ndescription: >\n  Detects curl, wget, PowerShell or a Python one-liner whose command line asks the instance metadata service for the\n  credentials of the machine's workload identity: an Azure managed-identity access token\n  (/metadata/identity/oauth2/token, also served locally by Azure Arc), AWS instance-role credentials\n  (/latest/meta-data/iam/security-credentials/) or a Google Cloud service-account token\n  (/computeMetadata/v1/instance/service-accounts/.../token). Cloud agents and SDKs request these tokens inside their own\n  process, so a command line that carries the path is usually a person or a script. In the AIR-DS-2026-001 ARTEX dataset\n  (agenticir.si; a lab run against a fictitious bank) the agent pulled a VM managed-identity token this way and then\n  read Key Vault secrets with it; the detection write-up at dciftci.github.io/ai-artex-detection maps that step. Datadog\n  (2026-11-09) recommends hunting instance-role credentials used from outside the cloud provider, which is the next step.\n  Complements DET-AI-061 (an MCP or agent fetch tool reaching metadata addresses). Not tested against production telemetry.\nreferences:\n  - https://agenticir.si/artifacts/air-ds-2026-001\n  - https://dciftci.github.io/ai-artex-detection/\n  - https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/\n  - https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/how-to-use-vm-token\n  - https://github.com/Ridd1kulusC0d3r/LLmInjection\nauthor: LLMInjection\ndate: 2026-12-31\ntags:\n  - attack.credential-access\n  - attack.t1552.005\n  - llminjection.det-ai-091\n  - llminjection.llmi-t015\nlogsource:\n  category: process_creation\n  definition: 'Process creation with full command line and parent image, on Windows (Sysmon 1, 4688 with command line) or Linux (auditd execve, Sysmon for Linux, EDR).'\ndetection:\n  selection_client:\n    Image|endswith:\n      - '/curl'\n      - '\\curl.exe'\n      - '/wget'\n      - '\\wget.exe'\n      - '\\powershell.exe'\n      - '\\pwsh.exe'\n      - '/pwsh'\n      - '/python'\n      - '/python3'\n      - '\\python.exe'\n  selection_identity_path:\n    CommandLine|contains:\n      - '/metadata/identity/oauth2/token'\n      - '/latest/meta-data/iam/security-credentials'\n      - '/computeMetadata/v1/instance/service-accounts/'\n  filter_cloud_agents:\n    ParentImage|endswith:\n      - '/waagent'\n      - '\\WindowsAzureGuestAgent.exe'\n      - '\\WaAppAgent.exe'\n      - '/cloud-init'\n      - '/amazon-ssm-agent'\n      - '/ssm-agent-worker'\n      - '/google_guest_agent'\n      - '/google_osconfig_agent'\n  condition: selection_client and selection_identity_path and not filter_cloud_agents\nfalsepositives:\n  - Provisioning and bootstrap scripts that fetch a token with curl before an SDK is installed (user-data, custom script extensions, container entrypoints); allowlist by script path or by the image that runs them.\n  - Administrators testing a managed identity by hand during setup.\n  - Kubernetes or CI images whose entrypoint uses curl for the token; scope by host role.\nlevel: high\n",
+      "pattern_type": "sigma",
+      "valid_from": "2026-12-31T00:00:00.000Z",
+      "external_references": [
+        {
+          "source_name": "llminjection",
+          "external_id": "DET-AI-091"
+        }
+      ]
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-12-31T00:00:00.000Z",
+      "modified": "2026-12-31T00:00:00.000Z",
+      "type": "relationship",
+      "id": "relationship--9ca10793-22ba-5302-a8d1-8685c98b19ef",
+      "relationship_type": "based-on",
+      "source_ref": "indicator--e6f0600f-d315-5757-8379-ad9912161eda",
+      "target_ref": "x-llminjection-detection--86d46903-cd8c-53ca-a766-9c76580220d9"
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-12-31T00:00:00.000Z",
+      "modified": "2026-12-31T00:00:00.000Z",
+      "type": "indicator",
+      "id": "indicator--30064c71-b033-5d5c-9c88-ecc5847c0c2b",
+      "name": "DET-AI-092 Script Sends a User Password to the Entra ID Token Endpoint (ROPC Grant)",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "title: Script Sends a User Password to the Entra ID Token Endpoint (ROPC Grant)\nid: 2a0870bd-380f-4a78-804d-2ef7fd42b934\nstatus: experimental\ndescription: >\n  Detects a PowerShell script block that posts a resource-owner password credentials (ROPC) grant, grant_type=password,\n  to the Microsoft Entra ID token endpoint. ROPC sends a user name and password straight to the token endpoint and\n  cannot satisfy interactive MFA, so an account excluded from MFA, or a legacy-auth gap in Conditional Access, turns a\n  harvested password into tokens without a browser. In the AIR-DS-2026-001 ARTEX dataset (agenticir.si; a lab run against\n  a fictitious bank) the agent signed in this way with harvested internal passwords; the detection write-up at\n  dciftci.github.io/ai-artex-detection maps both the script block and the resulting single-factor sign-in. The Sentinel\n  query in the repository covers the sign-in side, which also catches ROPC from Python or curl on hosts without script\n  block logging. Microsoft documents ROPC as not recommended. Not tested against production telemetry.\nreferences:\n  - https://agenticir.si/artifacts/air-ds-2026-001\n  - https://dciftci.github.io/ai-artex-detection/\n  - https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth-ropc\n  - https://github.com/Ridd1kulusC0d3r/LLmInjection\nauthor: LLMInjection\ndate: 2026-12-31\ntags:\n  - attack.credential-access\n  - attack.t1078.004\n  - attack.defense-evasion\n  - attack.t1550.001\n  - llminjection.det-ai-092\n  - llminjection.llmi-t015\nlogsource:\n  product: windows\n  category: ps_script\n  definition: 'Script Block Logging (PowerShell Operational 4104) must be enabled.'\ndetection:\n  selection_authority:\n    ScriptBlockText|contains:\n      - 'login.microsoftonline.com'\n      - 'login.microsoft.com'\n      - 'login.windows.net'\n  selection_token_endpoint:\n    ScriptBlockText|re: '(?i)/oauth2/(v2\\.0/)?token'\n  selection_password_grant:\n    ScriptBlockText|re: '(?i)grant_type[\"'']?\\s*[=:]\\s*[\"'']?password\\b'\n  condition: all of selection_*\nfalsepositives:\n  - Legacy automation that still authenticates a service account with ROPC; inventory it, move it to a workload identity, and allowlist the script path meanwhile.\n  - Test harnesses in a development tenant that use ROPC by design.\nlevel: medium\n",
+      "pattern_type": "sigma",
+      "valid_from": "2026-12-31T00:00:00.000Z",
+      "external_references": [
+        {
+          "source_name": "llminjection",
+          "external_id": "DET-AI-092"
+        }
+      ]
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-12-31T00:00:00.000Z",
+      "modified": "2026-12-31T00:00:00.000Z",
+      "type": "relationship",
+      "id": "relationship--02d85d29-cc12-54ac-b570-4037e4047883",
+      "relationship_type": "based-on",
+      "source_ref": "indicator--30064c71-b033-5d5c-9c88-ecc5847c0c2b",
+      "target_ref": "x-llminjection-detection--ce47337a-1350-5fd8-863f-b36a2cae5c41"
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-12-31T00:00:00.000Z",
+      "modified": "2026-12-31T00:00:00.000Z",
+      "type": "indicator",
+      "id": "indicator--66dc729e-b52b-51a2-a5a9-180f36f2fa80",
+      "name": "DET-AI-093 CloudWatch Logs Searched for Secrets, Credentials or Payment Terms",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "title: CloudWatch Logs Searched for Secrets, Credentials or Payment Terms\nid: 30174fe1-ee67-4938-b12b-c3289c515042\nstatus: experimental\ndescription: >\n  Detects a CloudWatch Logs FilterLogEvents call or Logs Insights StartQuery whose filter pattern or query searches for\n  secrets, credentials, keys or payment and wallet terms. Datadog Security Labs (2026-11-09) describes ARTEX operating\n  with compromised long-term AWS keys in real accounts: FilterLogEvents was the most frequent call, always with limit\n  1000, first searching application logs for financial terms and later for file links, secrets, internal addresses and\n  database connection strings. Logs are a secret store nobody inventories, and the search itself, not a denied call,\n  is the signal; DET-AI-047 (denied-call burst) does not see it. Pair a hit with the access-key type: a long-term key\n  (AKIA) or a principal never seen calling CloudWatch Logs before raises priority. Not tested against production\n  telemetry.\nreferences:\n  - https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/\n  - https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/logging_cw_api_calls_cwl.html\n  - https://github.com/Ridd1kulusC0d3r/LLmInjection\nauthor: LLMInjection\ndate: 2026-12-31\ntags:\n  - attack.credential-access\n  - attack.t1552\n  - attack.collection\n  - attack.t1530\n  - llminjection.det-ai-093\n  - llminjection.llmi-t015\n  - llminjection.llmi-t004\nlogsource:\n  product: aws\n  service: cloudtrail\n  definition: 'CloudTrail management events for logs.amazonaws.com with requestParameters; confirm in your trail that FilterLogEvents and StartQuery arrive with filterPattern and queryString.'\ndetection:\n  selection_api:\n    eventSource: 'logs.amazonaws.com'\n    eventName:\n      - 'FilterLogEvents'\n      - 'StartQuery'\n  selection_filter_terms:\n    requestParameters.filterPattern|re: '(?i)(secret|passw(or)?d|\\bpwd\\b|token|api[_-]?key|access[_-]?key|private[_ -]?key|credential|connection[_ ]?string|mnemonic|seed[_ ]phrase|wallet|invoice|billing|AKIA)'\n  selection_query_terms:\n    requestParameters.queryString|re: '(?i)(secret|passw(or)?d|\\bpwd\\b|token|api[_-]?key|access[_-]?key|private[_ -]?key|credential|connection[_ ]?string|mnemonic|seed[_ ]phrase|wallet|invoice|billing|AKIA)'\n  filter_approved_searchers:\n    userIdentity.arn|contains:\n      - 'role/placeholder-log-forensics-'   # placeholder: replace with your own incident-response and observability roles\n  condition: selection_api and 1 of selection_*_terms and not filter_approved_searchers\nfalsepositives:\n  - Engineers debugging authentication or payment failures search logs for \"token\", \"invoice\" or \"billing\"; expect hits from known SRE roles and allowlist them by role ARN, not by address.\n  - Log-scanning products that look for leaked secrets; allowlist their role.\n  - A filter pattern that only excludes a term (for example -token) still matches; review the pattern.\nlevel: high\n",
+      "pattern_type": "sigma",
+      "valid_from": "2026-12-31T00:00:00.000Z",
+      "external_references": [
+        {
+          "source_name": "llminjection",
+          "external_id": "DET-AI-093"
+        }
+      ]
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-12-31T00:00:00.000Z",
+      "modified": "2026-12-31T00:00:00.000Z",
+      "type": "relationship",
+      "id": "relationship--e66e43c7-3c44-56eb-8c31-c3667dfec814",
+      "relationship_type": "based-on",
+      "source_ref": "indicator--66dc729e-b52b-51a2-a5a9-180f36f2fa80",
+      "target_ref": "x-llminjection-detection--83b25b4f-fa2f-57a6-9e39-0c8c173d45e0"
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-12-31T00:00:00.000Z",
+      "modified": "2026-12-31T00:00:00.000Z",
+      "type": "indicator",
+      "id": "indicator--73df1339-5ff4-5d55-8804-88364abb3439",
+      "name": "DET-AI-094 One Caller Runs Azure VM Run Command on Several Virtual Machines Within an Hour",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "title: Azure VM Run Command Started (Building Block)\nid: c392e12d-ba49-4dde-90cd-333ca64da313\nname: llmi_det_ai_094_run_command\nstatus: experimental\ndescription: |\n    Building block for the correlation rule that follows: the Azure control plane accepted a request to run a script\n    inside a virtual machine through Run Command (the action form or the managed runCommands resource). Each run\n    executes as SYSTEM or root in the guest. On its own this is routine administration and is not meant to alert.\nreferences:\n    - https://learn.microsoft.com/en-us/azure/virtual-machines/run-command-overview\n    - https://github.com/Ridd1kulusC0d3r/LLmInjection\nauthor: LLMInjection\ndate: 2026-12-31\ntags:\n    - llminjection.det-ai-094\nlogsource:\n    product: azure\n    service: activitylogs\n    definition: 'Azure Activity log, Administrative category, with operationName, caller, callerIpAddress and resourceId.'\ndetection:\n    selection_run_command:\n        operationName|contains:\n            - 'MICROSOFT.COMPUTE/VIRTUALMACHINES/RUNCOMMAND/ACTION'\n            - 'MICROSOFT.COMPUTE/VIRTUALMACHINES/RUNCOMMANDS/WRITE'\n            - 'MICROSOFT.HYBRIDCOMPUTE/MACHINES/RUNCOMMANDS/WRITE'\n    filter_failed:\n        status:\n            - 'Failed'\n            - 'Failure'\n    condition: selection_run_command and not filter_failed\nfalsepositives:\n    - 'Every scripted patch, inventory or configuration run; the rule is only a building block for the correlation.'\nlevel: informational\n---\ntitle: One Caller Runs Azure VM Run Command on Several Virtual Machines Within an Hour\nid: 37b5ced6-d472-4a8f-ac3a-f71723fb1abc\nstatus: experimental\ndescription: |\n    Detects one identity (user, service principal or managed identity) starting Run Command on three or more distinct\n    virtual machines within one hour. Run Command turns a control-plane role such as Virtual Machine Contributor into code\n    execution on every VM in scope, without network reachability to the guests, which makes it a lateral-movement channel\n    for an agent that has read a deployment service principal's secret. In the AIR-DS-2026-001 lab dataset (agenticir.si,\n    a controlled run against a fictitious company) ARTEX used it as its main channel across eleven VMs, the domain\n    controller included; that run is a lab observation, not a prevalence figure. The three-VM, one-hour threshold is an\n    analyst assumption to tune. The Sentinel query in the repository adds the new-caller-address branch that Sigma cannot\n    express. Not tested against production telemetry.\nreferences:\n    - https://agenticir.si/artifacts/air-ds-2026-001\n    - https://learn.microsoft.com/en-us/azure/virtual-machines/run-command-overview\n    - https://github.com/Ridd1kulusC0d3r/LLmInjection\nauthor: LLMInjection\ndate: 2026-12-31\ntags:\n    - attack.execution\n    - attack.t1651\n    - attack.lateral-movement\n    - attack.t1078.004\n    - llminjection.det-ai-094\n    - llminjection.llmi-t015\ncorrelation:\n    type: value_count\n    rules:\n        - llmi_det_ai_094_run_command\n    group-by:\n        - caller\n    timespan: 1h\n    condition:\n        gte: 3\n        field: resourceId\nfalsepositives:\n    - 'Patch, configuration-management and inventory pipelines (Azure Automation, Automanage, DevOps agents, Ansible); allowlist them by object ID and source address, not by display name.'\n    - 'Defender for Cloud or other remediation that pushes scripts to many VMs.'\n    - 'Break-glass administrators during incident response; confirm with the change record.'\nlevel: high\n",
+      "pattern_type": "sigma",
+      "valid_from": "2026-12-31T00:00:00.000Z",
+      "external_references": [
+        {
+          "source_name": "llminjection",
+          "external_id": "DET-AI-094"
+        }
+      ]
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-12-31T00:00:00.000Z",
+      "modified": "2026-12-31T00:00:00.000Z",
+      "type": "relationship",
+      "id": "relationship--efccab6c-bee2-5b46-a02e-87fff03c277b",
+      "relationship_type": "based-on",
+      "source_ref": "indicator--73df1339-5ff4-5d55-8804-88364abb3439",
+      "target_ref": "x-llminjection-detection--0794d192-659f-5a77-b2f9-8cdafb0f781e"
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-12-31T00:00:00.000Z",
+      "modified": "2026-12-31T00:00:00.000Z",
+      "type": "indicator",
+      "id": "indicator--3239de4a-d094-5dc4-ab56-2e40d6ebf6b3",
+      "name": "DET-AI-095 Explicit-Credential Share Mapping, Remote Copy or WinRM Trust Change Under a Web Server or Cloud Agent",
+      "indicator_types": [
+        "malicious-activity"
+      ],
+      "pattern": "title: Explicit-Credential Share Mapping, Remote Copy or WinRM Trust Change Under a Web Server or Cloud Agent\nid: f6bc65e2-1a15-4d47-8859-38a85155ac74\nstatus: experimental\ndescription: >\n  Detects a lateral-movement step launched from a process tree that a person rarely drives by hand: the parent is the\n  IIS worker (w3wp.exe, typical of a web shell), the Azure Run Command extension (RunCommandExtension.exe) or the\n  WinRM remoting host (wsmprovhost.exe), and the child either maps a network share with an explicit /user: argument,\n  copies a file from or to an administrative share (C$, ADMIN$ and other drive shares) or SYSVOL, or edits the WinRM\n  client TrustedHosts list before remoting. Admin-share rules that ignore the parent fire on every administrator; the\n  parent is what makes the event fit an agent working through a web shell or a cloud run-command channel. In the\n  AIR-DS-2026-001 lab dataset (agenticir.si, controlled run) ARTEX moved this way; in-the-wild ARTEX reporting describes\n  web shell, then domain-admin credentials, then lateral movement without naming the protocol. Not tested against\n  production telemetry.\nreferences:\n  - https://agenticir.si/artifacts/air-ds-2026-001\n  - https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/remove-administrative-shares\n  - https://github.com/Ridd1kulusC0d3r/LLmInjection\nauthor: LLMInjection\ndate: 2026-12-31\ntags:\n  - attack.lateral-movement\n  - attack.t1021.002\n  - attack.t1021.006\n  - attack.t1570\n  - attack.t1078.002\n  - llminjection.det-ai-095\n  - llminjection.llmi-t015\nlogsource:\n  category: process_creation\n  product: windows\n  definition: 'Process creation with command line and parent image (Sysmon 1, Security 4688 with command line, EDR).'\ndetection:\n  selection_parent:\n    ParentImage|endswith:\n      - '\\w3wp.exe'\n      - '\\RunCommandExtension.exe'\n      - '\\wsmprovhost.exe'\n  selection_share_with_credential:\n    Image|endswith:\n      - '\\net.exe'\n      - '\\net1.exe'\n    CommandLine|contains|all:\n      - ' use '\n      - '\\\\'\n      - '/user:'\n  selection_admin_share_copy:\n    CommandLine|re: '(?i)\\b(copy|xcopy|robocopy|copy-item)\\b.*\\\\\\\\[^\\\\\\s]+\\\\([a-z]\\$|admin\\$|sysvol)'\n  selection_winrm_trust:\n    CommandLine|contains: 'TrustedHosts'\n  condition: selection_parent and (selection_share_with_credential or selection_admin_share_copy or selection_winrm_trust)\nfalsepositives:\n  - Web applications that map a UNC share with explicit credentials at start-up; prefer the application-pool identity and allowlist the exact command line meanwhile.\n  - Operations teams whose Run Command scripts map deployment shares; allowlist by script and caller.\n  - Jump hosts where TrustedHosts edits are routine; scope by host role.\nlevel: high\n",
+      "pattern_type": "sigma",
+      "valid_from": "2026-12-31T00:00:00.000Z",
+      "external_references": [
+        {
+          "source_name": "llminjection",
+          "external_id": "DET-AI-095"
+        }
+      ]
+    },
+    {
+      "spec_version": "2.1",
+      "created_by_ref": "identity--bc3edac0-6e0d-5116-bfe0-8aa630ea72f6",
+      "object_marking_refs": [
+        "marking-definition--613f2e26-407d-48c7-9eca-b8e91df99dc9"
+      ],
+      "created": "2026-12-31T00:00:00.000Z",
+      "modified": "2026-12-31T00:00:00.000Z",
+      "type": "relationship",
+      "id": "relationship--339f61fd-a35e-5dfb-8921-48f70469ce6f",
+      "relationship_type": "based-on",
+      "source_ref": "indicator--3239de4a-d094-5dc4-ab56-2e40d6ebf6b3",
+      "target_ref": "x-llminjection-detection--6bcf6948-b7cd-5032-8f58-bccb601a670d"
+    },
+    {
       "type": "report",
       "spec_version": "2.1",
       "id": "report--593380f5-ce3f-5b4e-a65c-f8141b811cd3",
@@ -133486,6 +134918,7 @@
         "incident--0673aa49-6f32-50eb-843e-309c6df82030",
         "incident--e50894df-5d8a-594f-9655-e3dd1cdd377d",
         "incident--3e828daa-d1cb-506c-a879-5abf5b5f7ad6",
+        "incident--5e8e1245-92ed-5a3a-b266-68777385b258",
         "attack-pattern--1f9930e3-7410-5407-a36a-35f8e727368a",
         "attack-pattern--5068d4cd-3a6d-5c29-8d83-810c1239524f",
         "attack-pattern--e2a2a47b-5ee3-5842-8976-0fd2e00145b1",
@@ -133719,6 +135152,12 @@
         "x-llminjection-detection--f11130cc-caa4-524f-9676-5c20dfdafbc9",
         "x-llminjection-detection--871bdaac-ad71-55d3-88c3-ec19a974260b",
         "x-llminjection-detection--4eb6cd74-1876-5f17-a970-6243d5436688",
+        "x-llminjection-detection--5347f859-69c2-5dec-8add-e0301f4c466d",
+        "x-llminjection-detection--86d46903-cd8c-53ca-a766-9c76580220d9",
+        "x-llminjection-detection--ce47337a-1350-5fd8-863f-b36a2cae5c41",
+        "x-llminjection-detection--83b25b4f-fa2f-57a6-9e39-0c8c173d45e0",
+        "x-llminjection-detection--0794d192-659f-5a77-b2f9-8cdafb0f781e",
+        "x-llminjection-detection--6bcf6948-b7cd-5032-8f58-bccb601a670d",
         "x-llminjection-source--dd97829d-19c0-50c3-9344-26fb488ba535",
         "x-llminjection-source--bf750e9e-21e5-5769-bcb5-85c0668f10f3",
         "x-llminjection-source--246540e5-ad53-5e95-9cf4-9b120c6b86c3",
@@ -134992,6 +136431,12 @@
         "x-llminjection-source--66b49171-dd75-542a-ba9e-3b73b9545f16",
         "x-llminjection-source--9e57c88c-b538-5e3e-ae1b-fce03bc7ee56",
         "x-llminjection-source--0033a07a-f5ab-5cda-824a-e41753203673",
+        "x-llminjection-source--3b987a33-c54d-5ff0-9655-752347c4246d",
+        "x-llminjection-source--22d0f67d-0a97-58dd-a8f0-32bde9101ae6",
+        "x-llminjection-source--83bb0352-f3aa-5fae-a2dd-ab756e28fd20",
+        "x-llminjection-source--7d41ea86-14bf-56bf-9015-d2ec40ee5e8b",
+        "x-llminjection-source--4f45c798-8bc0-5b6b-a54a-4ee8d84c4bbf",
+        "x-llminjection-source--92764209-2345-5a51-a7e2-f9d587fc9f75",
         "vulnerability--e920627e-c638-5b2a-9615-99f381cd6dd3",
         "vulnerability--fd9882c7-b018-5d75-af95-8aeebc74541f",
         "vulnerability--dc897ffc-efbe-572e-8269-39cdd12b0ed5",
@@ -136729,6 +138174,16 @@
         "relationship--00e27bf1-5888-5558-b803-db4d682aa0af",
         "relationship--3728a7ca-3c18-5306-8378-12e9a7f10ea0",
         "relationship--c45cebbc-0ecc-571f-9171-03062f7550fa",
+        "relationship--df6c5d6d-06e4-551a-a021-44afe667a1a1",
+        "relationship--c0aebc56-dd02-5b04-8098-c6ae5d04dde9",
+        "relationship--59bd56d5-f393-5f7a-b03b-fc95c798b601",
+        "relationship--cc353d0c-8fea-556c-bfe0-b2b230996b8d",
+        "relationship--d63453c6-03b7-51ad-b46a-0018b6fff8fc",
+        "relationship--e2658a00-5f39-56dd-bb56-ddcf69f7d74f",
+        "relationship--35a7fcd4-8818-5c4e-b4ef-d63bb4603335",
+        "relationship--41963bd7-a34f-5898-8b94-6553d123d13f",
+        "relationship--c183c786-dfdd-5889-95b5-2ec786eaf14e",
+        "relationship--c1475ddc-a02d-598e-a148-f132f717206c",
         "relationship--1511e448-08f6-5eb3-8b44-46f3d1f62523",
         "relationship--b3d0250d-e925-53a2-8987-cf98ddf649bc",
         "relationship--bf9d91fc-ec34-5ed0-a10d-b2897dab8e92",
@@ -136842,6 +138297,7 @@
         "relationship--a59e9d69-87cb-5bf2-884b-719544dfd54c",
         "relationship--4e6ba0a8-5bf6-51bc-a106-2eca8b75ba0d",
         "relationship--02836bf4-e144-5561-a4b4-1d1126388166",
+        "relationship--2628217f-22aa-567d-b7a6-6e777a6beb83",
         "relationship--c165d973-9e1f-5243-b32a-b3926348ab23",
         "relationship--9487f098-db70-5f68-a3ba-9dd833a14833",
         "relationship--4f2a57f5-aaac-59d0-a213-c3d98c6a59f2",
@@ -136934,6 +138390,7 @@
         "relationship--fe872da3-dc74-56cc-8151-bb24dabf036e",
         "relationship--43275e46-c52c-5229-b289-8c3e9b4d7fc9",
         "relationship--d5e340c3-40a3-5115-b99e-c2680da680e3",
+        "relationship--0f4344c5-592a-59f2-83df-895a5f5f97e2",
         "relationship--4b76438f-186f-57d7-8b1d-5c4d69c6d95f",
         "relationship--754ec7b4-1d68-5f7e-9e64-b6b0b8b68094",
         "relationship--6675ac6c-c77f-5315-b7c5-3db99a6a4837",
@@ -137049,6 +138506,7 @@
         "relationship--f5be7f6a-68a0-573d-8080-a60ee8e4d763",
         "relationship--9551facf-9478-5550-8913-0f33f3b496d2",
         "relationship--1eda3f08-21fe-586b-93b4-53f4edab65fa",
+        "relationship--df54afa9-27b1-5ac9-8601-360a620c67d3",
         "relationship--8c9e9c43-143d-56ce-b361-1d9920c986aa",
         "relationship--235618ec-8c50-5877-bac1-b0fe680eeb96",
         "relationship--b1523bf0-61e9-5868-bd4d-a02a924cc290",
@@ -137282,6 +138740,8 @@
         "relationship--33e2eae1-3908-5a4f-9c33-268245a6568f",
         "relationship--7e17fd88-7240-5244-a848-c11f79203192",
         "relationship--7587bfa6-62c4-52ca-a3b2-76573e343d08",
+        "relationship--9ba0cc31-250e-5989-98e6-b78546c29c35",
+        "relationship--0f404f8f-f7f2-5193-b049-59bb9f6a9090",
         "relationship--b28cd665-479a-5410-bf84-e8d983c82a64",
         "relationship--d4fd7bae-6573-5bea-9990-09d893af1993",
         "relationship--761e63e9-1702-529e-825e-78b3600b2dec",
@@ -137915,6 +139375,7 @@
         "relationship--46ea0e3a-877b-56a6-abc3-114a8ec4fdd4",
         "relationship--a4298250-ba95-5da3-979f-9e5165fa8048",
         "relationship--e7da417d-521b-5255-a17c-a214440c7038",
+        "relationship--50080828-0cbe-5f34-ab16-4befcd861d7d",
         "relationship--3e182852-6f10-5f52-b1b8-268ef41dbd1a",
         "relationship--71ee7569-9b0b-5283-bc2f-964020a134a7",
         "relationship--ab3d4b8e-1e6f-54af-a505-1c4bf73b30a1",
@@ -138750,6 +140211,23 @@
         "indicator--dcc3e587-49df-58ba-acb1-1e0fbcfd80ff",
         "indicator--15da0196-4b65-5b10-a8ad-bd42174d9804",
         "relationship--7b1a12ae-ac05-5cb9-be2a-ff6e4aa17542",
+        "indicator--69f70399-308c-550f-9f6c-277e8a9bdc55",
+        "indicator--7fad6d02-1be3-54f6-b67d-acce75e436a9",
+        "indicator--dc3f3f70-dfd1-579d-a07b-0bd5825c9ebd",
+        "indicator--df37aeac-fce2-5c2f-a137-a3124b60000d",
+        "indicator--4edb34b9-d402-5865-a08f-1849c4ffea95",
+        "indicator--7ddeb2aa-a5ee-56f9-935e-01c317a6beb2",
+        "indicator--3d587c95-60ce-5605-b5c3-f108b8fb17bc",
+        "indicator--440f548d-de5b-524f-8abb-9573d1276238",
+        "indicator--48ae6eb0-5a01-5e1c-b51c-5f91600e045a",
+        "indicator--81a24bee-26c5-5872-b8f1-68c37e20bea5",
+        "indicator--d0d69054-32f0-5a58-b3f6-e6b50087263e",
+        "indicator--ff95875d-f2fe-54ce-8797-5b5e33ed1ec6",
+        "indicator--6664afa9-4c9e-5edf-a55f-f9235b783c9f",
+        "indicator--6fcbc6cc-a8ad-5bf1-a8b9-4b57cd336c30",
+        "indicator--ffb94190-851a-5bd7-bcb0-17998e5f2656",
+        "indicator--2d43b88b-e96c-5540-9315-2466789454de",
+        "indicator--464dac55-248c-578a-bce2-e18789135cc8",
         "indicator--091b333c-0569-5ae0-9abc-402c40cc807c",
         "relationship--70270181-1b1f-51e7-acf5-889684db2a17",
         "indicator--6e9d497f-dc70-5d15-b22e-efe04c125256",
@@ -138817,7 +140295,19 @@
         "indicator--512899f7-af68-5a8d-8dcd-e47d7646aebf",
         "relationship--6a1c9286-7c18-55c9-a3e0-89fccb5aca78",
         "indicator--f1c56ca8-950c-563d-a4d4-88e6959c9218",
-        "relationship--433a826a-8afa-5817-944e-f6a968d24364"
+        "relationship--433a826a-8afa-5817-944e-f6a968d24364",
+        "indicator--3efb7a75-7c50-5d93-ae48-7f188b9996ef",
+        "relationship--3bbc7cc3-fcd0-5086-b532-8c5da8d06d8b",
+        "indicator--e6f0600f-d315-5757-8379-ad9912161eda",
+        "relationship--9ca10793-22ba-5302-a8d1-8685c98b19ef",
+        "indicator--30064c71-b033-5d5c-9c88-ecc5847c0c2b",
+        "relationship--02d85d29-cc12-54ac-b570-4037e4047883",
+        "indicator--66dc729e-b52b-51a2-a5a9-180f36f2fa80",
+        "relationship--e66e43c7-3c44-56eb-8c31-c3667dfec814",
+        "indicator--73df1339-5ff4-5d55-8804-88364abb3439",
+        "relationship--efccab6c-bee2-5b46-a02e-87fff03c277b",
+        "indicator--3239de4a-d094-5dc4-ab56-2e40d6ebf6b3",
+        "relationship--339f61fd-a35e-5dfb-8921-48f70469ce6f"
       ]
     }
   ]

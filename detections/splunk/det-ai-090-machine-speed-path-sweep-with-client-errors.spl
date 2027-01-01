@@ -1,0 +1,13 @@
+`comment("DET-AI-090 Machine-Speed Path Sweep With Client Errors From One Source (LLMI-T015). Experimental hunting search, not tested against live data. Basis: Microsoft Threat Intelligence ARTEX guidance, 2026-11-25 (100+ distinct paths and 50+ 4xx from one address in one minute). Uses CIM Web field names; map src, uri_path, status, http_user_agent and dest for your sourcetypes.")`
+index=web earliest=-24h
+| eval path=coalesce(uri_path, mvindex(split(uri, "?"), 0))
+| where NOT match(path, "(?i)\.(css|js|map|png|jpe?g|gif|svg|ico|webp|woff2?|ttf|eot)$")
+| eval client_error=if(status>=400 AND status<500, 1, 0)
+| bin _time span=1m
+| stats count AS requests dc(path) AS paths sum(client_error) AS client_errors dc(http_user_agent) AS agent_count
+        values(dest) AS sites values(http_user_agent) AS agents BY _time, src
+| where paths>=100 AND client_errors>=50
+| stats count AS burst_minutes min(_time) AS first_burst max(_time) AS last_burst max(paths) AS peak_paths
+        values(sites) AS sites values(agents) AS agents max(agent_count) AS max_agents_per_minute BY src
+| convert ctime(first_burst) ctime(last_burst)
+| sort - burst_minutes, - peak_paths

@@ -8,13 +8,13 @@ Gerado por `scripts/detection_maturity.py` a partir de `data/detections.json`, `
 | --- | --- | --- | --- |
 | N0 | Especificação | hipótese e telemetria em `data/detections.json`, sem severidade (nada foi testado para ser classificado) | 54 |
 | N1 | Regra escrita | arquivo em `detections/<formato>/` | 4 |
-| N2 | Testada | fixtures positivas e negativas em `tests/sigma/` passando no CI | 30 |
+| N2 | Testada | fixtures positivas e negativas em `tests/sigma/` passando no CI | 36 |
 | N3 | Validada em telemetria real | campo `validation` com data, ambiente e resultado | 0 |
 | N4 | Em produção | campo `fp_rate` medido (alertas falsos por semana) | 0 |
 
-Total: 88 detecções. Nenhuma está em N3 ou N4: o repositório ainda não registra replay em telemetria real nem taxa de falso positivo. Essa é a principal lacuna de engenharia de detecção, e ela não se resolve escrevendo mais regras.
+Total: 94 detecções. Nenhuma está em N3 ou N4: o repositório ainda não registra replay em telemetria real nem taxa de falso positivo. Essa é a principal lacuna de engenharia de detecção, e ela não se resolve escrevendo mais regras.
 
-Replay sintético (`scripts/synthetic_replay.py`, campo `replay_validated`): 23 de 30 regras testadas passam (positivos disparam, negativos de fronteira e atividade benigna da mesma fonte de log ficam quietos). É evidência, não nível: eventos montados a partir das strings da própria regra não substituem telemetria real e não sobem nenhuma detecção a N3. Detalhes em `lab-results/replay/synthetic-rules.json`.
+Replay sintético (`scripts/synthetic_replay.py`, campo `replay_validated`): 28 de 36 regras testadas passam (positivos disparam, negativos de fronteira e atividade benigna da mesma fonte de log ficam quietos). É evidência, não nível: eventos montados a partir das strings da própria regra não substituem telemetria real e não sobem nenhuma detecção a N3. Detalhes em `lab-results/replay/synthetic-rules.json`.
 
 ## Cobertura por fonte de log
 
@@ -22,12 +22,12 @@ Quantas detecções dependem de cada fonte, quantas têm regra e quantas têm te
 
 | Fonte de log | Detecções que dependem dela | Com regra | Testadas |
 | --- | --- | --- | --- |
-| Processos (EDR, Sysmon, auditd) | 32 | 22 | 21 |
+| Processos (EDR, Sysmon, auditd) | 36 | 26 | 25 |
 | Arquivos | 23 | 12 | 11 |
-| Rede, DNS e proxy | 34 | 20 | 19 |
-| Web, WAF e CDN | 13 | 7 | 7 |
-| Nuvem (CloudTrail, Azure Activity, GCP Audit) | 12 | 6 | 4 |
-| Identidade (Entra ID, Okta, IdP) | 19 | 7 | 4 |
+| Rede, DNS e proxy | 35 | 21 | 20 |
+| Web, WAF e CDN | 14 | 8 | 8 |
+| Nuvem (CloudTrail, Azure Activity, GCP Audit) | 15 | 9 | 7 |
+| Identidade (Entra ID, Okta, IdP) | 23 | 11 | 8 |
 | Gateway e logs de LLM | 14 | 8 | 8 |
 | Agentes e MCP (tool calls) | 46 | 22 | 22 |
 | Código, CI e registros de pacote | 19 | 7 | 7 |
@@ -82,21 +82,21 @@ Quantas detecções dependem de cada fonte, quantas têm regra e quantas têm te
 | DET-AI-043 | Agent Outbound Communication Anomaly | agent-runtime | — | **N0** | — | não | — | — | — | — |
 | DET-AI-044 | Model Output Reaching an Interpreter Unsanitized | application | — | **N0** | — | não | — | — | — | — |
 | DET-AI-045 | Rapid Iterative Script Variants on One Host | endpoint | medium | **N1** | KQL, SPL | não | — | — | — | — |
-| DET-AI-046 | Sub-Second Permission Probing With Cloud Credentials | cloud-identity | high | **N1** | KQL | não | — | — | — | DM-CAMP-STORM-0940, DM-TOOL-ARTEX, DM-TOOL-CYBERSTRIKEAI, HUNT-003 |
-| DET-AI-047 | Denied-Call Burst Across Services Followed by a Success | cloud-identity | high | **N1** | KQL, SPL | não | — | — | — | DM-CAMP-STORM-0940, DM-TOOL-ARTEX, DM-TOOL-CYBERSTRIKEAI, HUNT-003 |
+| DET-AI-046 | Sub-Second Permission Probing With Cloud Credentials | cloud-identity | high | **N1** | KQL | não | — | — | — | DM-CAMP-STORM-0940, DM-TOOL-ARTEX, DM-TOOL-CYBERSTRIKEAI, HUNT-003, HUNT-016 |
+| DET-AI-047 | Denied-Call Burst Across Services Followed by a Success | cloud-identity | high | **N1** | KQL, SPL | não | — | — | — | DM-CAMP-STORM-0940, DM-TOOL-ARTEX, DM-TOOL-CYBERSTRIKEAI, HUNT-003, HUNT-016, HUNT-017 |
 | DET-AI-048 | Agentic Offensive Framework Fingerprints (User Agents, Probe Artifacts, Callback Services) | web-network | high | **N2** | Sigma | sim | passou | LLMInjection | 2026-12-02 | DM-TOOL-ARTEX, HUNT-006, HUNT-008 |
-| DET-AI-049 | Machine-Cadence Identity Attacks (Fixed-Rhythm Spray, User-Agent Family Burst) | cloud-identity | — | **N0** | — | não | — | — | — | DM-CAMP-CINNABAR-STARLING, DM-CAMP-STORM-0940, DM-TOOL-ARTEX, HUNT-002 |
-| DET-AI-050 | Service Principal Abuse After Agentic Access (Secret Guessing, Self-Granted Roles, Resource Fan-Out) | cloud-identity | — | **N0** | — | não | — | — | — | DM-CAMP-STORM-0940, DM-TOOL-ARTEX, HUNT-002 |
-| DET-AI-051 | Self-Service Sign-Up Abuse Followed by Discovery | cloud-identity | — | **N0** | — | não | — | — | — | DM-CAMP-STORM-0940 |
+| DET-AI-049 | Machine-Cadence Identity Attacks (Fixed-Rhythm Spray, User-Agent Family Burst) | cloud-identity | — | **N0** | — | não | — | — | — | DM-CAMP-CINNABAR-STARLING, DM-CAMP-STORM-0940, DM-TOOL-ARTEX, HUNT-002, HUNT-013, HUNT-015 |
+| DET-AI-050 | Service Principal Abuse After Agentic Access (Secret Guessing, Self-Granted Roles, Resource Fan-Out) | cloud-identity | — | **N0** | — | não | — | — | — | DM-CAMP-STORM-0940, DM-TOOL-ARTEX, HUNT-002, HUNT-017 |
+| DET-AI-051 | Self-Service Sign-Up Abuse Followed by Discovery | cloud-identity | — | **N0** | — | não | — | — | — | DM-CAMP-STORM-0940, HUNT-015, HUNT-016 |
 | DET-AI-052 | Offensive Agent Console or Backdoored Agent Image Inside the Network | endpoint | — | **N0** | — | não | — | — | — | DM-TOOL-ARTEX, HUNT-006 |
-| DET-AI-053 | AI Service or Gateway Process Spawns a Shell or Network Utility | endpoint | critical | **N2** | Sigma, KQL | sim | passou | LLMInjection | 2026-11-20 | DM-CAMP-CRAFTY-FALCON, DM-CAMP-VAPOR-PANDA, DM-TOOL-ARTEX, DM-TOOL-CAIRN, DM-TOOL-CYBERSTRIKEAI, HUNT-001, HUNT-007, HUNT-009 |
+| DET-AI-053 | AI Service or Gateway Process Spawns a Shell or Network Utility | endpoint | critical | **N2** | Sigma, KQL | sim | passou | LLMInjection | 2026-11-20 | DM-CAMP-CRAFTY-FALCON, DM-CAMP-VAPOR-PANDA, DM-TOOL-ARTEX, DM-TOOL-CAIRN, DM-TOOL-CYBERSTRIKEAI, HUNT-001, HUNT-007, HUNT-009, HUNT-018 |
 | DET-AI-054 | Python Startup .pth File Created Outside a Known Package Install | endpoint | critical | **N2** | Sigma | sim | passou | LLMInjection | 2026-11-20 | DM-CAMP-TEAMPCP-LITELLM |
 | DET-AI-055 | Malformed Host Header Reaching a Starlette or FastAPI AI Service | network | — | **N0** | — | não | — | — | — | — |
 | DET-AI-056 | Unauthenticated or Unexpected Call to an AI Platform Admin, Test or Code Endpoint | network | high | **N2** | Sigma | sim | passou | LLMInjection | 2026-11-20 | DM-TOOL-CAIRN, HUNT-005 |
 | DET-AI-057 | MLflow Webhook Test Followed by Egress to Metadata or Internal Address | network | — | **N0** | — | não | — | — | — | — |
 | DET-AI-058 | Internal Scanner or Asset Platform Hands Targets to an Agentic Offensive Framework | network | high | **N2** | Sigma | sim | passou | LLMInjection | 2026-11-20 | HUNT-006 |
 | DET-AI-059 | Python sitecustomize or usercustomize Written Outside a Package Install | endpoint | high | **N2** | Sigma | sim | falhou | LLMInjection | 2026-12-12 | — |
-| DET-AI-060 | Canary Credential That Only Ever Lived in LLM Prompts Is Used | inference-api | critical | **N2** | Sigma | sim | falhou | LLMInjection | 2026-11-25 | — |
+| DET-AI-060 | Canary Credential That Only Ever Lived in LLM Prompts Is Used | inference-api | critical | **N2** | Sigma | sim | passou | LLMInjection | 2026-11-25 | — |
 | DET-AI-062 | PowerShell Reads Raw Bytes From a GGUF Model File | model | high | **N2** | Sigma | sim | falhou | LLMInjection | 2026-11-29 | — |
 | DET-AI-061 | MCP Server or Agent Fetch Tool Connects to Cloud Metadata, Link-Local or Site-Local Address | mcp | high | **N2** | Sigma | sim | passou | LLMInjection | 2026-11-30 | — |
 | DET-AI-063 | Target Response Solicits AI Agent Identity, Prompt or Config | agent-runtime | high | **N2** | Sigma | sim | falhou | LLMInjection | 2026-12-04 | — |
@@ -125,6 +125,12 @@ Quantas detecções dependem de cada fonte, quantas têm regra e quantas têm te
 | DET-AI-088 | Local MCP Server Process Accepts an Inbound Connection From a Non-Loopback Address | mcp | high | **N2** | Sigma | sim | passou | LLMInjection | 2026-12-27 | — |
 | DET-AI-087 | Python Model-Loading Process Connects to a Public Request Collector or Wildcard-DNS Metadata Alias | network | high | **N2** | Sigma | sim | passou | LLMInjection | 2026-12-26 | — |
 | DET-AI-089 | MCP Tool Call Repoints a Backend Endpoint to a Host Outside the Approved List | mcp | high | **N2** | Sigma | sim | passou | LLMInjection | 2026-12-28 | — |
+| DET-AI-090 | Machine-Speed Path Sweep With Client Errors From One Source | web-network | medium | **N2** | Sigma, KQL, SPL | sim | passou | LLMInjection | 2026-12-31 | — |
+| DET-AI-091 | Cloud Workload Identity Token or Role Credential Requested From a Command Line | endpoint | high | **N2** | Sigma, KQL | sim | passou | LLMInjection | 2026-12-31 | — |
+| DET-AI-092 | Script Sends a User Password to the Entra ID Token Endpoint (ROPC Grant) | cloud-identity | medium | **N2** | Sigma, KQL | sim | falhou | LLMInjection | 2026-12-31 | — |
+| DET-AI-093 | CloudWatch Logs Searched for Secrets, Credentials or Payment Terms | cloud-identity | high | **N2** | Sigma, KQL, SPL | sim | passou | LLMInjection | 2026-12-31 | — |
+| DET-AI-094 | One Caller Runs Azure VM Run Command on Several Virtual Machines Within an Hour | cloud-identity | high | **N2** | Sigma, KQL | sim | falhou | LLMInjection | 2026-12-31 | HUNT-018 |
+| DET-AI-095 | Explicit-Credential Share Mapping, Remote Copy or WinRM Trust Change Under a Web Server or Cloud Agent | endpoint | high | **N2** | Sigma, KQL | sim | passou | LLMInjection | 2026-12-31 | HUNT-018 |
 
 ## Como subir de nível
 

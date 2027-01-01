@@ -1,0 +1,64 @@
+title: Cloud Workload Identity Token or Role Credential Requested From a Command Line
+id: b41e6398-5ad5-46c4-9787-fcbf398c3ed4
+status: experimental
+description: >
+  Detects curl, wget, PowerShell or a Python one-liner whose command line asks the instance metadata service for the
+  credentials of the machine's workload identity: an Azure managed-identity access token
+  (/metadata/identity/oauth2/token, also served locally by Azure Arc), AWS instance-role credentials
+  (/latest/meta-data/iam/security-credentials/) or a Google Cloud service-account token
+  (/computeMetadata/v1/instance/service-accounts/.../token). Cloud agents and SDKs request these tokens inside their own
+  process, so a command line that carries the path is usually a person or a script. In the AIR-DS-2026-001 ARTEX dataset
+  (agenticir.si; a lab run against a fictitious bank) the agent pulled a VM managed-identity token this way and then
+  read Key Vault secrets with it; the detection write-up at dciftci.github.io/ai-artex-detection maps that step. Datadog
+  (2026-11-09) recommends hunting instance-role credentials used from outside the cloud provider, which is the next step.
+  Complements DET-AI-061 (an MCP or agent fetch tool reaching metadata addresses). Not tested against production telemetry.
+references:
+  - https://agenticir.si/artifacts/air-ds-2026-001
+  - https://dciftci.github.io/ai-artex-detection/
+  - https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/
+  - https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/how-to-use-vm-token
+  - https://github.com/Ridd1kulusC0d3r/LLmInjection
+author: LLMInjection
+date: 2026-12-31
+tags:
+  - attack.credential-access
+  - attack.t1552.005
+  - llminjection.det-ai-091
+  - llminjection.llmi-t015
+logsource:
+  category: process_creation
+  definition: 'Process creation with full command line and parent image, on Windows (Sysmon 1, 4688 with command line) or Linux (auditd execve, Sysmon for Linux, EDR).'
+detection:
+  selection_client:
+    Image|endswith:
+      - '/curl'
+      - '\curl.exe'
+      - '/wget'
+      - '\wget.exe'
+      - '\powershell.exe'
+      - '\pwsh.exe'
+      - '/pwsh'
+      - '/python'
+      - '/python3'
+      - '\python.exe'
+  selection_identity_path:
+    CommandLine|contains:
+      - '/metadata/identity/oauth2/token'
+      - '/latest/meta-data/iam/security-credentials'
+      - '/computeMetadata/v1/instance/service-accounts/'
+  filter_cloud_agents:
+    ParentImage|endswith:
+      - '/waagent'
+      - '\WindowsAzureGuestAgent.exe'
+      - '\WaAppAgent.exe'
+      - '/cloud-init'
+      - '/amazon-ssm-agent'
+      - '/ssm-agent-worker'
+      - '/google_guest_agent'
+      - '/google_osconfig_agent'
+  condition: selection_client and selection_identity_path and not filter_cloud_agents
+falsepositives:
+  - Provisioning and bootstrap scripts that fetch a token with curl before an SDK is installed (user-data, custom script extensions, container entrypoints); allowlist by script path or by the image that runs them.
+  - Administrators testing a managed identity by hand during setup.
+  - Kubernetes or CI images whose entrypoint uses curl for the token; scope by host role.
+level: high

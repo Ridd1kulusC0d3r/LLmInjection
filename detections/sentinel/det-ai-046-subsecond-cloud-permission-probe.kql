@@ -3,17 +3,27 @@
 // Basis: FBI FLASH-20261113-001 (ARTEX): "sub-second capability checks, test blob writes/deletes,
 // ARM deployment validation dry-runs" against SAS tokens, service principals and storage keys.
 // Part 1: a blob written and deleted by the same caller within one second.
+// Column notes (Microsoft Learn, StorageBlobLogs): StatusCode is a string, so it is cast before the range test;
+// CallerIpAddress carries the client port ("203.0.113.7:51234"), which differs between two connections, so the
+// port is stripped before comparing; the write and the delete are joined on ObjectKey because Uri can differ
+// (query string, SAS parameters); SAS and account-key callers have no RequesterObjectId, so AuthenticationHash
+// stands in as their identity.
 let window = 1s;
+let ip_only = (s:string) { iff(s matches regex @"^\d{1,3}(\.\d{1,3}){3}:\d+$", tostring(split(s, ":")[0]), s) };
 let writes = StorageBlobLogs
-    | where OperationName == "PutBlob" and StatusCode between (200 .. 299)
-    | project WriteTime = TimeGenerated, AccountName, Uri, CallerIpAddress, AuthenticationType, RequesterObjectId;
+    | where OperationName == "PutBlob" and toint(StatusCode) between (200 .. 299)
+    | project WriteTime = TimeGenerated, AccountName, ObjectKey, WriterIp = ip_only(CallerIpAddress), AuthenticationType,
+              Writer = coalesce(RequesterObjectId, RequesterAppId, AuthenticationHash);
 StorageBlobLogs
-| where OperationName == "DeleteBlob" and StatusCode between (200 .. 299)
-| project DeleteTime = TimeGenerated, AccountName, Uri, CallerIpAddress
-| join kind=inner writes on AccountName, Uri, CallerIpAddress
+| where OperationName == "DeleteBlob" and toint(StatusCode) between (200 .. 299)
+| project DeleteTime = TimeGenerated, AccountName, ObjectKey, DeleterIp = ip_only(CallerIpAddress),
+          Deleter = coalesce(RequesterObjectId, RequesterAppId, AuthenticationHash)
+| join kind=inner writes on AccountName, ObjectKey
 | where DeleteTime between (WriteTime .. WriteTime + window)
-| summarize Probes = count(), Blobs = make_set(Uri, 20), First = min(WriteTime), Last = max(DeleteTime)
-    by AccountName, CallerIpAddress, AuthenticationType, RequesterObjectId
+| where DeleterIp == WriterIp or (isnotempty(Writer) and Deleter == Writer)
+| summarize Probes = count(), Blobs = make_set(ObjectKey, 20), First = min(WriteTime), Last = max(DeleteTime),
+            FastestMs = min(datetime_diff("millisecond", DeleteTime, WriteTime))
+    by AccountName, WriterIp, Writer, AuthenticationType
 | order by Probes desc
 // Part 2 (run separately): bursts of ARM deployment validation by one caller.
 // AzureActivity

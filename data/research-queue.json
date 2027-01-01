@@ -11655,7 +11655,7 @@
     },
     {
       "id": "RQ-RAD-32F913725B24",
-      "status": "candidate",
+      "status": "accepted",
       "source_feed_id": "FEED-SOURCE-RADAR",
       "source_grade": "B",
       "kind": "radar-agentic-offensive",
@@ -11670,10 +11670,10 @@
       "summary": "An autonomous AI agent, ARTEX, ran an end-to-end intrusion on the MizanPay environment using SQL injection, a web shell, Key Vault secrets and Azure Run Command. It reached Domain Admin and Global Administrator. The report maps each step to detections. It appears to be a controlled exercise, not a confirmed real-world attack. AI-Enabled (Attackers using AI) | Source: dciftci | Malware: ARTEX",
       "identifiers": [],
       "review": {
-        "decision": "pending",
-        "notes": "Radar hit RDR-26D9BB9411E3CA via RADAR-AI-THREAT-WATCH. Read the original before promoting."
+        "decision": "accepted",
+        "notes": "Radar hit RDR-26D9BB9411E3CA via RADAR-AI-THREAT-WATCH. Read the original before promoting. 2026-12-31: page and its source repository read (SRC-DCIFTCI-AI-ARTEX-DETECTION, grade C, link only). It maps the AIR-DS-2026-001 lab run, not an intrusion; its queries carry no licence and were not copied. Basis, with the dataset, of DET-AI-091, -03, -05 and -06."
       },
-      "original_read": false
+      "original_read": true
     },
     {
       "id": "RQ-RAD-093EEA09DD28",
@@ -13505,7 +13505,7 @@
       "identifiers": [],
       "review": {
         "decision": "pending",
-        "notes": "Radar hit RDR-DD704162D8D25A via RADAR-BLEEPING. Read the original before promoting."
+        "notes": "Radar hit RDR-DD704162D8D25A via RADAR-BLEEPING. Read the original before promoting. 2026-12-31: the original refused an automated read (HTTP 403); not promoted. INCIDENT-ORLANDO-HEALTH-ARTEX-CLAIM-2026-12 unchanged."
       },
       "original_read": false
     },
@@ -30278,6 +30278,142 @@
       "review": {
         "decision": null,
         "notes": "From the user's reading list of 2026-12-31."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-AOF-20261231-06",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "dossier-threat-report",
+      "title": "Unit 42 timely threat intel (2026-10-30): ARTEX used to abuse exposed APIs and probe identity providers; a realm ARTEX host co-located with a Sub2API gateway",
+      "url": "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-10-30-activity-using-ARTEX-agentic-AI.txt",
+      "published": "2026-10-30",
+      "observed_at": "2026-12-31T18:00:00Z",
+      "relevance_score": 85,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "Read in full 2026-12-31 (SRC-UNIT42-ARTEX-API-IDP-2026-10). Activity 2026-09-24 to 2026-10-27: source maps, OpenAPI and runtime config; IdP and OAuth probing with generated canary names; fallback to exposed APIs; ~50 MB read by self-registered accounts and 11 unauthenticated API writes, each read back in 1-2 s; bursts of 1-14 requests with 25-31 s pauses. 4 IPs (2 monitor-only), 2 LLM-gateway domains, the realm header, user agents and canaries.",
+      "identifiers": [
+        "SRC-UNIT42-ARTEX-API-IDP-2026-10"
+      ],
+      "review": {
+        "decision": "accepted",
+        "notes": "Promoted to CAMPAIGN-ARTEX-IDENTITY-WORKFLOWS, the ARTEX dossier, IW-027/IW-011 notes, HUNT-013 to HUNT-015 and 6 IoC rows. LinkedIn and X references inside the file were not followed."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-AOF-20261231-07",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "D",
+      "kind": "source-candidate",
+      "title": "CipherCortex/artex-iocs: aggregated ARTEX indicator index (daily sweep)",
+      "url": "https://github.com/CipherCortex/artex-iocs",
+      "published": null,
+      "observed_at": "2026-12-31T18:00:00Z",
+      "relevance_score": 50,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "Cloned and read 2026-12-31 (SRC-GH-CIPHERCORTEX-ARTEX-IOCS). About 8,465 rows: console pivots from Shodan and Censys, IPv4, SHA-256, file paths, markers, user agents and CVEs; most rows come from bulk vendor lists without per-indicator context, many lack a first-reported date, and some come from honeypots or canaries.",
+      "identifiers": [],
+      "review": {
+        "decision": "accepted",
+        "notes": "Recorded as an aggregator index only: no IoC row cites it, and every row taken from it was checked in the primary report (Unit 42, Datadog)."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-AOF-20261231-08",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "Patrick-Kelley/ARTEX-NSM: community Zeek and Suricata pack for ARTEX-related traffic",
+      "url": "https://github.com/Patrick-Kelley/ARTEX-NSM",
+      "published": null,
+      "observed_at": "2026-12-31T18:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "Cloned and read 2026-12-31 (SRC-GH-PATRICK-KELLEY-ARTEX-NSM). Network detections and retrospective hunts over Zeek and Suricata logs (web bursts, request cadence, callback services, fan-out); tested on synthetic captures only. No licence file for the author's own code, so nothing is copied.",
+      "identifiers": [],
+      "review": {
+        "decision": "accepted",
+        "notes": "Link only, grade C. Cited as related work by DET-AI-090 and HUNT-013; no rule body, signature or indicator list imported."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-AOF-20261231-09",
+      "status": "accepted",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "B",
+      "kind": "dossier-research",
+      "title": "AIR-DS-2026-001: ARTEX vs Mizan Chain simulation evidence dataset (v1.1.0)",
+      "url": "https://agenticir.si/artifacts/air-ds-2026-001",
+      "published": "2026-12-21",
+      "observed_at": "2026-12-31T18:00:00Z",
+      "relevance_score": 60,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "Landing page read 2026-12-31; dataset gated, not downloaded. Simulated lab data, run 2026-12-06 18:42 to 2026-12-07 00:09 UTC on 15 hosts, about 404.6 GB (telemetry, PCAP, memory, disk, ARTEX records), CC BY-NC 4.0. The page says this ARTEX build ran on a self-hosted DeepSeek model; lab-specific. Tooling archives are flagged as malware: not imported.",
+      "identifiers": [
+        "AIR-DS-2026-001"
+      ],
+      "review": {
+        "decision": "accepted",
+        "notes": "Same run as SRC-AGENTICIR-MIZAN-CHAIN-PT2-2026-12, whose record now names the dataset page (no separate source). Basis of DET-AI-091, -03, -05 and -06; lab emulation, not an intrusion."
+      },
+      "original_read": true
+    },
+    {
+      "id": "RQ-AOF-20261231-10",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "C",
+      "kind": "source-candidate",
+      "title": "TryHackMe room: Detecting ARTEX Attacks (training lab)",
+      "url": "https://tryhackme.com/room/detectingartexattacks",
+      "published": null,
+      "observed_at": "2026-12-31T18:00:00Z",
+      "relevance_score": 35,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "Not read: the page answered HTTP 429 twice on 2026-12-31. Scope and content unknown.",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Training material at best; read before citing anything from it."
+      },
+      "original_read": false
+    },
+    {
+      "id": "RQ-AOF-20261231-11",
+      "status": "candidate",
+      "source_feed_id": "FEED-LLMI-DAILY-DIGEST",
+      "source_grade": "A",
+      "kind": "digest-incident",
+      "title": "Ivanti security advisory on the cloud ITSM suspension (December 2026): names ARTEX per The Hacker News; lists 23 suspected IPs",
+      "url": "https://www.ivanti.com/",
+      "published": null,
+      "observed_at": "2026-12-31T18:00:00Z",
+      "relevance_score": 70,
+      "matched_terms": [
+        "ARTEX"
+      ],
+      "summary": "The advisory itself was not located or read; the URL is the vendor's home page. The Hacker News (SRC-THN-IVANTI-ITSM-OFFLINE-2026-12) reports that it attributes the activity to AI tools including ARTEX without evidence and lists 23 suspected IPs, which THN does not reproduce.",
+      "identifiers": [],
+      "review": {
+        "decision": "pending",
+        "notes": "Read before linking TOOL-ARTEX to INCIDENT-IVANTI-CLOUD-ITSM-SUSPENDED-2026-12 or the Storm-3429 campaign, and before taking any of its IPs."
       },
       "original_read": false
     }

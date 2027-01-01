@@ -1,0 +1,16 @@
+{
+  "rule": "det-ai-094-azure-run-command-fan-out-by-one-caller.yml",
+  "document": 0,
+  "behaviour": "building block: positives are accepted Run Command requests (action and managed resource, Azure and Arc), which the value_count correlation counts per caller and hour; negatives are other VM operations, a read of a Run Command resource and a failed request",
+  "positive": [
+    {"operationName": "MICROSOFT.COMPUTE/VIRTUALMACHINES/RUNCOMMAND/ACTION", "status": "Started", "caller": "00000000-0000-0000-0000-00000000a001", "callerIpAddress": "203.0.113.10", "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-lab/providers/Microsoft.Compute/virtualMachines/vm-app01"},
+    {"operationName": "Microsoft.Compute/virtualMachines/runCommands/write", "status": "Succeeded", "caller": "00000000-0000-0000-0000-00000000a001", "callerIpAddress": "203.0.113.10", "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-lab/providers/Microsoft.Compute/virtualMachines/vm-dc01/runCommands/task1"},
+    {"operationName": "MICROSOFT.HYBRIDCOMPUTE/MACHINES/RUNCOMMANDS/WRITE", "status": "Accepted", "caller": "00000000-0000-0000-0000-00000000a001", "callerIpAddress": "203.0.113.10", "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-lab/providers/Microsoft.HybridCompute/machines/srv-onprem01/runCommands/task2"}
+  ],
+  "negative": [
+    {"operationName": "MICROSOFT.COMPUTE/VIRTUALMACHINES/START/ACTION", "status": "Succeeded", "caller": "ops@example.org", "callerIpAddress": "198.51.100.20", "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-lab/providers/Microsoft.Compute/virtualMachines/vm-app01"},
+    {"operationName": "MICROSOFT.COMPUTE/VIRTUALMACHINES/EXTENSIONS/WRITE", "status": "Succeeded", "caller": "ops@example.org", "callerIpAddress": "198.51.100.20", "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-lab/providers/Microsoft.Compute/virtualMachines/vm-app01/extensions/AzureMonitorWindowsAgent"},
+    {"operationName": "MICROSOFT.COMPUTE/VIRTUALMACHINES/RUNCOMMANDS/READ", "status": "Succeeded", "caller": "ops@example.org", "callerIpAddress": "198.51.100.20", "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-lab/providers/Microsoft.Compute/virtualMachines/vm-app01/runCommands/task1"},
+    {"operationName": "MICROSOFT.COMPUTE/VIRTUALMACHINES/RUNCOMMAND/ACTION", "status": "Failed", "caller": "ops@example.org", "callerIpAddress": "198.51.100.20", "resourceId": "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/rg-lab/providers/Microsoft.Compute/virtualMachines/vm-app02"}
+  ]
+}

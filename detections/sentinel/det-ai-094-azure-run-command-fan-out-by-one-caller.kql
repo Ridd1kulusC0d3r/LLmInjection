@@ -1,0 +1,34 @@
+// DET-AI-094 — One Caller Runs Azure VM Run Command on Several Virtual Machines (LLMI-T015)
+// Status: experimental hunting query, not tested against live data.
+// Basis: AIR-DS-2026-001 ARTEX lab dataset (agenticir.si; controlled run, fictitious company): Run Command used by a
+// stolen deployment service principal as the main lateral channel. Both thresholds below are analyst assumptions.
+// Two branches: (a) one caller reaches minVMs or more distinct VMs in one window; (b) a caller that used Run Command
+// before does so from an address never seen for it in the baseline. AzureActivity column names: check your workspace.
+let lookback = 1d;
+let baseline = 30d;
+let window = 1h;
+let minVMs = 3;
+let runOps = dynamic(["MICROSOFT.COMPUTE/VIRTUALMACHINES/RUNCOMMAND/ACTION", "MICROSOFT.COMPUTE/VIRTUALMACHINES/RUNCOMMANDS/WRITE",
+                      "MICROSOFT.HYBRIDCOMPUTE/MACHINES/RUNCOMMANDS/WRITE"]);
+let runs = AzureActivity
+    | where TimeGenerated > ago(baseline)
+    | where toupper(OperationNameValue) in (runOps) and ActivityStatusValue !in~ ("Failed", "Failure")
+    | extend Vm = tolower(tostring(split(_ResourceId, "/runcommands/")[0]));
+let knownIps = runs
+    | where TimeGenerated < ago(lookback)
+    | summarize KnownIps = make_set(CallerIpAddress, 200) by Caller;
+runs
+| where TimeGenerated > ago(lookback)
+| summarize VMs = dcount(Vm), VmList = make_set(Vm, 25), Runs = count(), Ips = make_set(CallerIpAddress, 10),
+            First = min(TimeGenerated), Last = max(TimeGenerated)
+    by Caller, Window = bin(TimeGenerated, window)
+| join kind=leftouter knownIps on Caller
+| extend NewIps = set_difference(Ips, coalesce(KnownIps, dynamic([])))
+| extend FanOut = VMs >= minVMs, NewAddress = isnotempty(KnownIps) and array_length(NewIps) > 0
+| where FanOut or NewAddress
+| project Window, Caller, VMs, Runs, VmList, Ips, NewIps, FanOut, NewAddress, First, Last
+| order by VMs desc
+// Triage: read what ran (guest: Run Command extension download folder and PowerShell 4104 on Windows, the extension's
+// log directory on Linux); check whether the caller's secret was read from Key Vault shortly before; check whether a
+// domain controller is in VmList. Rotate the caller's credential and scope VM Contributor down.
+// False positives: patch and configuration pipelines, Defender for Cloud remediation, break-glass admins.
