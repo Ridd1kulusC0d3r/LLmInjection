@@ -75,11 +75,11 @@ Contagens de `data/stats.json` em 2026-12-31. Confiança na escala ICD 203; "obs
 | Registro | Total | Confiança alta | Moderada | Baixa | Evidência observada | Um só publicador |
 | --- | --- | --- | --- | --- | --- | --- |
 | Atores | 100 | 4 | 93 | 3 | 73 | 87 |
-| Campanhas | 193 | 15 | 175 | 3 | 121 | 172 |
-| Incidentes | 251 | 27 | 206 | 18 | 98 | 208 |
-| Relações no grafo | 1315 | 58 | 1197 | 60 | 410 | 1164 |
+| Campanhas | 193 | 15 | 175 | 3 | 121 | 171 |
+| Incidentes | 252 | 27 | 207 | 18 | 99 | 208 |
+| Relações no grafo | 1325 | 58 | 1203 | 64 | 410 | 1172 |
 
-**Fontes:** 1273. Confiabilidade A 429, B 588, C 128, D 120; credibilidade 1 184, 2 871, 3 181, 4 1, 6 36. **Vulnerabilidades:** 322. **Detecções:** 88 (N0 54, N1 4, N2 30, N3 0, N4 0). **Faixas de casos:** 13, com 171 casos distintos. **Dossiês de ferramenta:** 91. **IOCs:** 237.
+**Fontes:** 1279. Confiabilidade A 430, B 589, C 129, D 123; credibilidade 1 186, 2 872, 3 183, 4 1, 6 37. **Vulnerabilidades:** 322. **Detecções:** 94 (N0 54, N1 4, N2 36, N3 0, N4 0). **Faixas de casos:** 13, com 171 casos distintos. **Dossiês de ferramenta:** 91. **IOCs:** 254.
 <!-- END cti:report-base -->
 
 ## 2. Como avaliamos: evidência, confiança e fontes
@@ -120,7 +120,7 @@ Um relatório do GTIG passa a ser "B2", não "A". Só <!--n:pct(s.sources.reliab
 
 O país saiu do texto livre e virou quatro campos: país em código ISO (ou vazio), tipo de nexo, base da atribuição e confiança da atribuição. A atribuição é a dos fornecedores citados, não nossa, e a contagem não é um ranking de países (seção 5).
 
-O status de cada detecção agora é calculado pelo nível de maturidade (N0 ideia, N1 regra escrita, N2 testada com dados de exemplo, N3 validada com dados reais simulados, N4 em produção): <!--n:s.detections.maturity_level.N0-->54<!--/n--> em N0, <!--n:s.detections.maturity_level.N1-->4<!--/n--> em N1, <!--n:s.detections.maturity_level.N2-->30<!--/n--> em N2 e nenhuma em N3 ou N4 (seção 16).
+O status de cada detecção agora é calculado pelo nível de maturidade (N0 ideia, N1 regra escrita, N2 testada com dados de exemplo, N3 validada com dados reais simulados, N4 em produção): <!--n:s.detections.maturity_level.N0-->54<!--/n--> em N0, <!--n:s.detections.maturity_level.N1-->4<!--/n--> em N1, <!--n:s.detections.maturity_level.N2-->36<!--/n--> em N2 e nenhuma em N3 ou N4 (seção 16).
 
 ### O que isso muda neste relatório
 
@@ -1246,24 +1246,24 @@ Escrever regra não é o mesmo que detectar. A tabela mede o que o repositório 
 | --- | --- | --- | --- |
 | N0 | Especificação | hipótese e telemetria em `data/detections.json`, sem severidade (nada foi testado para ser classificado) | 54 |
 | N1 | Regra escrita | arquivo em `detections/<formato>/` | 4 |
-| N2 | Testada | fixtures positivas e negativas em `tests/sigma/` passando no CI | 30 |
+| N2 | Testada | fixtures positivas e negativas em `tests/sigma/` passando no CI | 36 |
 | N3 | Validada em telemetria real | campo `validation` com data, ambiente e resultado | 0 |
 | N4 | Em produção | campo `fp_rate` medido (alertas falsos por semana) | 0 |
 
-Total: 88 detecções. Nenhuma está em N3 ou N4: o repositório ainda não registra replay em telemetria real nem taxa de falso positivo. Essa é a principal lacuna de engenharia de detecção, e ela não se resolve escrevendo mais regras.
+Total: 94 detecções. Nenhuma está em N3 ou N4: o repositório ainda não registra replay em telemetria real nem taxa de falso positivo. Essa é a principal lacuna de engenharia de detecção, e ela não se resolve escrevendo mais regras.
 
-Replay sintético (`scripts/synthetic_replay.py`, campo `replay_validated`): 23 de 30 regras testadas passam (positivos disparam, negativos de fronteira e atividade benigna da mesma fonte de log ficam quietos). É evidência, não nível: eventos montados a partir das strings da própria regra não substituem telemetria real e não sobem nenhuma detecção a N3. Detalhes em `lab-results/replay/synthetic-rules.json`.
+Replay sintético (`scripts/synthetic_replay.py`, campo `replay_validated`): 28 de 36 regras testadas passam (positivos disparam, negativos de fronteira e atividade benigna da mesma fonte de log ficam quietos). É evidência, não nível: eventos montados a partir das strings da própria regra não substituem telemetria real e não sobem nenhuma detecção a N3. Detalhes em `lab-results/replay/synthetic-rules.json`.
 
 Quantas detecções dependem de cada fonte, quantas têm regra e quantas têm teste. Uma fonte com muita dependência e nenhuma regra é onde a coleta existe e a detecção não.
 
 | Fonte de log | Detecções que dependem dela | Com regra | Testadas |
 | --- | --- | --- | --- |
-| Processos (EDR, Sysmon, auditd) | 32 | 22 | 21 |
+| Processos (EDR, Sysmon, auditd) | 36 | 26 | 25 |
 | Arquivos | 23 | 12 | 11 |
-| Rede, DNS e proxy | 34 | 20 | 19 |
-| Web, WAF e CDN | 13 | 7 | 7 |
-| Nuvem (CloudTrail, Azure Activity, GCP Audit) | 12 | 6 | 4 |
-| Identidade (Entra ID, Okta, IdP) | 19 | 7 | 4 |
+| Rede, DNS e proxy | 35 | 21 | 20 |
+| Web, WAF e CDN | 14 | 8 | 8 |
+| Nuvem (CloudTrail, Azure Activity, GCP Audit) | 15 | 9 | 7 |
+| Identidade (Entra ID, Okta, IdP) | 23 | 11 | 8 |
 | Gateway e logs de LLM | 14 | 8 | 8 |
 | Agentes e MCP (tool calls) | 46 | 22 | 22 |
 | Código, CI e registros de pacote | 19 | 7 | 7 |
@@ -1272,7 +1272,7 @@ Quantas detecções dependem de cada fonte, quantas têm regra e quantas têm te
 
 ### Indicadores publicados
 
-Use como apoio de busca retrospectiva; todos têm vida curta. Os <!--n:i.total-->237<!--/n--> indicadores das ferramentas agênticas, com validade calculada, estão no Apêndice C e em STIX 2.1 e MISP em `exports/` (o indicador expirado vai com `to_ids` falso: serve para caça, não para bloqueio).
+Use como apoio de busca retrospectiva; todos têm vida curta. Os <!--n:i.total-->254<!--/n--> indicadores das ferramentas agênticas, com validade calculada, estão no Apêndice C e em STIX 2.1 e MISP em `exports/` (o indicador expirado vai com `to_ids` falso: serve para caça, não para bloqueio).
 
 | Indicador | Tipo | Contexto | Fonte |
 | --- | --- | --- | --- |
