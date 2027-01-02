@@ -5,9 +5,9 @@
     "data_by": "ONYPHE (category:ctiscan for IPs, category:ctiurl for domains)",
     "method": "Passive. The tracker reads ONYPHE scan data and never connects to a listed host; this repository only reads the tracker's public exports. Two independent fingerprint families on one IP make it confirmed, one makes it probable. Honeypots and IPs answering on 150 ports or more are dropped. Active = seen in the last 7 days.",
     "caveat": "A listed IP runs an exposed instance; that says nothing about who runs it or why (researchers, students, penetration testers and attackers all appear). A CDN-front IP is shared by unrelated sites: search the domain instead. A cloud IP can change owner within minutes: compare log dates with first and last seen. Counts are IPs, not machines. Clusters are a shared build detail, not an attribution.",
-    "ref_day": "2026-12-30",
-    "active_since": "2026-12-24",
-    "fetched_at": "2026-12-31T00:40:34Z",
+    "ref_day": "2027-01-01",
+    "active_since": "2026-12-26",
+    "fetched_at": "2027-01-02T00:56:53Z",
     "exports": {
       "ips.txt": "https://offensive.agency/api/ips.txt",
       "domains.txt": "https://offensive.agency/api/domains.txt",
@@ -17,116 +17,116 @@
     }
   },
   "totals": {
-    "active_ips": 7521,
-    "all_time_ips": 26696,
-    "new_ips": 3176,
-    "multi_agent_ips": 563,
-    "ips_with_c2": 44,
-    "domains": 1615,
-    "domains_behind_cdn": 191,
+    "active_ips": 6853,
+    "all_time_ips": 27268,
+    "new_ips": 2572,
+    "multi_agent_ips": 553,
+    "ips_with_c2": 41,
+    "domains": 1231,
+    "domains_behind_cdn": 229,
     "network": {
-      "cdn": 227,
-      "cloud": 442,
-      "hosting": 6852
+      "cdn": 261,
+      "cloud": 439,
+      "hosting": 6153
     },
-    "cdn_front_ips_in_hosts": 227,
-    "agents": 48
+    "cdn_front_ips_in_hosts": 261,
+    "agents": 50
   },
   "agents": [
     {
       "slug": "artex",
       "name": "ARTEX",
       "tool_id": "TOOL-ARTEX",
-      "active": 5775,
-      "confirmed": 4667,
-      "probable": 1108,
-      "new": 2653,
-      "all_time": 20659,
+      "active": 5395,
+      "confirmed": 4273,
+      "probable": 1122,
+      "new": 2237,
+      "all_time": 21118,
       "main_port": "8787",
       "ports": [
         [
           "8787",
-          2678
+          2617
         ],
         [
           "443",
-          1824
+          1595
         ],
         [
           "80",
-          1553
+          1514
         ],
         [
           "8443",
-          190
+          113
         ],
         [
           "8080",
-          75
+          71
         ]
       ],
       "countries": [
         [
           "US",
-          1479
+          1332
         ],
         [
           "HK",
-          1245
+          1205
         ],
         [
           "CN",
-          685
+          648
         ],
         [
           "SG",
-          357
+          341
         ],
         [
           "JP",
-          321
+          303
         ],
         [
           "DE",
-          229
-        ],
-        [
-          "KR",
-          199
+          208
         ],
         [
           "NL",
-          195
+          202
         ],
         [
           "FR",
-          184
+          194
         ],
         [
-          "MY",
-          120
+          "KR",
+          170
+        ],
+        [
+          "ID",
+          104
         ]
       ],
       "hosters": [
         [
           "Alibaba (US) Technology Co., Ltd.",
-          752
+          498
         ],
         [
           "CTG Server Limited",
-          340
+          335
         ],
         [
           "Hangzhou Alibaba Advertising Co.,Ltd.",
-          229
-        ],
-        [
-          "Shenzhen Tencent Computer Systems Company Limited",
-          185
+          224
         ],
         [
           "Cloudflare, Inc.",
-          166
+          187
+        ],
+        [
+          "Shenzhen Tencent Computer Systems Company Limited",
+          174
         ]
       ],
       "series": [
@@ -184,23 +184,25 @@
         1134,
         715,
         845,
-        1042,
+        1043,
         1473,
-        1542,
+        1543,
         1957,
-        1829,
+        1830,
         997,
-        791,
-        1267,
+        792,
+        1268,
         1783,
         1279,
-        1279,
-        1271,
-        1886,
+        1280,
+        1273,
+        1887,
         1102,
         958,
         1113,
-        965
+        1241,
+        1067,
+        852
       ],
       "tracker_url": "https://offensive.agency/agent/artex",
       "fingerprints": [
@@ -231,46 +233,46 @@
       "slug": "cyberstrikeai",
       "name": "CyberStrikeAI",
       "tool_id": "TOOL-CYBERSTRIKEAI",
-      "active": 947,
-      "confirmed": 870,
-      "probable": 77,
-      "new": 345,
-      "all_time": 3124,
+      "active": 743,
+      "confirmed": 676,
+      "probable": 67,
+      "new": 182,
+      "all_time": 3175,
       "main_port": "8080",
       "ports": [
         [
           "8080",
-          716
+          514
         ],
         [
           "80",
-          121
+          132
         ],
         [
           "443",
-          109
+          118
         ],
         [
           "8443",
-          38
+          37
         ],
         [
           "18080",
-          20
+          22
         ]
       ],
       "countries": [
         [
-          "US",
-          326
-        ],
-        [
           "HK",
-          270
+          265
         ],
         [
           "CN",
-          182
+          169
+        ],
+        [
+          "US",
+          153
         ],
         [
           "SG",
@@ -278,49 +280,49 @@
         ],
         [
           "KR",
-          31
+          28
         ],
         [
           "JP",
-          27
-        ],
-        [
-          "MY",
-          9
+          25
         ],
         [
           "DE",
-          8
-        ],
-        [
-          "VN",
           7
         ],
         [
-          "NL",
-          5
+          "MY",
+          6
+        ],
+        [
+          "FR",
+          6
+        ],
+        [
+          "VN",
+          6
         ]
       ],
       "hosters": [
         [
-          "FASTNET DATA INC",
-          233
-        ],
-        [
           "CTG Server Limited",
-          107
+          100
         ],
         [
           "Law's Cloud Infrastructure Limited",
-          60
+          68
+        ],
+        [
+          "FASTNET DATA INC",
+          64
         ],
         [
           "Hangzhou Alibaba Advertising Co.,Ltd.",
-          52
+          50
         ],
         [
           "Shenzhen Tencent Computer Systems Company Limited",
-          32
+          28
         ]
       ],
       "series": [
@@ -394,7 +396,9 @@
         189,
         190,
         277,
-        186
+        244,
+        276,
+        175
       ],
       "tracker_url": "https://offensive.agency/agent/cyberstrikeai",
       "fingerprints": [
@@ -415,96 +419,96 @@
       "slug": "hexstrike",
       "name": "HexStrike AI",
       "tool_id": "TOOL-HEXSTRIKE-AI",
-      "active": 483,
+      "active": 476,
       "confirmed": 0,
-      "probable": 483,
-      "new": 97,
-      "all_time": 1108,
+      "probable": 476,
+      "new": 103,
+      "all_time": 1150,
       "main_port": "8080",
       "ports": [
         [
           "8080",
-          313
+          290
         ],
         [
           "443",
-          91
+          121
         ],
         [
           "80",
-          83
+          94
         ],
         [
           "8443",
-          29
+          27
         ],
         [
-          "18080",
-          11
+          "8081",
+          13
         ]
       ],
       "countries": [
         [
           "HK",
-          164
+          168
         ],
         [
           "CN",
-          135
+          125
         ],
         [
           "US",
-          64
+          72
         ],
         [
           "KR",
-          27
+          25
         ],
         [
           "SG",
-          26
+          23
         ],
         [
           "JP",
-          18
+          15
         ],
         [
           "DE",
-          7
-        ],
-        [
-          "VN",
           6
         ],
         [
-          "MY",
+          "VN",
           5
         ],
         [
           "LT",
           4
+        ],
+        [
+          "CH",
+          3
         ]
       ],
       "hosters": [
         [
-          "CTG Server Limited",
-          47
+          "Law's Cloud Infrastructure Limited",
+          55
         ],
         [
-          "Law's Cloud Infrastructure Limited",
-          44
+          "CTG Server Limited",
+          46
         ],
         [
           "Hangzhou Alibaba Advertising Co.,Ltd.",
-          42
+          39
+        ],
+        [
+          "Cloudflare, Inc.",
+          25
         ],
         [
           "Cloudie Limited",
-          27
-        ],
-        [
-          "Shenzhen Tencent Computer Systems Company Limited",
-          21
+          22
         ]
       ],
       "series": [
@@ -578,7 +582,9 @@
         64,
         53,
         110,
-        4
+        85,
+        113,
+        2
       ],
       "tracker_url": "https://offensive.agency/agent/hexstrike",
       "fingerprints": [
@@ -591,45 +597,405 @@
       "project": "https://github.com/0x4m4/hexstrike-ai"
     },
     {
+      "slug": "pentagi",
+      "name": "PentAGI",
+      "tool_id": "TOOL-PENTAGI",
+      "active": 167,
+      "confirmed": 156,
+      "probable": 11,
+      "new": 38,
+      "all_time": 1250,
+      "main_port": "8443",
+      "ports": [
+        [
+          "8443",
+          125
+        ],
+        [
+          "443",
+          22
+        ],
+        [
+          "80",
+          10
+        ],
+        [
+          "8444",
+          7
+        ],
+        [
+          "9443",
+          4
+        ]
+      ],
+      "countries": [
+        [
+          "US",
+          40
+        ],
+        [
+          "SG",
+          26
+        ],
+        [
+          "HK",
+          20
+        ],
+        [
+          "CN",
+          17
+        ],
+        [
+          "NL",
+          11
+        ],
+        [
+          "DE",
+          6
+        ],
+        [
+          "JP",
+          5
+        ],
+        [
+          "ID",
+          4
+        ],
+        [
+          "FR",
+          4
+        ],
+        [
+          "VN",
+          4
+        ]
+      ],
+      "hosters": [
+        [
+          "Oracle Corporation",
+          13
+        ],
+        [
+          "DigitalOcean, LLC",
+          12
+        ],
+        [
+          "CTG Server Limited",
+          12
+        ],
+        [
+          "Hangzhou Alibaba Advertising Co.,Ltd.",
+          8
+        ],
+        [
+          "Alibaba (US) Technology Co., Ltd.",
+          7
+        ]
+      ],
+      "series": [
+        48,
+        143,
+        131,
+        105,
+        74,
+        109,
+        132,
+        134,
+        134,
+        127,
+        100,
+        75,
+        108,
+        128,
+        144,
+        180,
+        131,
+        115,
+        81,
+        101,
+        133,
+        136,
+        137,
+        125,
+        100,
+        67,
+        155,
+        190,
+        145,
+        127,
+        207,
+        91,
+        75,
+        95,
+        149,
+        98,
+        52,
+        62,
+        94,
+        40,
+        45,
+        48,
+        56,
+        86,
+        51,
+        52,
+        37,
+        88,
+        47,
+        54,
+        47,
+        97,
+        54,
+        44,
+        35,
+        97,
+        46,
+        51,
+        38,
+        56,
+        60,
+        37,
+        45,
+        44,
+        85,
+        35,
+        45,
+        32,
+        65,
+        40,
+        48,
+        34,
+        32
+      ],
+      "tracker_url": "https://offensive.agency/agent/pentagi",
+      "fingerprints": [
+        "html.title.text:\"PentAGI\"",
+        "cert.issuer.o:\"PentAGI\"",
+        "cert.issuer.cn:\"PentAGI CA\"",
+        "cert.subject.an:\"pentagi.local\"",
+        "favicon.data.md5:c7bf380529c43568d4bcad5e52c90c32",
+        "favicon.data.md5:d2fbb03231198e21b2e866363272a3d4",
+        "favicon.data.md5:bcfaddafe9133ff84ed893bb71d385a9"
+      ],
+      "project": "https://github.com/vxcontrol/pentagi"
+    },
+    {
+      "slug": "hermes-agent",
+      "name": "Hermes Agent",
+      "tool_id": "TOOL-HERMES-AGENT",
+      "active": 166,
+      "confirmed": 0,
+      "probable": 166,
+      "new": 26,
+      "all_time": 959,
+      "main_port": "9119",
+      "ports": [
+        [
+          "9119",
+          85
+        ],
+        [
+          "443",
+          35
+        ],
+        [
+          "80",
+          27
+        ],
+        [
+          "8080",
+          4
+        ],
+        [
+          "3000",
+          2
+        ]
+      ],
+      "countries": [
+        [
+          "CN",
+          71
+        ],
+        [
+          "US",
+          34
+        ],
+        [
+          "DE",
+          13
+        ],
+        [
+          "FR",
+          8
+        ],
+        [
+          "BR",
+          7
+        ],
+        [
+          "MY",
+          5
+        ],
+        [
+          "IN",
+          4
+        ],
+        [
+          "SG",
+          4
+        ],
+        [
+          "KR",
+          3
+        ],
+        [
+          "RU",
+          2
+        ]
+      ],
+      "hosters": [
+        [
+          "Shenzhen Tencent Computer Systems Company Limited",
+          27
+        ],
+        [
+          "Hangzhou Alibaba Advertising Co.,Ltd.",
+          27
+        ],
+        [
+          "Oracle Corporation",
+          17
+        ],
+        [
+          "Hostinger Operations UAB",
+          16
+        ],
+        [
+          "Cloudflare, Inc.",
+          9
+        ]
+      ],
+      "series": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        76,
+        96,
+        93,
+        41,
+        33,
+        65,
+        118,
+        98,
+        92,
+        84,
+        39,
+        29,
+        58,
+        97,
+        95,
+        78,
+        78,
+        39,
+        24,
+        57,
+        87,
+        78,
+        78,
+        68,
+        46,
+        37,
+        69,
+        87,
+        72,
+        74,
+        56,
+        33,
+        20,
+        58,
+        87,
+        63,
+        72,
+        54,
+        39,
+        20,
+        56,
+        65,
+        63,
+        64,
+        92,
+        52,
+        46,
+        41,
+        54,
+        43,
+        55,
+        42,
+        26,
+        20,
+        37,
+        63,
+        47,
+        49,
+        34,
+        25,
+        16,
+        33,
+        38,
+        32,
+        42,
+        26
+      ],
+      "tracker_url": "https://offensive.agency/agent/hermes-agent",
+      "fingerprints": [
+        "html.title.text:\"Hermes Agent - Dashboard\""
+      ],
+      "project": "https://github.com/NousResearch/hermes-agent"
+    },
+    {
       "slug": "viper",
       "name": "Viper",
       "tool_id": "TOOL-VIPER",
-      "active": 255,
-      "confirmed": 18,
-      "probable": 237,
+      "active": 154,
+      "confirmed": 17,
+      "probable": 137,
       "new": 1,
       "all_time": 357,
       "main_port": "8080",
       "ports": [
         [
           "8080",
-          205
+          104
         ],
         [
           "60000",
           37
         ],
         [
-          "12345",
+          "61234",
           1
         ],
         [
-          "60001",
+          "58888",
           1
         ],
         [
-          "50000",
+          "80",
           1
         ]
       ],
       "countries": [
         [
           "HK",
-          213
+          112
         ],
         [
           "CN",
-          25
+          26
         ],
         [
           "US",
@@ -640,15 +1006,15 @@
           4
         ],
         [
-          "FR",
-          2
-        ],
-        [
           "MY",
           2
         ],
         [
           "SA",
+          1
+        ],
+        [
+          "FR",
           1
         ],
         [
@@ -659,7 +1025,7 @@
       "hosters": [
         [
           "SonderCloud Limited",
-          205
+          104
         ],
         [
           "Shenzhen Tencent Computer Systems Company Limited",
@@ -667,7 +1033,7 @@
         ],
         [
           "Hangzhou Alibaba Advertising Co.,Ltd.",
-          7
+          8
         ],
         [
           "Yancy Limited",
@@ -749,7 +1115,9 @@
         63,
         21,
         9,
-        12
+        13,
+        7,
+        11
       ],
       "tracker_url": "https://offensive.agency/agent/viper",
       "fingerprints": [
@@ -762,390 +1130,34 @@
       "project": "https://github.com/FunnyWolf/Viper"
     },
     {
-      "slug": "pentagi",
-      "name": "PentAGI",
-      "tool_id": "TOOL-PENTAGI",
-      "active": 177,
-      "confirmed": 164,
-      "probable": 13,
-      "new": 40,
-      "all_time": 1242,
-      "main_port": "8443",
-      "ports": [
-        [
-          "8443",
-          132
-        ],
-        [
-          "443",
-          24
-        ],
-        [
-          "80",
-          9
-        ],
-        [
-          "8444",
-          5
-        ],
-        [
-          "1024",
-          3
-        ]
-      ],
-      "countries": [
-        [
-          "US",
-          42
-        ],
-        [
-          "SG",
-          26
-        ],
-        [
-          "HK",
-          23
-        ],
-        [
-          "CN",
-          20
-        ],
-        [
-          "NL",
-          10
-        ],
-        [
-          "DE",
-          7
-        ],
-        [
-          "FR",
-          5
-        ],
-        [
-          "GB",
-          4
-        ],
-        [
-          "CA",
-          4
-        ],
-        [
-          "ID",
-          4
-        ]
-      ],
-      "hosters": [
-        [
-          "Oracle Corporation",
-          13
-        ],
-        [
-          "DigitalOcean, LLC",
-          12
-        ],
-        [
-          "CTG Server Limited",
-          11
-        ],
-        [
-          "Hangzhou Alibaba Advertising Co.,Ltd.",
-          8
-        ],
-        [
-          "Netsec Limited",
-          6
-        ]
-      ],
-      "series": [
-        48,
-        143,
-        131,
-        105,
-        74,
-        109,
-        132,
-        134,
-        134,
-        127,
-        100,
-        75,
-        108,
-        128,
-        144,
-        180,
-        131,
-        115,
-        81,
-        101,
-        133,
-        136,
-        137,
-        125,
-        100,
-        67,
-        155,
-        190,
-        145,
-        127,
-        207,
-        91,
-        75,
-        95,
-        149,
-        98,
-        52,
-        62,
-        94,
-        40,
-        45,
-        48,
-        56,
-        86,
-        51,
-        52,
-        37,
-        88,
-        47,
-        54,
-        47,
-        97,
-        54,
-        44,
-        35,
-        97,
-        46,
-        51,
-        38,
-        56,
-        60,
-        37,
-        45,
-        44,
-        85,
-        35,
-        45,
-        32,
-        65,
-        40,
-        43
-      ],
-      "tracker_url": "https://offensive.agency/agent/pentagi",
-      "fingerprints": [
-        "html.title.text:\"PentAGI\"",
-        "cert.issuer.o:\"PentAGI\"",
-        "cert.issuer.cn:\"PentAGI CA\"",
-        "cert.subject.an:\"pentagi.local\"",
-        "favicon.data.md5:c7bf380529c43568d4bcad5e52c90c32",
-        "favicon.data.md5:d2fbb03231198e21b2e866363272a3d4",
-        "favicon.data.md5:bcfaddafe9133ff84ed893bb71d385a9"
-      ],
-      "project": "https://github.com/vxcontrol/pentagi"
-    },
-    {
-      "slug": "hermes-agent",
-      "name": "Hermes Agent",
-      "tool_id": "TOOL-HERMES-AGENT",
-      "active": 171,
-      "confirmed": 0,
-      "probable": 171,
-      "new": 33,
-      "all_time": 950,
-      "main_port": "9119",
-      "ports": [
-        [
-          "9119",
-          89
-        ],
-        [
-          "443",
-          32
-        ],
-        [
-          "80",
-          28
-        ],
-        [
-          "8080",
-          4
-        ],
-        [
-          "3000",
-          3
-        ]
-      ],
-      "countries": [
-        [
-          "CN",
-          75
-        ],
-        [
-          "US",
-          32
-        ],
-        [
-          "DE",
-          12
-        ],
-        [
-          "FR",
-          8
-        ],
-        [
-          "MY",
-          7
-        ],
-        [
-          "IN",
-          6
-        ],
-        [
-          "BR",
-          6
-        ],
-        [
-          "KR",
-          5
-        ],
-        [
-          "SG",
-          4
-        ],
-        [
-          "HK",
-          3
-        ]
-      ],
-      "hosters": [
-        [
-          "Hangzhou Alibaba Advertising Co.,Ltd.",
-          28
-        ],
-        [
-          "Shenzhen Tencent Computer Systems Company Limited",
-          26
-        ],
-        [
-          "Hostinger Operations UAB",
-          18
-        ],
-        [
-          "Oracle Corporation",
-          17
-        ],
-        [
-          "Cloudflare, Inc.",
-          7
-        ]
-      ],
-      "series": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        76,
-        96,
-        93,
-        41,
-        33,
-        65,
-        118,
-        98,
-        92,
-        84,
-        39,
-        29,
-        58,
-        97,
-        95,
-        78,
-        78,
-        39,
-        24,
-        57,
-        87,
-        78,
-        78,
-        68,
-        46,
-        37,
-        69,
-        87,
-        72,
-        74,
-        56,
-        33,
-        20,
-        58,
-        87,
-        63,
-        72,
-        54,
-        39,
-        20,
-        56,
-        65,
-        63,
-        64,
-        92,
-        52,
-        46,
-        41,
-        54,
-        43,
-        55,
-        42,
-        26,
-        20,
-        37,
-        63,
-        47,
-        49,
-        34,
-        25,
-        16,
-        33,
-        38,
-        25
-      ],
-      "tracker_url": "https://offensive.agency/agent/hermes-agent",
-      "fingerprints": [
-        "html.title.text:\"Hermes Agent - Dashboard\""
-      ],
-      "project": "https://github.com/NousResearch/hermes-agent"
-    },
-    {
       "slug": "redamon",
       "name": "RedAmon",
       "tool_id": "TOOL-REDAMON",
-      "active": 77,
-      "confirmed": 72,
+      "active": 75,
+      "confirmed": 70,
       "probable": 5,
-      "new": 40,
-      "all_time": 180,
+      "new": 20,
+      "all_time": 182,
       "main_port": "3000",
       "ports": [
         [
           "3000",
-          68
+          66
         ],
         [
           "443",
-          4
-        ],
-        [
-          "3003",
-          2
-        ],
-        [
-          "3001",
-          1
+          5
         ],
         [
           "80",
+          2
+        ],
+        [
+          "11000",
+          1
+        ],
+        [
+          "8444",
           1
         ]
       ],
@@ -1156,22 +1168,10 @@
         ],
         [
           "US",
-          6
-        ],
-        [
-          "NL",
-          3
-        ],
-        [
-          "FR",
-          2
+          7
         ],
         [
           "ZA",
-          2
-        ],
-        [
-          "SG",
           2
         ],
         [
@@ -1179,15 +1179,27 @@
           2
         ],
         [
-          "CN",
+          "SG",
+          2
+        ],
+        [
+          "NL",
+          2
+        ],
+        [
+          "IR",
           1
         ],
         [
-          "BR",
+          "MY",
           1
         ],
         [
-          "RU",
+          "UA",
+          1
+        ],
+        [
+          "FR",
           1
         ]
       ],
@@ -1205,11 +1217,11 @@
           2
         ],
         [
-          "Shenzhen Tencent Computer Systems Company Limited",
+          "Verizon Business",
           1
         ],
         [
-          "DigitalOcean, LLC",
+          "Asre Pardazeshe Ettelaate Amin Institute",
           1
         ]
       ],
@@ -1284,7 +1296,9 @@
         13,
         19,
         19,
-        17
+        34,
+        43,
+        11
       ],
       "tracker_url": "https://offensive.agency/agent/redamon",
       "fingerprints": [
@@ -1299,11 +1313,11 @@
       "slug": "cairn",
       "name": "Cairn",
       "tool_id": "TOOL-CAIRN",
-      "active": 46,
-      "confirmed": 43,
-      "probable": 3,
-      "new": 19,
-      "all_time": 196,
+      "active": 44,
+      "confirmed": 42,
+      "probable": 2,
+      "new": 18,
+      "all_time": 201,
       "main_port": "8000",
       "ports": [
         [
@@ -1312,33 +1326,29 @@
         ],
         [
           "443",
-          3
+          2
         ],
         [
           "80",
           2
         ],
         [
-          "8100",
+          "20201",
           1
         ],
         [
-          "8880",
+          "35000",
           1
         ]
       ],
       "countries": [
         [
           "NL",
-          12
+          13
         ],
         [
           "CN",
           6
-        ],
-        [
-          "DE",
-          5
         ],
         [
           "JP",
@@ -1349,46 +1359,50 @@
           4
         ],
         [
-          "RU",
-          3
-        ],
-        [
-          "SI",
-          2
+          "DE",
+          4
         ],
         [
           "GB",
+          3
+        ],
+        [
+          "RU",
           2
         ],
         [
           "US",
+          2
+        ],
+        [
+          "IN",
           1
         ],
         [
-          "BR",
+          "FR",
           1
         ]
       ],
       "hosters": [
         [
           "VPS Dedicated LLC",
-          10
+          9
+        ],
+        [
+          "Hangzhou Alibaba Advertising Co.,Ltd.",
+          4
         ],
         [
           "DigitalOcean, LLC",
           3
         ],
         [
-          "Hangzhou Alibaba Advertising Co.,Ltd.",
+          "Tencent Building, Kejizhongyi Avenue",
           3
         ],
         [
-          "Hostinger Operations UAB",
-          2
-        ],
-        [
-          "Shenzhen Tencent Computer Systems Company Limited",
-          2
+          "Servury",
+          3
         ]
       ],
       "series": [
@@ -1462,7 +1476,9 @@
         8,
         13,
         15,
-        12
+        14,
+        11,
+        10
       ],
       "tracker_url": "https://offensive.agency/agent/cairn",
       "fingerprints": [
@@ -1479,199 +1495,60 @@
       "project": "https://github.com/oritera/Cairn"
     },
     {
-      "slug": "vulnclaw",
-      "name": "VulnClaw",
-      "tool_id": "TOOL-VULNCLAW",
-      "active": 44,
-      "confirmed": 0,
-      "probable": 44,
-      "new": 2,
-      "all_time": 45,
-      "main_port": "9977",
-      "ports": [
-        [
-          "9977",
-          40
-        ],
-        [
-          "7788",
-          3
-        ],
-        [
-          "7794",
-          1
-        ],
-        [
-          "7797",
-          1
-        ],
-        [
-          "7789",
-          1
-        ]
-      ],
-      "countries": [
-        [
-          "HK",
-          40
-        ],
-        [
-          "CN",
-          3
-        ],
-        [
-          "US",
-          1
-        ]
-      ],
-      "hosters": [
-        [
-          "Netsec Limited",
-          40
-        ],
-        [
-          "Shenzhen Tencent Computer Systems Company Limited",
-          2
-        ],
-        [
-          "Hubei Feixun Network Co., Ltd",
-          1
-        ],
-        [
-          "Alibaba (US) Technology Co., Ltd.",
-          1
-        ]
-      ],
-      "series": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        7,
-        3,
-        0,
-        7,
-        5,
-        9,
-        9,
-        7,
-        3,
-        0,
-        5,
-        5,
-        9,
-        9,
-        8,
-        3,
-        0,
-        7,
-        5,
-        9,
-        9,
-        8,
-        3,
-        1,
-        7,
-        5,
-        8,
-        8,
-        7,
-        4,
-        0,
-        7,
-        5,
-        9,
-        9,
-        7,
-        4,
-        0,
-        7,
-        5,
-        9,
-        9,
-        7,
-        4,
-        0,
-        7,
-        5,
-        10,
-        9,
-        8,
-        4,
-        0,
-        7,
-        6,
-        8,
-        9,
-        9,
-        4,
-        1,
-        8,
-        5,
-        10
-      ],
-      "tracker_url": "https://offensive.agency/agent/vulnclaw",
-      "fingerprints": [
-        "html.title.raw:\"VulnClaw Web UI\""
-      ],
-      "project": "https://github.com/Netw0rkNoob/VulnClaw"
-    },
-    {
       "slug": "deepaudit",
       "name": "DeepAudit",
       "tool_id": "TOOL-DEEPAUDIT",
-      "active": 42,
-      "confirmed": 39,
+      "active": 44,
+      "confirmed": 41,
       "probable": 3,
-      "new": 2,
-      "all_time": 108,
+      "new": 4,
+      "all_time": 111,
       "main_port": "3000",
       "ports": [
         [
           "3000",
-          28
+          29
         ],
         [
           "8888",
-          5
+          6
         ],
         [
           "3030",
           4
         ],
         [
-          "80",
+          "443",
           3
         ],
         [
-          "443",
-          3
+          "3001",
+          2
         ]
       ],
       "countries": [
         [
           "CN",
-          23
+          22
         ],
         [
           "HK",
-          7
+          8
         ],
         [
           "US",
-          5
+          6
         ],
         [
           "SG",
           2
         ],
         [
-          "MM",
+          "CA",
+          1
+        ],
+        [
+          "DE",
           1
         ],
         [
@@ -1679,15 +1556,15 @@
           1
         ],
         [
-          "CA",
-          1
-        ],
-        [
           "TH",
           1
         ],
         [
-          "DE",
+          "MM",
+          1
+        ],
+        [
+          "NL",
           1
         ]
       ],
@@ -1709,7 +1586,7 @@
           3
         ],
         [
-          "Shenzhen Tencent Computer Systems Company Limited",
+          "Blatant Technologies, LLC",
           2
         ]
       ],
@@ -1784,7 +1661,9 @@
         7,
         10,
         6,
-        10
+        14,
+        28,
+        11
       ],
       "tracker_url": "https://offensive.agency/agent/deepaudit",
       "fingerprints": [
@@ -1794,19 +1673,164 @@
       "project": "https://github.com/lintsinghua/DeepAudit"
     },
     {
+      "slug": "vulnclaw",
+      "name": "VulnClaw",
+      "tool_id": "TOOL-VULNCLAW",
+      "active": 44,
+      "confirmed": 0,
+      "probable": 44,
+      "new": 0,
+      "all_time": 45,
+      "main_port": "9977",
+      "ports": [
+        [
+          "9977",
+          40
+        ],
+        [
+          "7788",
+          3
+        ],
+        [
+          "7789",
+          1
+        ],
+        [
+          "7794",
+          1
+        ],
+        [
+          "7797",
+          1
+        ]
+      ],
+      "countries": [
+        [
+          "HK",
+          40
+        ],
+        [
+          "CN",
+          3
+        ],
+        [
+          "US",
+          1
+        ]
+      ],
+      "hosters": [
+        [
+          "Netsec Limited",
+          40
+        ],
+        [
+          "Shenzhen Tencent Computer Systems Company Limited",
+          2
+        ],
+        [
+          "Alibaba (US) Technology Co., Ltd.",
+          1
+        ],
+        [
+          "Hubei Feixun Network Co., Ltd",
+          1
+        ]
+      ],
+      "series": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        3,
+        0,
+        7,
+        5,
+        9,
+        9,
+        7,
+        3,
+        0,
+        5,
+        5,
+        9,
+        9,
+        8,
+        3,
+        0,
+        7,
+        5,
+        9,
+        9,
+        8,
+        3,
+        1,
+        7,
+        5,
+        8,
+        8,
+        7,
+        4,
+        0,
+        7,
+        5,
+        9,
+        9,
+        7,
+        4,
+        0,
+        7,
+        5,
+        9,
+        9,
+        7,
+        4,
+        0,
+        7,
+        5,
+        10,
+        9,
+        8,
+        4,
+        0,
+        7,
+        6,
+        8,
+        9,
+        9,
+        4,
+        1,
+        8,
+        5,
+        10,
+        9,
+        9
+      ],
+      "tracker_url": "https://offensive.agency/agent/vulnclaw",
+      "fingerprints": [
+        "html.title.raw:\"VulnClaw Web UI\""
+      ],
+      "project": "https://github.com/Netw0rkNoob/VulnClaw"
+    },
+    {
       "slug": "oktos",
       "name": "Oktos",
       "tool_id": "TOOL-OKTOS",
-      "active": 33,
-      "confirmed": 27,
-      "probable": 6,
+      "active": 32,
+      "confirmed": 31,
+      "probable": 1,
       "new": 22,
       "all_time": 46,
       "main_port": "8080",
       "ports": [
         [
           "8080",
-          28
+          27
         ],
         [
           "8443",
@@ -1836,7 +1860,7 @@
         ],
         [
           "HK",
-          4
+          3
         ],
         [
           "JP",
@@ -1861,15 +1885,15 @@
           3
         ],
         [
-          "cognetcloud INC",
-          1
-        ],
-        [
           "CORENET CLOUD SDN. BHD.",
           1
         ],
         [
           "HostPapa",
+          1
+        ],
+        [
+          "Cloudie Limited",
           1
         ]
       ],
@@ -1944,6 +1968,8 @@
         2,
         14,
         17,
+        8,
+        8,
         7
       ],
       "tracker_url": "https://offensive.agency/agent/oktos",
@@ -1957,38 +1983,42 @@
       "slug": "strix",
       "name": "Strix",
       "tool_id": "TOOL-STRIX",
-      "active": 15,
-      "confirmed": 12,
+      "active": 17,
+      "confirmed": 14,
       "probable": 3,
-      "new": 4,
-      "all_time": 68,
+      "new": 9,
+      "all_time": 73,
       "main_port": "8080",
       "ports": [
         [
           "8080",
-          8
-        ],
-        [
-          "8899",
-          2
+          9
         ],
         [
           "443",
-          2
-        ],
-        [
-          "8890",
-          1
+          3
         ],
         [
           "9090",
+          1
+        ],
+        [
+          "8899",
+          1
+        ],
+        [
+          "8983",
           1
         ]
       ],
       "countries": [
         [
           "US",
-          6
+          5
+        ],
+        [
+          "MY",
+          3
         ],
         [
           "HK",
@@ -1999,10 +2029,6 @@
           2
         ],
         [
-          "NL",
-          1
-        ],
-        [
           "TR",
           1
         ],
@@ -2011,11 +2037,15 @@
           1
         ],
         [
-          "MY",
+          "ID",
           1
         ],
         [
-          "ID",
+          "NL",
+          1
+        ],
+        [
+          "RU",
           1
         ]
       ],
@@ -2025,19 +2055,19 @@
           2
         ],
         [
-          "Zenixcloud Inc",
-          1
-        ],
-        [
-          "TechTies Inc.",
-          1
-        ],
-        [
           "Superonline Iletisim Hizmetleri A.S.",
           1
         ],
         [
           "Uscloud Inc",
+          1
+        ],
+        [
+          "LUCIDACLOUD LIMITED",
+          1
+        ],
+        [
+          "cognetcloud INC",
           1
         ]
       ],
@@ -2112,7 +2142,9 @@
         2,
         2,
         5,
-        2
+        2,
+        5,
+        3
       ],
       "tracker_url": "https://offensive.agency/agent/strix",
       "fingerprints": [
@@ -2121,6 +2153,167 @@
         "app.data.text:\"StrixViewer\""
       ],
       "project": "https://github.com/usestrix/strix"
+    },
+    {
+      "slug": "toshell",
+      "name": "ToShell",
+      "tool_id": null,
+      "active": 17,
+      "confirmed": 16,
+      "probable": 1,
+      "new": 1,
+      "all_time": 44,
+      "main_port": "18081",
+      "ports": [
+        [
+          "18081",
+          13
+        ],
+        [
+          "1316",
+          2
+        ],
+        [
+          "18888",
+          1
+        ],
+        [
+          "443",
+          1
+        ],
+        [
+          "80",
+          1
+        ]
+      ],
+      "countries": [
+        [
+          "HK",
+          9
+        ],
+        [
+          "CN",
+          4
+        ],
+        [
+          "SG",
+          2
+        ],
+        [
+          "FR",
+          1
+        ],
+        [
+          "US",
+          1
+        ]
+      ],
+      "hosters": [
+        [
+          "Hangzhou Alibaba Advertising Co.,Ltd.",
+          2
+        ],
+        [
+          "AROSSCLOUD INC.",
+          2
+        ],
+        [
+          "CTG Server Limited",
+          2
+        ],
+        [
+          "China Telecom Beijing Tianjin Hebei Big Data Industry Park Branch",
+          1
+        ],
+        [
+          "VH Global Limited",
+          1
+        ]
+      ],
+      "series": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        4,
+        6,
+        5,
+        6,
+        1,
+        4,
+        4,
+        5,
+        6,
+        6,
+        4,
+        3,
+        2,
+        0,
+        2,
+        6,
+        5,
+        3,
+        5,
+        4,
+        3,
+        3,
+        5,
+        3,
+        5,
+        3,
+        6,
+        1,
+        2,
+        4,
+        3,
+        2
+      ],
+      "tracker_url": "https://offensive.agency/agent/toshell",
+      "fingerprints": [
+        "html.title.text:\"ToShell C2\"",
+        "html.title.text:\"MoonVeilShell C2\"",
+        "favicon.data.md5:5bf6ed637b5f1ed3aeaac678485d1f2a",
+        "cert.subject.cn:\"toshell-c2\"",
+        "cert.subject.o:\"ToShell\""
+      ],
+      "project": "https://github.com/iQingshan/Toshell"
     },
     {
       "slug": "strikeagent-atkbrain",
@@ -2135,29 +2328,29 @@
       "ports": [
         [
           "2334",
-          11
+          10
+        ],
+        [
+          "2335",
+          1
         ],
         [
           "8888",
           1
         ],
         [
-          "2335",
+          "2333",
           1
         ]
       ],
       "countries": [
         [
           "CN",
-          3
+          4
         ],
         [
           "HK",
           3
-        ],
-        [
-          "SG",
-          2
         ],
         [
           "MY",
@@ -2178,6 +2371,10 @@
         [
           "JP",
           1
+        ],
+        [
+          "SG",
+          1
         ]
       ],
       "hosters": [
@@ -2190,8 +2387,8 @@
           2
         ],
         [
-          "Oracle Corporation",
-          1
+          "Hangzhou Alibaba Advertising Co.,Ltd.",
+          2
         ],
         [
           "Advin Services LLC",
@@ -2273,7 +2470,9 @@
         0,
         3,
         0,
-        2
+        2,
+        3,
+        1
       ],
       "tracker_url": "https://offensive.agency/agent/strikeagent-atkbrain",
       "fingerprints": [
@@ -2286,31 +2485,31 @@
       "slug": "cyberstrike",
       "name": "CyberStrike",
       "tool_id": "TOOL-CYBERSTRIKE",
-      "active": 12,
-      "confirmed": 7,
+      "active": 11,
+      "confirmed": 6,
       "probable": 5,
-      "new": 4,
+      "new": 2,
       "all_time": 49,
-      "main_port": "4096",
+      "main_port": "443",
       "ports": [
-        [
-          "4096",
-          5
-        ],
         [
           "443",
           5
         ],
         [
-          "80",
-          2
+          "4096",
+          4
         ],
         [
-          "8088",
-          1
+          "80",
+          3
         ],
         [
           "7000",
+          1
+        ],
+        [
+          "8888",
           1
         ]
       ],
@@ -2318,10 +2517,6 @@
         [
           "CN",
           6
-        ],
-        [
-          "NL",
-          1
         ],
         [
           "DE",
@@ -2332,15 +2527,15 @@
           1
         ],
         [
+          "FR",
+          1
+        ],
+        [
           "US",
           1
         ],
         [
           "AU",
-          1
-        ],
-        [
-          "FR",
           1
         ]
       ],
@@ -2350,19 +2545,19 @@
           2
         ],
         [
-          "SERVERS TECH FZCO",
-          1
-        ],
-        [
-          "Shenzhen Tencent Computer Systems Company Limited",
-          1
-        ],
-        [
-          "Hubei Feixun Network Co., Ltd",
-          1
-        ],
-        [
           "DEDIK SERVICES LIMITED",
+          1
+        ],
+        [
+          "Tencent Building, Kejizhongyi Avenue",
+          1
+        ],
+        [
+          "GMO Internet, Inc.",
+          1
+        ],
+        [
+          "Contabo GmbH",
           1
         ]
       ],
@@ -2437,7 +2632,9 @@
         1,
         1,
         4,
-        3
+        4,
+        2,
+        1
       ],
       "tracker_url": "https://offensive.agency/agent/cyberstrike",
       "fingerprints": [
@@ -2450,56 +2647,44 @@
       "project": "https://github.com/CyberStrikeus/cyberstrike"
     },
     {
-      "slug": "xalgorix",
-      "name": "Xalgorix",
-      "tool_id": "TOOL-XALGORIX",
-      "active": 10,
-      "confirmed": 7,
-      "probable": 3,
-      "new": 3,
-      "all_time": 44,
-      "main_port": "443",
+      "slug": "ars0n",
+      "name": "The Ars0n Framework v2",
+      "tool_id": "TOOL-ARS0N",
+      "active": 9,
+      "confirmed": 2,
+      "probable": 7,
+      "new": 0,
+      "all_time": 10,
+      "main_port": "80",
       "ports": [
         [
-          "443",
-          3
+          "80",
+          6
         ],
         [
-          "1337",
+          "3000",
           2
         ],
         [
-          "10443",
-          1
-        ],
-        [
-          "9137",
-          1
-        ],
-        [
-          "8004",
+          "8080",
           1
         ]
       ],
       "countries": [
         [
-          "CN",
-          3
+          "FR",
+          4
+        ],
+        [
+          "IN",
+          2
         ],
         [
           "DE",
-          2
-        ],
-        [
-          "US",
-          2
-        ],
-        [
-          "TH",
           1
         ],
         [
-          "FR",
+          "GB",
           1
         ],
         [
@@ -2509,19 +2694,181 @@
       ],
       "hosters": [
         [
+          "Contabo GmbH",
+          4
+        ],
+        [
+          "MANAGE SERVER",
+          1
+        ],
+        [
+          "OVH SAS",
+          1
+        ],
+        [
+          "DigitalOcean, LLC",
+          1
+        ],
+        [
+          "Hostinger Operations UAB",
+          1
+        ]
+      ],
+      "series": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        2,
+        0,
+        1,
+        4,
+        1,
+        2,
+        1,
+        2,
+        0,
+        1,
+        5,
+        1,
+        3,
+        1,
+        4,
+        0,
+        1,
+        5,
+        1,
+        3,
+        2,
+        4,
+        0,
+        2,
+        6,
+        1,
+        3,
+        3,
+        3,
+        2,
+        1
+      ],
+      "tracker_url": "https://offensive.agency/agent/ars0n",
+      "fingerprints": [
+        "html.title.text:\"Ars0n Framework v2\"",
+        "favicon.data.md5:2e1a32c2d35b919e89d75b2c67db4dba"
+      ],
+      "project": "https://github.com/R-s0n/ars0n-framework-v2"
+    },
+    {
+      "slug": "xalgorix",
+      "name": "Xalgorix",
+      "tool_id": "TOOL-XALGORIX",
+      "active": 9,
+      "confirmed": 7,
+      "probable": 2,
+      "new": 3,
+      "all_time": 44,
+      "main_port": "443",
+      "ports": [
+        [
+          "443",
+          3
+        ],
+        [
+          "9137",
+          1
+        ],
+        [
+          "80",
+          1
+        ],
+        [
+          "9997",
+          1
+        ],
+        [
+          "8004",
+          1
+        ]
+      ],
+      "countries": [
+        [
+          "DE",
+          2
+        ],
+        [
+          "US",
+          2
+        ],
+        [
+          "CN",
+          2
+        ],
+        [
+          "NL",
+          1
+        ],
+        [
+          "TH",
+          1
+        ],
+        [
+          "FR",
+          1
+        ]
+      ],
+      "hosters": [
+        [
           "Hetzner Online GmbH",
           2
         ],
         [
-          "Shenzhen Tencent Computer Systems Company Limited",
-          1
-        ],
-        [
-          "Hangzhou Alibaba Advertising Co.,Ltd.",
-          1
-        ],
-        [
           "Uscloud Inc",
+          1
+        ],
+        [
+          "Microsoft Corporation",
+          1
+        ],
+        [
+          "Google LLC",
           1
         ],
         [
@@ -2600,7 +2947,9 @@
         2,
         3,
         2,
-        2
+        2,
+        3,
+        1
       ],
       "tracker_url": "https://offensive.agency/agent/xalgorix",
       "fingerprints": [
@@ -2613,154 +2962,6 @@
         "app.data.text:\"xalgorix-linux-amd64\""
       ],
       "project": "https://github.com/xalgorix/xalgorix"
-    },
-    {
-      "slug": "ars0n",
-      "name": "The Ars0n Framework v2",
-      "tool_id": "TOOL-ARS0N",
-      "active": 8,
-      "confirmed": 2,
-      "probable": 6,
-      "new": 0,
-      "all_time": 10,
-      "main_port": "80",
-      "ports": [
-        [
-          "80",
-          5
-        ],
-        [
-          "3000",
-          2
-        ],
-        [
-          "8080",
-          1
-        ]
-      ],
-      "countries": [
-        [
-          "FR",
-          4
-        ],
-        [
-          "GB",
-          1
-        ],
-        [
-          "NL",
-          1
-        ],
-        [
-          "IN",
-          1
-        ],
-        [
-          "DE",
-          1
-        ]
-      ],
-      "hosters": [
-        [
-          "Contabo GmbH",
-          4
-        ],
-        [
-          "DigitalOcean, LLC",
-          1
-        ],
-        [
-          "Timeweb, LLP",
-          1
-        ],
-        [
-          "MANAGE SERVER",
-          1
-        ],
-        [
-          "OVH SAS",
-          1
-        ]
-      ],
-      "series": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        2,
-        1,
-        2,
-        0,
-        1,
-        4,
-        1,
-        2,
-        1,
-        2,
-        0,
-        1,
-        5,
-        1,
-        3,
-        1,
-        4,
-        0,
-        1,
-        5,
-        1,
-        3,
-        2,
-        4,
-        0,
-        2,
-        6,
-        1,
-        3,
-        3,
-        2
-      ],
-      "tracker_url": "https://offensive.agency/agent/ars0n",
-      "fingerprints": [
-        "html.title.text:\"Ars0n Framework v2\"",
-        "favicon.data.md5:2e1a32c2d35b919e89d75b2c67db4dba"
-      ],
-      "project": "https://github.com/R-s0n/ars0n-framework-v2"
     },
     {
       "slug": "hackerai",
@@ -2826,154 +3027,7 @@
           1
         ],
         [
-          "SHAHRAM TELECOM PRIVATE LIMITED",
-          1
-        ],
-        [
-          "Oracle Corporation",
-          1
-        ]
-      ],
-      "series": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        1,
-        2,
-        1,
-        3,
-        1,
-        3,
-        3,
-        2,
-        2,
-        1,
-        3,
-        1,
-        3,
-        2,
-        0,
-        1,
-        1,
-        3,
-        1,
-        5,
-        1,
-        0,
-        1,
-        2,
-        2,
-        1,
-        5,
-        3,
-        1,
-        1,
-        2
-      ],
-      "tracker_url": "https://offensive.agency/agent/hackerai",
-      "fingerprints": [
-        "html.title.text:\"HackerAI - AI-Powered Penetration Testing Assistant\"",
-        "html.title.text:\"KangCopas AI\"",
-        "app.data.text:\"hackerai,pentestgpt,hacker ai\"",
-        "favicon.data.md5:4331511d883371022a65f1af2dc6aa50",
-        "favicon.data.md5:897f9ab56fde40924c3c6dfa44e482ef"
-      ],
-      "project": "https://github.com/hackerai-tech/hackerai"
-    },
-    {
-      "slug": "decepticon",
-      "name": "Decepticon",
-      "tool_id": "TOOL-DECEPTICON",
-      "active": 7,
-      "confirmed": 5,
-      "probable": 2,
-      "new": 1,
-      "all_time": 14,
-      "main_port": "3000",
-      "ports": [
-        [
-          "3000",
-          5
-        ],
-        [
-          "8080",
-          2
-        ],
-        [
-          "443",
-          1
-        ]
-      ],
-      "countries": [
-        [
-          "US",
-          3
-        ],
-        [
-          "FR",
-          2
-        ],
-        [
-          "DE",
-          1
-        ],
-        [
-          "BR",
-          1
-        ]
-      ],
-      "hosters": [
-        [
-          "Namecheap, Inc.",
-          2
-        ],
-        [
-          "Hostinger Operations UAB",
-          1
-        ],
-        [
-          "GHOSTnet GmbH",
-          1
-        ],
-        [
-          "Cloudflare, Inc.",
+          "WAIcore Ltd",
           1
         ],
         [
@@ -2986,374 +3040,100 @@
         0,
         0,
         0,
-        1,
         0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
         2,
         1,
-        1,
-        1,
-        0,
-        2,
-        0,
-        2,
-        0,
-        0,
-        2,
-        1,
-        0,
-        0,
         3,
-        0,
-        0,
         1,
-        1,
-        0,
-        0,
-        1,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        2,
-        1,
-        0,
-        1,
-        0,
-        0,
-        0,
-        2,
-        0,
-        0,
-        2,
-        1,
-        0,
-        0,
-        2,
-        1,
-        0,
+        3,
+        3,
         2,
         2,
         1,
-        0,
-        2,
+        3,
         1,
-        0,
-        4,
+        3,
         2,
         0,
-        0,
-        6,
         1,
         1,
         3,
         1,
-        0,
-        0,
-        3,
-        0
-      ],
-      "tracker_url": "https://offensive.agency/agent/decepticon",
-      "fingerprints": [
-        "html.title.text:\"Decepticon\"",
-        "html.title.text:\"Autonomous Red Team Platform\"",
-        "favicon.data.md5:0d9eb87ab032844a4bed864085981964"
-      ],
-      "project": "https://github.com/BitterSecurity/Decepticon"
-    },
-    {
-      "slug": "muteki",
-      "name": "Muteki",
-      "tool_id": "TOOL-MUTEKI",
-      "active": 7,
-      "confirmed": 2,
-      "probable": 5,
-      "new": 2,
-      "all_time": 12,
-      "main_port": "3101",
-      "ports": [
-        [
-          "3101",
-          4
-        ],
-        [
-          "3001",
-          2
-        ],
-        [
-          "8087",
-          1
-        ]
-      ],
-      "countries": [
-        [
-          "CN",
-          3
-        ],
-        [
-          "HK",
-          2
-        ],
-        [
-          "US",
-          1
-        ],
-        [
-          "NL",
-          1
-        ]
-      ],
-      "hosters": [
-        [
-          "cognetcloud INC",
-          2
-        ],
-        [
-          "Hubei Feixun Network Co., Ltd",
-          1
-        ],
-        [
-          "China Telecom Beijing Tianjin Hebei Big Data Industry Park Branch",
-          1
-        ],
-        [
-          "Hangzhou Alibaba Advertising Co.,Ltd.",
-          1
-        ],
-        [
-          "Dromatics Systems Pte Ltd",
-          1
-        ]
-      ],
-      "series": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        1,
-        1,
-        1,
-        1,
-        0,
-        0,
-        2,
-        2,
-        2,
-        0,
-        2,
-        0,
-        0,
-        1,
-        1,
-        0,
-        1,
-        1,
-        0,
-        0,
-        2,
-        1,
-        1,
-        1,
-        1,
-        1,
-        0,
-        2,
-        0,
-        0,
-        0,
-        2,
-        1,
-        1,
-        1,
-        0,
-        1,
-        1,
-        3,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        1,
-        2,
-        0,
-        2,
-        1,
-        3,
-        0,
-        0,
-        2,
-        0
-      ],
-      "tracker_url": "https://offensive.agency/agent/muteki",
-      "fingerprints": [
-        "html.title.raw:\"Project Muteki — Command Deck\"",
-        "html.title.raw:\"Muteki — Agent 安全工作台\"",
-        "favicon.data.md5:4baa12ee1d886601a66e470367ef859a",
-        "favicon.data.md5:2af4fffbfde3f90ada033d31d73db54e"
-      ],
-      "project": "https://github.com/FishCodeTech/muteki"
-    },
-    {
-      "slug": "autocve",
-      "name": "AutoCVE",
-      "tool_id": "TOOL-AUTOCVE",
-      "active": 6,
-      "confirmed": 6,
-      "probable": 0,
-      "new": 1,
-      "all_time": 259,
-      "main_port": "3000",
-      "ports": [
-        [
-          "3000",
-          4
-        ],
-        [
-          "18080",
-          1
-        ],
-        [
-          "8088",
-          1
-        ]
-      ],
-      "countries": [
-        [
-          "CN",
-          5
-        ],
-        [
-          "DE",
-          1
-        ]
-      ],
-      "hosters": [
-        [
-          "Hangzhou Alibaba Advertising Co.,Ltd.",
-          2
-        ],
-        [
-          "Shenzhen Tencent Computer Systems Company Limited",
-          2
-        ],
-        [
-          "Blatant Technologies, LLC",
-          1
-        ],
-        [
-          "China Mobile communications corporation",
-          1
-        ]
-      ],
-      "series": [
-        0,
-        0,
-        0,
-        0,
-        20,
-        52,
-        73,
-        70,
-        60,
-        66,
-        73,
-        47,
-        51,
-        61,
-        63,
-        69,
-        70,
-        81,
-        51,
-        53,
-        72,
-        73,
-        57,
-        68,
-        71,
-        46,
-        55,
-        70,
-        74,
-        58,
-        70,
-        69,
-        40,
-        51,
-        141,
-        155,
-        53,
-        70,
-        73,
-        49,
-        54,
-        71,
-        75,
-        170,
-        4,
         5,
+        1,
+        0,
+        1,
+        2,
+        2,
+        1,
         5,
-        2,
-        2,
-        3,
         3,
         1,
-        2,
-        3,
         1,
-        0,
-        2,
-        2,
-        0,
         3,
         3,
-        0,
-        91,
-        10,
-        2,
-        1,
-        2,
-        3,
-        0,
-        1,
         1
       ],
-      "tracker_url": "https://offensive.agency/agent/autocve",
+      "tracker_url": "https://offensive.agency/agent/hackerai",
       "fingerprints": [
-        "html.title.text:\"AutoCVE\"",
-        "favicon.data.md5:f20edcc49f7b035d4ff0b7dd62d67eae"
+        "html.title.text:\"HackerAI - AI-Powered Penetration Testing Assistant\"",
+        "html.title.text:\"KangCopas AI\"",
+        "app.data.text:\"hackerai,pentestgpt,hacker ai\"",
+        "favicon.data.md5:4331511d883371022a65f1af2dc6aa50",
+        "favicon.data.md5:897f9ab56fde40924c3c6dfa44e482ef"
       ],
-      "project": "https://github.com/larlarua/AutoCVE"
+      "project": "https://github.com/hackerai-tech/hackerai"
     },
     {
       "slug": "t3mp3st",
       "name": "T3MP3ST",
       "tool_id": "TOOL-T3MP3ST",
-      "active": 6,
+      "active": 8,
       "confirmed": 0,
-      "probable": 6,
-      "new": 4,
-      "all_time": 11,
+      "probable": 8,
+      "new": 3,
+      "all_time": 13,
       "main_port": "3333",
       "ports": [
         [
           "3333",
-          5
+          7
         ],
         [
           "3335",
@@ -3368,11 +3148,15 @@
           2
         ],
         [
-          "3339",
+          "3338",
           2
         ]
       ],
       "countries": [
+        [
+          "HK",
+          3
+        ],
         [
           "US",
           2
@@ -3384,15 +3168,15 @@
         [
           "NL",
           1
-        ],
-        [
-          "HK",
-          1
         ]
       ],
       "hosters": [
         [
           "Interserver, Inc",
+          2
+        ],
+        [
+          "CTG Server Limited",
           2
         ],
         [
@@ -3479,6 +3263,8 @@
         1,
         4,
         2,
+        2,
+        3,
         2
       ],
       "tracker_url": "https://offensive.agency/agent/t3mp3st",
@@ -3489,19 +3275,440 @@
       "project": "https://github.com/elder-plinius/T3MP3ST"
     },
     {
+      "slug": "decepticon",
+      "name": "Decepticon",
+      "tool_id": "TOOL-DECEPTICON",
+      "active": 7,
+      "confirmed": 5,
+      "probable": 2,
+      "new": 0,
+      "all_time": 16,
+      "main_port": "3000",
+      "ports": [
+        [
+          "3000",
+          6
+        ],
+        [
+          "443",
+          1
+        ],
+        [
+          "8080",
+          1
+        ]
+      ],
+      "countries": [
+        [
+          "US",
+          3
+        ],
+        [
+          "FR",
+          2
+        ],
+        [
+          "BR",
+          2
+        ]
+      ],
+      "hosters": [
+        [
+          "Namecheap, Inc.",
+          2
+        ],
+        [
+          "OVH SAS",
+          2
+        ],
+        [
+          "Cloudflare, Inc.",
+          1
+        ],
+        [
+          "AbsamHost Internet Data Center",
+          1
+        ],
+        [
+          "ATPlus Telecom",
+          1
+        ]
+      ],
+      "series": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        1,
+        1,
+        1,
+        0,
+        2,
+        0,
+        2,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        3,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        2,
+        1,
+        0,
+        2,
+        2,
+        1,
+        0,
+        2,
+        1,
+        0,
+        4,
+        2,
+        0,
+        0,
+        6,
+        1,
+        1,
+        3,
+        1,
+        0,
+        0,
+        3,
+        2,
+        4,
+        3
+      ],
+      "tracker_url": "https://offensive.agency/agent/decepticon",
+      "fingerprints": [
+        "html.title.text:\"Decepticon\"",
+        "html.title.text:\"Autonomous Red Team Platform\"",
+        "favicon.data.md5:0d9eb87ab032844a4bed864085981964"
+      ],
+      "project": "https://github.com/BitterSecurity/Decepticon"
+    },
+    {
+      "slug": "muteki",
+      "name": "Muteki",
+      "tool_id": "TOOL-MUTEKI",
+      "active": 7,
+      "confirmed": 2,
+      "probable": 5,
+      "new": 0,
+      "all_time": 12,
+      "main_port": "3101",
+      "ports": [
+        [
+          "3101",
+          4
+        ],
+        [
+          "3001",
+          2
+        ],
+        [
+          "8087",
+          1
+        ]
+      ],
+      "countries": [
+        [
+          "CN",
+          3
+        ],
+        [
+          "HK",
+          2
+        ],
+        [
+          "NL",
+          1
+        ],
+        [
+          "US",
+          1
+        ]
+      ],
+      "hosters": [
+        [
+          "cognetcloud INC",
+          2
+        ],
+        [
+          "Hangzhou Alibaba Advertising Co.,Ltd.",
+          1
+        ],
+        [
+          "The Constant Company, LLC",
+          1
+        ],
+        [
+          "Dromatics Systems Pte Ltd",
+          1
+        ],
+        [
+          "Hubei Feixun Network Co., Ltd",
+          1
+        ]
+      ],
+      "series": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        2,
+        2,
+        2,
+        0,
+        2,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        2,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        3,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        2,
+        1,
+        3,
+        0,
+        0,
+        2,
+        0,
+        2,
+        1
+      ],
+      "tracker_url": "https://offensive.agency/agent/muteki",
+      "fingerprints": [
+        "html.title.raw:\"Project Muteki — Command Deck\"",
+        "html.title.raw:\"Muteki — Agent 安全工作台\"",
+        "favicon.data.md5:4baa12ee1d886601a66e470367ef859a",
+        "favicon.data.md5:2af4fffbfde3f90ada033d31d73db54e"
+      ],
+      "project": "https://github.com/FishCodeTech/muteki"
+    },
+    {
+      "slug": "autocve",
+      "name": "AutoCVE",
+      "tool_id": "TOOL-AUTOCVE",
+      "active": 6,
+      "confirmed": 6,
+      "probable": 0,
+      "new": 1,
+      "all_time": 259,
+      "main_port": "3000",
+      "ports": [
+        [
+          "3000",
+          5
+        ],
+        [
+          "8088",
+          1
+        ]
+      ],
+      "countries": [
+        [
+          "CN",
+          5
+        ],
+        [
+          "DE",
+          1
+        ]
+      ],
+      "hosters": [
+        [
+          "Hangzhou Alibaba Advertising Co.,Ltd.",
+          2
+        ],
+        [
+          "Shenzhen Tencent Computer Systems Company Limited",
+          2
+        ],
+        [
+          "China Mobile communications corporation",
+          1
+        ],
+        [
+          "Blatant Technologies, LLC",
+          1
+        ]
+      ],
+      "series": [
+        0,
+        0,
+        0,
+        0,
+        20,
+        52,
+        73,
+        70,
+        60,
+        66,
+        73,
+        47,
+        51,
+        61,
+        63,
+        69,
+        70,
+        81,
+        51,
+        53,
+        72,
+        73,
+        57,
+        68,
+        71,
+        46,
+        55,
+        70,
+        74,
+        58,
+        70,
+        69,
+        40,
+        51,
+        141,
+        155,
+        53,
+        70,
+        73,
+        49,
+        54,
+        71,
+        75,
+        170,
+        4,
+        5,
+        5,
+        2,
+        2,
+        3,
+        3,
+        1,
+        2,
+        3,
+        1,
+        0,
+        2,
+        2,
+        0,
+        3,
+        3,
+        0,
+        91,
+        10,
+        2,
+        1,
+        2,
+        3,
+        0,
+        1,
+        2,
+        4,
+        1
+      ],
+      "tracker_url": "https://offensive.agency/agent/autocve",
+      "fingerprints": [
+        "html.title.text:\"AutoCVE\"",
+        "favicon.data.md5:f20edcc49f7b035d4ff0b7dd62d67eae"
+      ],
+      "project": "https://github.com/larlarua/AutoCVE"
+    },
+    {
       "slug": "artex-cc",
       "name": "ARTEX-CC",
       "tool_id": "TOOL-ARTEX-CC",
-      "active": 4,
-      "confirmed": 3,
+      "active": 5,
+      "confirmed": 4,
       "probable": 1,
       "new": 3,
-      "all_time": 8,
+      "all_time": 9,
       "main_port": "9400",
       "ports": [
         [
           "9400",
-          2
+          3
         ],
         [
           "8443",
@@ -3524,6 +3731,10 @@
         [
           "JP",
           1
+        ],
+        [
+          "FI",
+          1
         ]
       ],
       "hosters": [
@@ -3537,6 +3748,10 @@
         ],
         [
           "JT TELECOM INTERNATIONAL PTE.LTD.",
+          1
+        ],
+        [
+          "Hetzner Online GmbH",
           1
         ]
       ],
@@ -3611,6 +3826,8 @@
         2,
         2,
         0,
+        1,
+        2,
         1
       ],
       "tracker_url": "https://offensive.agency/agent/artex-cc",
@@ -3630,23 +3847,23 @@
       "active": 4,
       "confirmed": 0,
       "probable": 4,
-      "new": 1,
+      "new": 0,
       "all_time": 7,
       "main_port": "6969",
       "ports": [
         [
           "6969",
-          4
+          3
+        ],
+        [
+          "443",
+          1
         ]
       ],
       "countries": [
         [
           "US",
-          2
-        ],
-        [
-          "HK",
-          1
+          3
         ],
         [
           "DE",
@@ -3659,11 +3876,11 @@
           2
         ],
         [
-          "CloudBlast LLC",
+          "LWLcom GmbH",
           1
         ],
         [
-          "LWLcom GmbH",
+          "Cloudflare, Inc.",
           1
         ]
       ],
@@ -3738,6 +3955,8 @@
         0,
         0,
         1,
+        1,
+        0,
         0
       ],
       "tracker_url": "https://offensive.agency/agent/openhack",
@@ -3755,12 +3974,8 @@
       "probable": 0,
       "new": 0,
       "all_time": 12,
-      "main_port": "8443",
+      "main_port": "31337",
       "ports": [
-        [
-          "8443",
-          1
-        ],
         [
           "31337",
           1
@@ -3771,6 +3986,10 @@
         ],
         [
           "8000",
+          1
+        ],
+        [
+          "8443",
           1
         ]
       ],
@@ -3857,6 +4076,8 @@
         0,
         1,
         2,
+        1,
+        1,
         1
       ],
       "tracker_url": "https://offensive.agency/agent/aida",
@@ -3875,12 +4096,20 @@
       "active": 3,
       "confirmed": 3,
       "probable": 0,
-      "new": 2,
+      "new": 0,
       "all_time": 7,
-      "main_port": "8013",
+      "main_port": "8011",
       "ports": [
         [
+          "8011",
+          2
+        ],
+        [
           "8013",
+          2
+        ],
+        [
+          "8014",
           2
         ],
         [
@@ -3888,16 +4117,8 @@
           2
         ],
         [
-          "8018",
+          "8016",
           2
-        ],
-        [
-          "8020",
-          2
-        ],
-        [
-          "8011",
-          1
         ]
       ],
       "countries": [
@@ -3990,6 +4211,8 @@
         1,
         2,
         2,
+        2,
+        1,
         2,
         1
       ],
@@ -4115,6 +4338,8 @@
         1,
         1,
         1,
+        0,
+        0,
         0
       ],
       "tracker_url": "https://offensive.agency/agent/vigolium",
@@ -4125,29 +4350,25 @@
       "project": "https://github.com/vigolium/vigolium"
     },
     {
-      "slug": "z3r0",
-      "name": "Z3r0",
-      "tool_id": "TOOL-Z3R0",
-      "active": 3,
-      "confirmed": 3,
-      "probable": 0,
+      "slug": "airecon",
+      "name": "AIRecon",
+      "tool_id": "TOOL-AIRECON",
+      "active": 2,
+      "confirmed": 0,
+      "probable": 2,
       "new": 0,
-      "all_time": 7,
-      "main_port": "8000",
+      "all_time": 2,
+      "main_port": "8080",
       "ports": [
         [
-          "8000",
+          "8080",
           2
-        ],
-        [
-          "18089",
-          1
         ]
       ],
       "countries": [
         [
-          "US",
-          2
+          "FR",
+          1
         ],
         [
           "SG",
@@ -4156,15 +4377,11 @@
       ],
       "hosters": [
         [
-          "ALEXHOST S.R.L.",
+          "Contabo GmbH",
           1
         ],
         [
-          "HostPapa",
-          1
-        ],
-        [
-          "Oracle Corporation",
+          "Contabo Asia Private Limited",
           1
         ]
       ],
@@ -4173,80 +4390,200 @@
         0,
         0,
         0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
         2,
-        3,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
         1,
         2,
+        0,
+        0,
+        0,
+        0,
+        0,
         1,
         1,
-        2,
-        2,
+        0,
+        1,
+        0,
+        0,
+        0,
         1,
         1,
+        0,
+        0,
+        1,
+        0,
+        0,
         1,
         1,
+        0,
         1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        2,
-        1,
-        2,
-        3,
-        2,
+        0
+      ],
+      "tracker_url": "https://offensive.agency/agent/airecon",
+      "fingerprints": [
+        "html.title.text:\"AIRecon Search\""
+      ],
+      "project": "https://github.com/pikpikcu/airecon"
+    },
+    {
+      "slug": "autoar",
+      "name": "AutoAR",
+      "tool_id": null,
+      "active": 2,
+      "confirmed": 2,
+      "probable": 0,
+      "new": 0,
+      "all_time": 5,
+      "main_port": "8000",
+      "ports": [
+        [
+          "8000",
+          2
+        ]
+      ],
+      "countries": [
+        [
+          "DE",
+          1
+        ],
+        [
+          "FI",
+          1
+        ]
+      ],
+      "hosters": [
+        [
+          "M247 Europe SRL",
+          1
+        ],
+        [
+          "Hetzner Online GmbH",
+          1
+        ]
+      ],
+      "series": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
         0,
         1,
         1,
         1,
         1,
-        2,
-        1,
-        2,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        1,
-        3,
-        1,
-        1,
-        2,
-        1,
-        1,
-        1,
-        1,
-        2,
-        2,
-        3,
         1,
         1,
         2,
         1,
         0,
+        0,
+        1,
+        0,
         1,
         1,
+        0,
+        0,
+        1,
+        1,
+        2,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
         1,
         1
       ],
-      "tracker_url": "https://offensive.agency/agent/z3r0",
+      "tracker_url": "https://offensive.agency/agent/autoar",
       "fingerprints": [
-        "html.title.text:\"Z3r0 Console\"",
-        "favicon.data.md5:0f2b5d1d65422072b373cbc3e720dd80"
+        "html.title.text:\"AutoAR Dashboard\"",
+        "favicon.data.md5:d5e391df89329975247342ffcfd7cc37",
+        "favicon.data.md5:15146db7536b1de7bcb6068ea39c69f0"
       ],
-      "project": "https://github.com/yv1ing/Z3r0"
+      "project": "https://github.com/h0tak88r/AutoAR"
     },
     {
       "slug": "bugtraceai",
@@ -4355,7 +4692,9 @@
         0,
         2,
         2,
-        1
+        1,
+        0,
+        0
       ],
       "tracker_url": "https://offensive.agency/agent/bugtraceai",
       "fingerprints": [
@@ -4471,7 +4810,9 @@
         0,
         2,
         1,
-        0
+        0,
+        0,
+        2
       ],
       "tracker_url": "https://offensive.agency/agent/vulnerator-ai",
       "fingerprints": [
@@ -4481,30 +4822,42 @@
       "project": "https://github.com/irraz/vulnerator-ai"
     },
     {
-      "slug": "airecon",
-      "name": "AIRecon",
-      "tool_id": "TOOL-AIRECON",
-      "active": 1,
-      "confirmed": 0,
-      "probable": 1,
+      "slug": "z3r0",
+      "name": "Z3r0",
+      "tool_id": "TOOL-Z3R0",
+      "active": 2,
+      "confirmed": 2,
+      "probable": 0,
       "new": 0,
-      "all_time": 2,
-      "main_port": "8080",
+      "all_time": 7,
+      "main_port": "8000",
       "ports": [
         [
-          "8080",
+          "8000",
+          1
+        ],
+        [
+          "18089",
           1
         ]
       ],
       "countries": [
         [
-          "FR",
+          "SG",
+          1
+        ],
+        [
+          "US",
           1
         ]
       ],
       "hosters": [
         [
-          "Contabo GmbH",
+          "Oracle Corporation",
+          1
+        ],
+        [
+          "HostPapa",
           1
         ]
       ],
@@ -4513,79 +4866,82 @@
         0,
         0,
         0,
+        2,
+        3,
+        1,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        2,
+        3,
+        2,
         0,
         1,
         1,
-        0,
-        1,
-        0,
-        0,
-        0,
         1,
         1,
-        0,
-        0,
-        0,
-        0,
-        0,
+        2,
+        1,
+        2,
         1,
         1,
-        0,
-        0,
-        0,
-        0,
-        0,
         1,
         1,
-        0,
-        1,
-        0,
-        1,
-        0,
         1,
         1,
-        0,
-        0,
-        0,
-        0,
-        0,
+        1,
+        3,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        1,
+        1,
         2,
         1,
         0,
         1,
-        0,
-        0,
-        0,
-        1,
-        2,
-        0,
-        0,
-        0,
-        0,
-        0,
         1,
         1,
-        0,
-        1,
-        0,
-        0,
-        0,
         1,
         1,
-        0,
-        0,
-        1,
-        0,
-        0,
-        1,
-        1,
-        0
+        1
       ],
-      "tracker_url": "https://offensive.agency/agent/airecon",
+      "tracker_url": "https://offensive.agency/agent/z3r0",
       "fingerprints": [
-        "html.title.text:\"AIRecon Search\""
+        "html.title.text:\"Z3r0 Console\"",
+        "favicon.data.md5:0f2b5d1d65422072b373cbc3e720dd80"
       ],
-      "project": "https://github.com/pikpikcu/airecon"
+      "project": "https://github.com/yv1ing/Z3r0"
     },
     {
       "slug": "aiscan-n",
@@ -4686,7 +5042,9 @@
         1,
         0,
         0,
-        1
+        1,
+        0,
+        0
       ],
       "tracker_url": "https://offensive.agency/agent/aiscan-n",
       "fingerprints": [
@@ -4797,7 +5155,9 @@
         0,
         0,
         0,
-        1
+        1,
+        0,
+        0
       ],
       "tracker_url": "https://offensive.agency/agent/chufeng-agent-core",
       "fingerprints": [
@@ -4905,6 +5265,8 @@
         0,
         0,
         1,
+        0,
+        0,
         0,
         0
       ],
@@ -5015,6 +5377,8 @@
         0,
         0,
         0,
+        0,
+        0,
         0
       ],
       "tracker_url": "https://offensive.agency/agent/luan1aoagent",
@@ -5025,121 +5389,6 @@
         "favicon.data.md5:eeb493c80431bc69045d54efbbc43024"
       ],
       "project": "https://github.com/SanMuzZzZz/LuaN1aoAgent"
-    },
-    {
-      "slug": "nyxstrike",
-      "name": "NyxStrike",
-      "tool_id": "TOOL-NYXSTRIKE",
-      "active": 1,
-      "confirmed": 0,
-      "probable": 1,
-      "new": 0,
-      "all_time": 1,
-      "main_port": "80",
-      "ports": [
-        [
-          "80",
-          1
-        ],
-        [
-          "443",
-          1
-        ],
-        [
-          "8443",
-          1
-        ]
-      ],
-      "countries": [
-        [
-          "HK",
-          1
-        ]
-      ],
-      "hosters": [
-        [
-          "Alibaba (US) Technology Co., Ltd.",
-          1
-        ]
-      ],
-      "series": [
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        1,
-        1,
-        1,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        1,
-        1,
-        0,
-        0,
-        0,
-        1,
-        0,
-        1,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0
-      ],
-      "tracker_url": "https://offensive.agency/agent/nyxstrike",
-      "fingerprints": [
-        "html.title.text:\"NyxStrike\""
-      ],
-      "project": "https://github.com/CommonHuman-Lab/nyxstrike"
     },
     {
       "slug": "ocellus",
@@ -5244,6 +5493,8 @@
         0,
         0,
         1,
+        0,
+        0,
         0
       ],
       "tracker_url": "https://offensive.agency/agent/ocellus",
@@ -5348,6 +5599,8 @@
         0,
         0,
         1,
+        0,
+        0,
         0,
         0,
         0,
@@ -5462,6 +5715,8 @@
         0,
         1,
         0,
+        0,
+        0,
         0
       ],
       "tracker_url": "https://offensive.agency/agent/pentestcode",
@@ -5569,7 +5824,9 @@
         0,
         0,
         0,
-        0
+        0,
+        0,
+        1
       ],
       "tracker_url": "https://offensive.agency/agent/pentestswarm",
       "fingerprints": [
@@ -5676,6 +5933,8 @@
         0,
         1,
         1,
+        0,
+        0,
         0,
         0
       ],
@@ -5786,6 +6045,8 @@
         0,
         0,
         1,
+        0,
+        0,
         0
       ],
       "tracker_url": "https://offensive.agency/agent/wormxgpt",
@@ -5895,6 +6156,8 @@
         0,
         0,
         1,
+        1,
+        0,
         1
       ],
       "tracker_url": "https://offensive.agency/agent/zen-ai-pentest",
@@ -5902,8 +6165,7 @@
         "html.title.text:\"Zen-AI-Pentest Platform\"",
         "html.title.text:\"Zen-AI Pentest Dashboard\""
       ],
-      "project": "https://github.com/SHAdd0WTAka/Zen-Ai-Pentest",
-      "eco_id": "ECO-182"
+      "project": "https://github.com/SHAdd0WTAka/Zen-Ai-Pentest"
     },
     {
       "slug": "agenticpentest",
@@ -5989,6 +6251,8 @@
         0,
         0,
         0,
+        0,
+        0,
         0
       ],
       "tracker_url": "https://offensive.agency/agent/agenticpentest",
@@ -6011,6 +6275,8 @@
       "countries": [],
       "hosters": [],
       "series": [
+        0,
+        0,
         0,
         0,
         0,
@@ -6176,6 +6442,8 @@
         0,
         0,
         0,
+        0,
+        0,
         0
       ],
       "tracker_url": "https://offensive.agency/agent/bug-bounty-platform",
@@ -6259,6 +6527,8 @@
         0,
         0,
         1,
+        0,
+        0,
         0,
         0,
         0,
@@ -6365,6 +6635,8 @@
         0,
         0,
         0,
+        0,
+        0,
         0
       ],
       "tracker_url": "https://offensive.agency/agent/jiutouniao",
@@ -6372,6 +6644,100 @@
         "html.title.text:\"九头鸟（鬼車）\""
       ],
       "project": "https://github.com/shihao101/jiutouniao"
+    },
+    {
+      "slug": "nyxstrike",
+      "name": "NyxStrike",
+      "tool_id": "TOOL-NYXSTRIKE",
+      "active": 0,
+      "confirmed": 0,
+      "probable": 0,
+      "new": 0,
+      "all_time": 1,
+      "main_port": "",
+      "ports": [],
+      "countries": [],
+      "hosters": [],
+      "series": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "tracker_url": "https://offensive.agency/agent/nyxstrike",
+      "fingerprints": [
+        "html.title.text:\"NyxStrike\""
+      ],
+      "project": "https://github.com/CommonHuman-Lab/nyxstrike"
     },
     {
       "slug": "sapper-v2",
@@ -6457,6 +6823,8 @@
         0,
         0,
         0,
+        0,
+        0,
         0
       ],
       "tracker_url": "https://offensive.agency/agent/sapper-v2",
@@ -6469,132 +6837,124 @@
   ],
   "countries": [
     [
-      "US",
-      1901
+      "HK",
+      1628
     ],
     [
-      "HK",
-      1772
+      "US",
+      1599
     ],
     [
       "CN",
-      1011
+      958
     ],
     [
       "SG",
-      431
+      417
     ],
     [
       "JP",
-      355
+      337
     ],
     [
       "DE",
-      273
-    ],
-    [
-      "KR",
-      229
+      249
     ],
     [
       "NL",
-      225
+      233
     ],
     [
       "FR",
-      218
+      228
+    ],
+    [
+      "KR",
+      198
     ],
     [
       "ID",
-      192
+      174
     ],
     [
       "MY",
-      140
+      112
     ],
     [
       "GB",
-      129
-    ],
-    [
-      "TH",
-      67
+      108
     ],
     [
       "CA",
-      54
+      53
     ],
     [
       "IN",
-      43
+      46
     ],
     [
-      "RS",
-      43
+      "TH",
+      45
     ],
     [
       "BR",
-      36
+      38
     ],
     [
       "VN",
-      36
-    ],
-    [
-      "PL",
-      32
+      38
     ],
     [
       "FI",
-      31
+      36
     ],
     [
       "RU",
-      30
+      35
+    ],
+    [
+      "PL",
+      33
     ],
     [
       "AU",
-      26
+      24
+    ],
+    [
+      "RS",
+      24
     ],
     [
       "CH",
-      23
-    ],
-    [
-      "SI",
       22
     ],
     [
       "LT",
+      20
+    ],
+    [
+      "SI",
       18
+    ],
+    [
+      "LV",
+      17
     ],
     [
       "RO",
       16
     ],
     [
-      "LV",
-      16
-    ],
-    [
       "SE",
-      13
-    ],
-    [
-      "TW",
-      13
-    ],
-    [
-      "BG",
-      11
+      15
     ],
     [
       "IT",
-      10
+      12
     ],
     [
-      "MD",
-      10
+      "TW",
+      12
     ],
     [
       "ES",
@@ -6605,15 +6965,27 @@
       8
     ],
     [
-      "UA",
+      "BG",
       8
+    ],
+    [
+      "MD",
+      8
+    ],
+    [
+      "UA",
+      6
     ],
     [
       "AT",
       6
     ],
     [
-      "IS",
+      "BD",
+      5
+    ],
+    [
+      "IR",
       5
     ],
     [
@@ -6623,18 +6995,14 @@
     [
       "ZA",
       5
-    ],
-    [
-      "BD",
-      5
     ]
   ],
   "latam": {
-    "total": 46,
+    "total": 47,
     "countries": [
       [
         "BR",
-        36
+        38
       ],
       [
         "MX",
@@ -6642,7 +7010,7 @@
       ],
       [
         "CL",
-        3
+        2
       ],
       [
         "PA",
@@ -6655,13 +7023,11 @@
     ],
     "by_agent": {
       "BR": {
-        "artex": 24,
-        "hermes-agent": 6,
-        "pentagi": 3,
-        "decepticon": 1,
-        "cyberstrikeai": 1,
-        "cairn": 1,
-        "redamon": 1
+        "artex": 27,
+        "hermes-agent": 7,
+        "decepticon": 2,
+        "pentagi": 2,
+        "cyberstrikeai": 1
       },
       "CL": {
         "artex": 2,
@@ -6682,81 +7048,77 @@
   "hosters": [
     [
       "Alibaba (US) Technology Co., Ltd.",
-      785
+      533
     ],
     [
       "CTG Server Limited",
-      455
+      447
     ],
     [
       "Hangzhou Alibaba Advertising Co.,Ltd.",
-      335
-    ],
-    [
-      "FASTNET DATA INC",
-      291
+      329
     ],
     [
       "Shenzhen Tencent Computer Systems Company Limited",
-      265
-    ],
-    [
-      "SonderCloud Limited",
-      219
+      250
     ],
     [
       "Cloudflare, Inc.",
-      193
+      226
     ],
     [
       "Oracle Corporation",
-      183
+      190
     ],
     [
       "cognetcloud INC",
-      176
+      173
     ],
     [
       "Amazon.com, Inc.",
-      164
+      162
     ],
     [
       "HONG KONG KOWLOON TELECOMMUNICATIONS CO.,LIMITED",
-      153
+      151
     ],
     [
       "PEG TECH INC",
-      150
-    ],
-    [
-      "Netsec Limited",
-      133
-    ],
-    [
-      "OVH SAS",
-      123
+      136
     ],
     [
       "Tencent Building, Kejizhongyi Avenue",
-      118
+      126
+    ],
+    [
+      "Netsec Limited",
+      124
+    ],
+    [
+      "FASTNET DATA INC",
+      122
+    ],
+    [
+      "OVH SAS",
+      121
+    ],
+    [
+      "Contabo GmbH",
+      119
     ]
   ],
   "c2_same_ip": [
     [
       "Vshell",
-      16
-    ],
-    [
-      "Sliver",
-      11
+      17
     ],
     [
       "Cobalt Strike",
       8
     ],
     [
-      "AdaptixC2",
-      2
+      "Sliver",
+      8
     ],
     [
       "Mythic",
@@ -6767,12 +7129,8 @@
       2
     ],
     [
-      "Supershell",
-      1
-    ],
-    [
-      "Hak5 Cloud",
-      1
+      "AdaptixC2",
+      2
     ],
     [
       "Havoc",
@@ -6786,55 +7144,61 @@
   "agent_pairs": [
     [
       "CyberStrikeAI + HexStrike AI",
-      428
+      416
     ],
     [
       "ARTEX + CyberStrikeAI",
-      118
+      109
     ],
     [
       "ARTEX + HexStrike AI",
-      75
+      66
     ],
     [
       "ARTEX + PentAGI",
-      21
+      19
     ],
     [
       "ARTEX + Cairn",
-      10
+      9
     ],
     [
       "CyberStrike + CyberStrikeAI",
-      10
-    ],
-    [
-      "ARTEX + Strix",
-      7
+      9
     ],
     [
       "ARTEX + Oktos",
-      6
+      9
     ],
     [
-      "Cairn + CyberStrikeAI",
+      "ARTEX + Strix",
+      5
+    ],
+    [
+      "ARTEX + ToShell",
       4
     ],
     [
-      "ARTEX + StrikeAgent AtkBrain-Flash",
+      "ARTEX + Muteki",
       4
     ]
   ],
   "clusters": [
     {
       "slug": "antifox",
-      "hosts": 3658,
+      "hosts": 3664,
       "tool_id": "TOOL-ANTIFOX",
       "tracker_url": "https://offensive.agency/cluster/antifox"
     },
     {
+      "slug": "artex-pro",
+      "hosts": 45,
+      "tool_id": null,
+      "tracker_url": "https://offensive.agency/cluster/artex-pro"
+    },
+    {
       "slug": "artex-ruoji6-basic",
-      "hosts": 1611,
+      "hosts": 1664,
       "tool_id": "TOOL-ARTEX",
       "tracker_url": "https://offensive.agency/cluster/artex-ruoji6-basic"
     },
@@ -6846,25 +7210,25 @@
     },
     {
       "slug": "bob-research-labs",
-      "hosts": 208,
+      "hosts": 210,
       "tool_id": null,
       "tracker_url": "https://offensive.agency/cluster/bob-research-labs"
     },
     {
       "slug": "forang",
-      "hosts": 8,
+      "hosts": 9,
       "tool_id": "TOOL-ARTEX",
       "tracker_url": "https://offensive.agency/cluster/forang"
     },
     {
       "slug": "pojun",
-      "hosts": 456,
+      "hosts": 467,
       "tool_id": "TOOL-ARTEX",
       "tracker_url": "https://offensive.agency/cluster/pojun"
     },
     {
       "slug": "scopeweaver",
-      "hosts": 310,
+      "hosts": 312,
       "tool_id": "TOOL-ARTEX",
       "tracker_url": "https://offensive.agency/cluster/scopeweaver"
     },
@@ -6946,6 +7310,8 @@
     "2026-12-27",
     "2026-12-28",
     "2026-12-29",
-    "2026-12-30"
+    "2026-12-30",
+    "2026-12-31",
+    "2027-01-01"
   ]
 }
